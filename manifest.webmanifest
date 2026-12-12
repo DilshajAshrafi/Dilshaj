@@ -6,8 +6,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#141B2D",
-  "theme_color": "#141B2D",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
   "categories": ["education", "developer"],
   "icons": [
     {

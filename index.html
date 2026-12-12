@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141B2D">
+  <meta name="theme-color" content="#0B1120">
   <script>
     (function () {
       var preferredTheme = null;
@@ -14,7 +14,7 @@
       }
       if (preferredTheme === "light") {
         document.documentElement.dataset.theme = "light";
-        document.querySelector('meta[name="theme-color"]').content = "#F4F1EA";
+        document.querySelector('meta[name="theme-color"]').content = "#F8FAFC";
       }
     })();
   </script>
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dilshaj.vercel.app/">
   <meta property="og:image" content="https://dilshaj.vercel.app/assets/social-preview.jpg">
-  <meta property="og:image:alt" content="Dilshaj Ashrafi portfolio in ink navy, pearl white, and electric coral">
+  <meta property="og:image:alt" content="Dilshaj Ashrafi portfolio in midnight navy, slate, and electric cyan">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,60 +40,60 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    @property --background { syntax: "<color>"; inherits: true; initial-value: #141B2D; }
-    @property --surface { syntax: "<color>"; inherits: true; initial-value: #1F293B; }
-    @property --border { syntax: "<color>"; inherits: true; initial-value: #3C465B; }
-    @property --accent { syntax: "<color>"; inherits: true; initial-value: #FF5A4E; }
-    @property --accent-hover { syntax: "<color>"; inherits: true; initial-value: #F04438; }
-    @property --accent-tint { syntax: "<color>"; inherits: true; initial-value: rgba(255,90,78,.12); }
-    @property --button-text { syntax: "<color>"; inherits: true; initial-value: #141B2D; }
-    @property --primary-text { syntax: "<color>"; inherits: true; initial-value: #F4F1EA; }
-    @property --muted-text { syntax: "<color>"; inherits: true; initial-value: #B8BEC9; }
+    @property --background { syntax: "<color>"; inherits: true; initial-value: #0B1120; }
+    @property --surface { syntax: "<color>"; inherits: true; initial-value: #1E293B; }
+    @property --border { syntax: "<color>"; inherits: true; initial-value: #334155; }
+    @property --accent { syntax: "<color>"; inherits: true; initial-value: #38BDF8; }
+    @property --accent-hover { syntax: "<color>"; inherits: true; initial-value: #0EA5E9; }
+    @property --accent-tint { syntax: "<color>"; inherits: true; initial-value: rgba(56,189,248,.12); }
+    @property --button-text { syntax: "<color>"; inherits: true; initial-value: #0B1120; }
+    @property --primary-text { syntax: "<color>"; inherits: true; initial-value: #F8FAFC; }
+    @property --muted-text { syntax: "<color>"; inherits: true; initial-value: #94A3B8; }
     :root {
       color-scheme: dark;
-      --background: #141B2D;
-      --background-rgb: 20,27,45;
-      --surface: #1F293B;
-      --surface-rgb: 31,41,59;
-      --border: #3C465B;
-      --border-rgb: 60,70,91;
-      --accent: #FF5A4E;
-      --accent-rgb: 255,90,78;
-      --accent-hover: #F04438;
-      --accent-tint: rgba(255,90,78,.12);
-      --button-text: #141B2D;
-      --button-text-rgb: 20,27,45;
-      --primary-text: #F4F1EA;
-      --primary-text-rgb: 244,241,234;
-      --muted-text: #B8BEC9;
-      --muted-text-rgb: 184,190,201;
+      --background: #0B1120;
+      --background-rgb: 11,17,32;
+      --surface: #1E293B;
+      --surface-rgb: 30,41,59;
+      --border: #334155;
+      --border-rgb: 51,65,85;
+      --accent: #38BDF8;
+      --accent-rgb: 56,189,248;
+      --accent-hover: #0EA5E9;
+      --accent-tint: rgba(56,189,248,.12);
+      --button-text: #0B1120;
+      --button-text-rgb: 11,17,32;
+      --primary-text: #F8FAFC;
+      --primary-text-rgb: 248,250,252;
+      --muted-text: #94A3B8;
+      --muted-text-rgb: 148,163,184;
       --shadow-rgb: 0,0,0;
-      --overlay-rgb: 20,27,45;
+      --overlay-rgb: 11,17,32;
       --shadow: 0 18px 48px rgba(0,0,0,.32);
       --mono: "DM Mono", monospace;
       --sans: "Manrope", sans-serif;
     }
     [data-theme="light"] {
       color-scheme: light;
-      --background: #F4F1EA;
-      --background-rgb: 244,241,234;
-      --surface: #FFFCF6;
-      --surface-rgb: 255,252,246;
-      --border: #DDD6CB;
-      --border-rgb: 221,214,203;
-      --accent: #B2332A;
-      --accent-rgb: 178,51,42;
-      --accent-hover: #A93028;
-      --accent-tint: rgba(255,90,78,.14);
-      --button-text: #F4F1EA;
-      --button-text-rgb: 244,241,234;
-      --primary-text: #141B2D;
-      --primary-text-rgb: 20,27,45;
-      --muted-text: #555D6A;
-      --muted-text-rgb: 85,93,106;
-      --shadow-rgb: 20,27,45;
-      --overlay-rgb: 20,27,45;
-      --shadow: 0 18px 48px rgba(20,27,45,.12);
+      --background: #F8FAFC;
+      --background-rgb: 248,250,252;
+      --surface: #FFFFFF;
+      --surface-rgb: 255,255,255;
+      --border: #E2E8F0;
+      --border-rgb: 226,232,240;
+      --accent: #2563EB;
+      --accent-rgb: 37,99,235;
+      --accent-hover: #1D4ED8;
+      --accent-tint: #DBEAFE;
+      --button-text: #FFFFFF;
+      --button-text-rgb: 255,255,255;
+      --primary-text: #0F172A;
+      --primary-text-rgb: 15,23,42;
+      --muted-text: #475569;
+      --muted-text-rgb: 71,85,105;
+      --shadow-rgb: 15,23,42;
+      --overlay-rgb: 15,23,42;
+      --shadow: 0 18px 48px rgba(15,23,42,.12);
     }
 
     * { box-sizing: border-box; }
@@ -734,7 +734,7 @@
       .work, .labs, .terminal-section { background-image: radial-gradient(560px circle at var(--ambient-x) var(--ambient-y),rgba(var(--accent-rgb), 0.055),transparent 72%); background-attachment: fixed; }
       .contact { background-image: radial-gradient(560px circle at var(--ambient-x) var(--ambient-y),rgba(var(--accent-rgb), 0.055),transparent 72%),linear-gradient(120deg,var(--surface),var(--surface) 65%); background-attachment: fixed,scroll; }
     }
-    [data-theme="light"] body { background-image: radial-gradient(560px circle at var(--ambient-x,50vw) var(--ambient-y,30vh),rgba(var(--accent-rgb),.1),transparent 72%),radial-gradient(ellipse 54vw 70vh at 5% 22%,rgba(255,90,78,.08),transparent 78%),radial-gradient(ellipse 48vw 68vh at 96% 78%,rgba(var(--accent-rgb),.065),transparent 80%),linear-gradient(135deg,#F4F1EA 0%,#FFF9F1 52%,#F4F1EA 100%); background-attachment: fixed; }
+    [data-theme="light"] body { background-image: radial-gradient(560px circle at var(--ambient-x,50vw) var(--ambient-y,30vh),rgba(var(--accent-rgb),.1),transparent 72%),radial-gradient(ellipse 54vw 70vh at 5% 22%,rgba(219,234,254,.72),transparent 78%),radial-gradient(ellipse 48vw 68vh at 96% 78%,rgba(var(--accent-rgb),.065),transparent 80%),linear-gradient(135deg,#F8FAFC 0%,#F1F6FF 52%,#F8FAFC 100%); background-attachment: fixed; }
     [data-theme="light"] .hero,
     [data-theme="light"] .hero[data-day-phase="morning"],
     [data-theme="light"] .hero[data-day-phase="evening"] { background: radial-gradient(ellipse 58vw 65vh at 78% 24%,rgba(147,197,253,.54),transparent 76%),radial-gradient(ellipse 54vw 55vh at 20% 5%,rgba(186,230,253,.54),transparent 82%),linear-gradient(180deg,#CFE8FA 0%,#E4F3FC 62%,#F3FAFF 100%); }
@@ -1600,13 +1600,13 @@
             <div class="contrast-tool">
               <div class="contrast-colors">
                 <label class="contrast-color" for="contrast-foreground">Text color
-                  <span class="contrast-color-picker"><input id="contrast-foreground" type="color" value="#F4F1EA"><span id="contrast-foreground-value">#F4F1EA</span></span>
+                  <span class="contrast-color-picker"><input id="contrast-foreground" type="color" value="#F8FAFC"><span id="contrast-foreground-value">#F8FAFC</span></span>
                 </label>
                 <label class="contrast-color" for="contrast-background">Background color
-                  <span class="contrast-color-picker"><input id="contrast-background" type="color" value="#141B2D"><span id="contrast-background-value">#141B2D</span></span>
+                  <span class="contrast-color-picker"><input id="contrast-background" type="color" value="#0B1120"><span id="contrast-background-value">#0B1120</span></span>
                 </label>
               </div>
-              <div class="contrast-preview" id="contrast-preview" style="color:#F4F1EA;background-color:#141B2D">
+              <div class="contrast-preview" id="contrast-preview" style="color:#F8FAFC;background-color:#0B1120">
                 <span class="contrast-preview-label">LIVE PREVIEW</span>
                 <strong>Readable design starts here.</strong>
                 <span>See how your text and background work together.</span>
@@ -1748,9 +1748,9 @@
     const themeStatus = document.querySelector("#theme-status");
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-    let themeAccentColor = "#FF5A4E";
-    let themeAccentRgb = "255,90,78";
-    let themePrimaryTextRgb = "244,241,234";
+    let themeAccentColor = "#38BDF8";
+    let themeAccentRgb = "56,189,248";
+    let themePrimaryTextRgb = "248,250,252";
     function updateTheme(theme, announce, persist) {
       const isLight = theme === "light";
       document.documentElement.dataset.theme = isLight ? "light" : "dark";
@@ -1759,7 +1759,7 @@
       themeToggle.title = `Switch to ${isLight ? "night" : "day"} mode`;
       themeToggleLabel.textContent = `${isLight ? "NIGHT" : "DAY"} MODE`;
       themeToggleIcon.textContent = isLight ? "☾" : "☀";
-      themeColorMeta.content = isLight ? "#F4F1EA" : "#141B2D";
+      themeColorMeta.content = isLight ? "#F8FAFC" : "#0B1120";
       const themeStyles = getComputedStyle(document.documentElement);
       themeAccentColor = themeStyles.getPropertyValue("--accent").trim();
       themeAccentRgb = themeStyles.getPropertyValue("--accent-rgb").trim();

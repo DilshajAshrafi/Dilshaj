@@ -327,23 +327,23 @@ test("language feedback stays outside the transformed navigation and survives pa
   assert.match(html, /\.language-feedback \{ bottom: calc\(82px \+ env\(safe-area-inset-bottom\)\); \}/);
 });
 
-test("portfolio, resume, thank-you page, and PWA use the requested brand palette", () => {
-  assert.match(html, /--background: #141B2D/);
-  assert.match(html, /--primary-text: #F4F1EA/);
-  assert.match(html, /--accent: #FF5A4E/);
-  assert.match(html, /--background: #F4F1EA/);
-  assert.match(html, /--accent: #B2332A/);
-  assert.match(html, /id="contrast-foreground" type="color" value="#F4F1EA"/);
-  assert.match(html, /id="contrast-background" type="color" value="#141B2D"/);
-  assert.match(resumeHtml, /--background:#141B2D/);
-  assert.match(resumeHtml, /--accent:#FF5A4E/);
-  assert.match(thankYouHtml, /--background: #141B2D/);
-  assert.match(thankYouHtml, /--accent: #FF5A4E/);
-  assert.equal(manifest.background_color, "#141B2D");
-  assert.equal(manifest.theme_color, "#141B2D");
-  assert.match(faviconSvg, /fill="#141B2D"/);
-  assert.match(faviconSvg, /stroke="#FF5A4E"/);
-  assert.match(faviconSvg, /fill="#F4F1EA"/);
+test("portfolio, resume, thank-you page, and PWA keep the established palette", () => {
+  assert.match(html, /--background: #0B1120/);
+  assert.match(html, /--primary-text: #F8FAFC/);
+  assert.match(html, /--accent: #38BDF8/);
+  assert.match(html, /--background: #F8FAFC/);
+  assert.match(html, /--accent: #2563EB/);
+  assert.match(html, /id="contrast-foreground" type="color" value="#F8FAFC"/);
+  assert.match(html, /id="contrast-background" type="color" value="#0B1120"/);
+  assert.match(resumeHtml, /--background:#0B1120/);
+  assert.match(resumeHtml, /--accent:#38BDF8/);
+  assert.match(thankYouHtml, /--background: #0B1120/);
+  assert.match(thankYouHtml, /--accent: #38BDF8/);
+  assert.equal(manifest.background_color, "#0B1120");
+  assert.equal(manifest.theme_color, "#0B1120");
+  assert.match(faviconSvg, /fill="#0B1120"/);
+  assert.match(faviconSvg, /stroke="#38BDF8"/);
+  assert.match(faviconSvg, /fill="#F8FAFC"/);
 });
 
 test("Assamese language pack translates the hero headline", () => {
@@ -441,7 +441,7 @@ test("theme toggle uses day and night labels with matching sun and moon symbols"
   };
   const timers = [];
   const status = { textContent: "" };
-  const themeColor = { content: "#141B2D" };
+  const themeColor = { content: "#0B1120" };
   const document = {
     documentElement: { dataset: {} },
     querySelector(selector) {
@@ -463,9 +463,9 @@ test("theme toggle uses day and night labels with matching sun and moon symbols"
     getPropertyValue(property) {
       const light = element.dataset.theme === "light";
       return {
-        "--accent": light ? "#B2332A" : "#FF5A4E",
-        "--accent-rgb": light ? "178,51,42" : "255,90,78",
-        "--primary-text-rgb": light ? "20,27,45" : "244,241,234",
+        "--accent": light ? "#2563EB" : "#38BDF8",
+        "--accent-rgb": light ? "37,99,235" : "56,189,248",
+        "--primary-text-rgb": light ? "15,23,42" : "248,250,252",
       }[property];
     },
   });
@@ -494,7 +494,7 @@ test("theme toggle uses day and night labels with matching sun and moon symbols"
   assert.equal(toggle.attributes["aria-label"], "Switch to night mode");
   assert.equal(label.textContent, "NIGHT MODE");
   assert.equal(icon.textContent, "☾");
-  assert.equal(themeColor.content, "#F4F1EA");
+  assert.equal(themeColor.content, "#F8FAFC");
   assert.equal(saved["dilshaj-portfolio-theme"], "light");
   assert.equal(status.textContent, "Day mode enabled.");
   assert.equal(timers[0].delay, 1000);
@@ -511,7 +511,7 @@ test("theme toggle uses day and night labels with matching sun and moon symbols"
   assert.equal(toggle.attributes["aria-label"], "Switch to day mode");
   assert.equal(label.textContent, "DAY MODE");
   assert.equal(icon.textContent, "☀");
-  assert.equal(themeColor.content, "#141B2D");
+  assert.equal(themeColor.content, "#0B1120");
   assert.equal(saved["dilshaj-portfolio-theme"], "dark");
   assert.equal(status.textContent, "Night mode enabled.");
   timers.shift().callback();
@@ -599,7 +599,7 @@ test("successful contact submissions redirect to a dedicated thank-you page", ()
   assert.match(thankYouHtml, /href="\.\/index\.html#contact"/);
   const serviceWorker = readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
   assert.match(serviceWorker, /"\.\/thank-you\.html"/);
-  assert.match(serviceWorker, /dilshaj-portfolio-shell-v40/);
+  assert.match(serviceWorker, /dilshaj-portfolio-shell-v41/);
 });
 
 test("day uses a complete golden sun and night uses a complete animated white moon", () => {
@@ -619,8 +619,8 @@ test("day uses a complete golden sun and night uses a complete animated white mo
   assert.match(html, /@keyframes moon-shimmer/);
   assert.match(html, /moon-shimmer 3\.2s ease-in-out infinite/);
   assert.match(html, /brightness\(1\.28\)/);
-  assert.match(html, /--background: #141B2D;/);
-  assert.match(html, /--background: #F4F1EA;/);
+  assert.match(html, /--background: #0B1120;/);
+  assert.match(html, /--background: #F8FAFC;/);
 });
 
 test("motion effects are built into the hero and project cards, not a playground", () => {
@@ -641,6 +641,6 @@ test("motion effects are built into the hero and project cards, not a playground
   assert.match(html, /prefers-reduced-motion: reduce/);
 
   const serviceWorker = readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
-  assert.match(serviceWorker, /dilshaj-portfolio-shell-v40/);
+  assert.match(serviceWorker, /dilshaj-portfolio-shell-v41/);
   assert.doesNotMatch(serviceWorker, /assets\/motion-sequence\.svg/);
 });
