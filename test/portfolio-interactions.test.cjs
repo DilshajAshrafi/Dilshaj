@@ -6,7 +6,11 @@ const vm = require("node:vm");
 
 const html = readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 const thankYouHtml = readFileSync(path.join(__dirname, "..", "thank-you.html"), "utf8");
+const resumeHtml = readFileSync(path.join(__dirname, "..", "resume.html"), "utf8");
+const manifest = JSON.parse(readFileSync(path.join(__dirname, "..", "manifest.webmanifest"), "utf8"));
+const faviconSvg = readFileSync(path.join(__dirname, "..", "assets", "favicon.svg"), "utf8");
 const assamesePack = readFileSync(path.join(__dirname, "..", "language-packs", "as.html"), "utf8");
+const hindiCatalog = JSON.parse(readFileSync(path.join(__dirname, "..", "translation-catalogs", "hi.json"), "utf8"));
 
 function scriptBetween(startText, endText) {
   const start = html.indexOf(startText);
@@ -207,9 +211,12 @@ test("language selector lists the scheduled Indian and chosen international lang
   assert.equal(downloadableLanguages.length, 31);
   for (const language of downloadableLanguages) {
     assert.ok(existsSync(path.join(__dirname, "..", "language-packs", `${language}.html`)), `${language} pack must exist`);
+    assert.ok(existsSync(path.join(__dirname, "..", "translation-catalogs", `${language}.json`)), `${language} catalog must exist`);
   }
   assert.match(html, /function loadLanguagePack\(language, previousLanguage\)/);
   assert.match(html, /fetch\(`\.\/language-packs\/\$\{encodeURIComponent\(language\)\}\.html`\)/);
+  assert.match(html, /fetch\(`\.\/translation-catalogs\/\$\{encodeURIComponent\(language\)\}\.json`\)/);
+  assert.match(html, /new MutationObserver/);
   assert.doesNotMatch(html, /googleTranslateElementInit|new window\.google\.translate\.TranslateElement/);
   assert.match(html, /siteLanguageSelect\.addEventListener\("change"/);
   assert.match(html, /const rtlSiteLanguages = new Set\(\["ar", "sd", "ur"\]\)/);
@@ -274,12 +281,115 @@ test("language reconciliation preserves dynamic reply targets omitted from empty
   assert.equal(assistantReply.parentNode, assistantResult);
 });
 
+test("language pack application removes injected Translate UI and stale feedback", () => {
+  const removedElements = [];
+  const widget = { remove() { removedElements.push("widget"); } };
+  const staleFeedback = { remove() { removedElements.push("feedback"); } };
+  const cachedDocument = {
+    body: {},
+    title: "Translated page",
+    querySelectorAll(selector) {
+      assert.match(selector, /\.skiptranslate/);
+      assert.match(selector, /#language-feedback/);
+      return [widget, staleFeedback];
+    },
+  };
+  const context = vm.createContext({
+    DOMParser: function DOMParser() {
+      this.parseFromString = () => cachedDocument;
+    },
+    document: { body: {}, title: "", documentElement: { dataset: {} } },
+    reconcileTranslatedChildren() {},
+    activeSiteLanguage: "en",
+    siteLanguageSelect: { value: "en" },
+    updateLanguageBadge() {},
+    updateLanguageDirection() {},
+  });
+  const translationFunctions = scriptBetween(
+    "    function sanitizeTranslationSnapshot(",
+    "    const dynamicTextRecords =",
+  );
+  vm.runInContext(translationFunctions, context);
+
+  context.applyCachedTranslation("<html></html>", "as");
+
+  assert.deepEqual(removedElements, ["widget", "feedback"]);
+  assert.equal(context.document.title, "Translated page");
+  assert.equal(context.document.documentElement.dataset.offlineTranslation, "as");
+});
+
+test("language feedback stays outside the transformed navigation and survives pack swaps", () => {
+  const headerEnd = html.indexOf("</header>");
+  const feedbackStart = html.indexOf('<span class="language-feedback"');
+  const feedbackEnd = html.indexOf(">", feedbackStart);
+  assert.ok(headerEnd !== -1 && feedbackStart > headerEnd);
+  assert.match(html.slice(feedbackStart, feedbackEnd), /data-translation-preserve/);
+  assert.match(html, /\.language-feedback \{ bottom: calc\(82px \+ env\(safe-area-inset-bottom\)\); \}/);
+});
+
+test("portfolio, resume, thank-you page, and PWA use the requested brand palette", () => {
+  assert.match(html, /--background: #141B2D/);
+  assert.match(html, /--primary-text: #F4F1EA/);
+  assert.match(html, /--accent: #FF5A4E/);
+  assert.match(html, /--background: #F4F1EA/);
+  assert.match(html, /--accent: #B2332A/);
+  assert.match(html, /id="contrast-foreground" type="color" value="#F4F1EA"/);
+  assert.match(html, /id="contrast-background" type="color" value="#141B2D"/);
+  assert.match(resumeHtml, /--background:#141B2D/);
+  assert.match(resumeHtml, /--accent:#FF5A4E/);
+  assert.match(thankYouHtml, /--background: #141B2D/);
+  assert.match(thankYouHtml, /--accent: #FF5A4E/);
+  assert.equal(manifest.background_color, "#141B2D");
+  assert.equal(manifest.theme_color, "#141B2D");
+  assert.match(faviconSvg, /fill="#141B2D"/);
+  assert.match(faviconSvg, /stroke="#FF5A4E"/);
+  assert.match(faviconSvg, /fill="#F4F1EA"/);
+});
+
 test("Assamese language pack translates the hero headline", () => {
   const headline = assamesePack.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] || "";
   assert.match(headline, /আগন্তুকক/);
   assert.match(headline, /গঢ়ি/);
   assert.match(headline, /তোলা।/);
   assert.doesNotMatch(headline, /BUILDING|WHAT'S|NEXT\./);
+});
+
+test("language catalogs include clean Hindi text and attribute mappings", () => {
+  assert.equal(hindiCatalog.language, "hi");
+  assert.equal(hindiCatalog.text.Home, "होम");
+  assert.equal(hindiCatalog.text.Work, "काम");
+  assert.ok(Object.keys(hindiCatalog.attributes["aria-label"]).length > 0);
+  assert.equal(hindiCatalog.text["EXPERIENCE."], undefined);
+});
+
+test("catalog mappings translate dynamic text and attributes without replacing nodes", () => {
+  const context = vm.createContext({
+    activeLanguageCatalog: {
+      text: { Home: "होम" },
+      attributes: { "aria-label": { "Back to top": "ऊपर वापस जाएं" } },
+    },
+    Node: { ELEMENT_NODE: 1 },
+  });
+  const catalogFunctions = scriptBetween(
+    "    function normalizeCatalogKey(",
+    "    function rememberDynamicText(",
+  );
+  vm.runInContext(catalogFunctions, context);
+
+  const textNode = { data: "  Home  " };
+  const textRecord = { node: textNode, original: textNode.data, lastApplied: null };
+  context.applyDynamicTextRecord(textRecord);
+  assert.equal(textNode.data, "  होम  ");
+
+  const attributes = new Map([["aria-label", "Back to top"]]);
+  const element = {
+    getAttribute(name) { return attributes.get(name) || null; },
+    setAttribute(name, value) { attributes.set(name, value); },
+  };
+  context.applyDynamicAttributeRecord({
+    element, attribute: "aria-label", original: "Back to top", lastApplied: null,
+  });
+  assert.equal(element.getAttribute("aria-label"), "ऊपर वापस जाएं");
 });
 
 test("the local clock does not overwrite the translated hero greeting", () => {
@@ -331,7 +441,7 @@ test("theme toggle uses day and night labels with matching sun and moon symbols"
   };
   const timers = [];
   const status = { textContent: "" };
-  const themeColor = { content: "#0B1120" };
+  const themeColor = { content: "#141B2D" };
   const document = {
     documentElement: { dataset: {} },
     querySelector(selector) {
@@ -353,9 +463,9 @@ test("theme toggle uses day and night labels with matching sun and moon symbols"
     getPropertyValue(property) {
       const light = element.dataset.theme === "light";
       return {
-        "--accent": light ? "#2563EB" : "#38BDF8",
-        "--accent-rgb": light ? "37,99,235" : "56,189,248",
-        "--primary-text-rgb": light ? "15,23,42" : "248,250,252",
+        "--accent": light ? "#B2332A" : "#FF5A4E",
+        "--accent-rgb": light ? "178,51,42" : "255,90,78",
+        "--primary-text-rgb": light ? "20,27,45" : "244,241,234",
       }[property];
     },
   });
@@ -384,7 +494,7 @@ test("theme toggle uses day and night labels with matching sun and moon symbols"
   assert.equal(toggle.attributes["aria-label"], "Switch to night mode");
   assert.equal(label.textContent, "NIGHT MODE");
   assert.equal(icon.textContent, "☾");
-  assert.equal(themeColor.content, "#F8FAFC");
+  assert.equal(themeColor.content, "#F4F1EA");
   assert.equal(saved["dilshaj-portfolio-theme"], "light");
   assert.equal(status.textContent, "Day mode enabled.");
   assert.equal(timers[0].delay, 1000);
@@ -401,7 +511,7 @@ test("theme toggle uses day and night labels with matching sun and moon symbols"
   assert.equal(toggle.attributes["aria-label"], "Switch to day mode");
   assert.equal(label.textContent, "DAY MODE");
   assert.equal(icon.textContent, "☀");
-  assert.equal(themeColor.content, "#0B1120");
+  assert.equal(themeColor.content, "#141B2D");
   assert.equal(saved["dilshaj-portfolio-theme"], "dark");
   assert.equal(status.textContent, "Night mode enabled.");
   timers.shift().callback();
@@ -489,7 +599,7 @@ test("successful contact submissions redirect to a dedicated thank-you page", ()
   assert.match(thankYouHtml, /href="\.\/index\.html#contact"/);
   const serviceWorker = readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
   assert.match(serviceWorker, /"\.\/thank-you\.html"/);
-  assert.match(serviceWorker, /dilshaj-portfolio-shell-v35/);
+  assert.match(serviceWorker, /dilshaj-portfolio-shell-v40/);
 });
 
 test("day uses a complete golden sun and night uses a complete animated white moon", () => {
@@ -509,8 +619,8 @@ test("day uses a complete golden sun and night uses a complete animated white mo
   assert.match(html, /@keyframes moon-shimmer/);
   assert.match(html, /moon-shimmer 3\.2s ease-in-out infinite/);
   assert.match(html, /brightness\(1\.28\)/);
-  assert.match(html, /--background: #0B1120;/);
-  assert.match(html, /--background: #F8FAFC;/);
+  assert.match(html, /--background: #141B2D;/);
+  assert.match(html, /--background: #F4F1EA;/);
 });
 
 test("motion effects are built into the hero and project cards, not a playground", () => {
@@ -531,6 +641,6 @@ test("motion effects are built into the hero and project cards, not a playground
   assert.match(html, /prefers-reduced-motion: reduce/);
 
   const serviceWorker = readFileSync(path.join(__dirname, "..", "service-worker.js"), "utf8");
-  assert.match(serviceWorker, /dilshaj-portfolio-shell-v35/);
+  assert.match(serviceWorker, /dilshaj-portfolio-shell-v40/);
   assert.doesNotMatch(serviceWorker, /assets\/motion-sequence\.svg/);
 });

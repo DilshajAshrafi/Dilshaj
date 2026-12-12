@@ -63,7 +63,7 @@ test("ordinary same-origin assets can still be cached", async () => {
   assert.deepEqual(worker.cachedRequests, [request]);
 });
 
-test("install preloads every hosted language pack", async () => {
+test("install preloads every language pack and text catalog", async () => {
   const worker = createWorker();
   let installPromise;
   worker.listeners.install({
@@ -72,6 +72,10 @@ test("install preloads every hosted language pack", async () => {
   await installPromise;
 
   assert.ok(worker.appShellRequests.includes("./index.html"));
+  const catalogs = worker.appShellRequests.filter((request) => String(request).includes("/translation-catalogs/"));
+  assert.equal(catalogs.length, 31);
+  assert.ok(catalogs.some((request) => String(request).endsWith("/translation-catalogs/hi.json")));
+  assert.ok(catalogs.some((request) => String(request).endsWith("/translation-catalogs/zh-CN.json")));
   const packs = worker.cachedRequests.filter((request) => String(request).includes("/language-packs/"));
   assert.equal(packs.length, 31);
   assert.ok(packs.some((request) => String(request).endsWith("/language-packs/hi.html")));

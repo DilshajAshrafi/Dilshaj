@@ -1,4 +1,4 @@
-const CACHE_NAME = "dilshaj-portfolio-shell-v35";
+const CACHE_NAME = "dilshaj-portfolio-shell-v40";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -15,6 +15,9 @@ const LANGUAGE_PACKS = [
   "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur", "es",
   "fr", "de", "pt-PT", "ar", "zh-CN", "ru", "ja", "ko", "it", "tr"
 ].map((language) => `./language-packs/${language}.html`);
+const LANGUAGE_CATALOGS = LANGUAGE_PACKS.map((packUrl) => packUrl
+  .replace("./language-packs/", "./translation-catalogs/")
+  .replace(/\.html$/, ".json"));
 
 async function cacheResponse(request, response) {
   if (!response.ok) return response;
@@ -31,7 +34,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(async (cache) => {
-        await cache.addAll(APP_SHELL);
+        await cache.addAll([...APP_SHELL, ...LANGUAGE_CATALOGS]);
         await Promise.all(LANGUAGE_PACKS.map(async (packUrl) => {
           const absoluteUrl = new URL(packUrl, self.location.href).href;
           try {

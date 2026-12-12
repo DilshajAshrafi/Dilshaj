@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0B1120">
+  <meta name="theme-color" content="#141B2D">
   <script>
     (function () {
       var preferredTheme = null;
@@ -14,7 +14,7 @@
       }
       if (preferredTheme === "light") {
         document.documentElement.dataset.theme = "light";
-        document.querySelector('meta[name="theme-color"]').content = "#F8FAFC";
+        document.querySelector('meta[name="theme-color"]').content = "#F4F1EA";
       }
     })();
   </script>
@@ -27,7 +27,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://dilshaj.vercel.app/">
   <meta property="og:image" content="https://dilshaj.vercel.app/assets/social-preview.jpg">
-  <meta property="og:image:alt" content="Dilshaj Ashrafi portfolio in midnight navy, slate, and electric cyan">
+  <meta property="og:image:alt" content="Dilshaj Ashrafi portfolio in ink navy, pearl white, and electric coral">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,60 +40,60 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    @property --background { syntax: "<color>"; inherits: true; initial-value: #0B1120; }
-    @property --surface { syntax: "<color>"; inherits: true; initial-value: #1E293B; }
-    @property --border { syntax: "<color>"; inherits: true; initial-value: #334155; }
-    @property --accent { syntax: "<color>"; inherits: true; initial-value: #38BDF8; }
-    @property --accent-hover { syntax: "<color>"; inherits: true; initial-value: #0EA5E9; }
-    @property --accent-tint { syntax: "<color>"; inherits: true; initial-value: rgba(56,189,248,.12); }
-    @property --button-text { syntax: "<color>"; inherits: true; initial-value: #0B1120; }
-    @property --primary-text { syntax: "<color>"; inherits: true; initial-value: #F8FAFC; }
-    @property --muted-text { syntax: "<color>"; inherits: true; initial-value: #94A3B8; }
+    @property --background { syntax: "<color>"; inherits: true; initial-value: #141B2D; }
+    @property --surface { syntax: "<color>"; inherits: true; initial-value: #1F293B; }
+    @property --border { syntax: "<color>"; inherits: true; initial-value: #3C465B; }
+    @property --accent { syntax: "<color>"; inherits: true; initial-value: #FF5A4E; }
+    @property --accent-hover { syntax: "<color>"; inherits: true; initial-value: #F04438; }
+    @property --accent-tint { syntax: "<color>"; inherits: true; initial-value: rgba(255,90,78,.12); }
+    @property --button-text { syntax: "<color>"; inherits: true; initial-value: #141B2D; }
+    @property --primary-text { syntax: "<color>"; inherits: true; initial-value: #F4F1EA; }
+    @property --muted-text { syntax: "<color>"; inherits: true; initial-value: #B8BEC9; }
     :root {
       color-scheme: dark;
-      --background: #0B1120;
-      --background-rgb: 11,17,32;
-      --surface: #1E293B;
-      --surface-rgb: 30,41,59;
-      --border: #334155;
-      --border-rgb: 51,65,85;
-      --accent: #38BDF8;
-      --accent-rgb: 56,189,248;
-      --accent-hover: #0EA5E9;
-      --accent-tint: rgba(56,189,248,.12);
-      --button-text: #0B1120;
-      --button-text-rgb: 11,17,32;
-      --primary-text: #F8FAFC;
-      --primary-text-rgb: 248,250,252;
-      --muted-text: #94A3B8;
-      --muted-text-rgb: 148,163,184;
+      --background: #141B2D;
+      --background-rgb: 20,27,45;
+      --surface: #1F293B;
+      --surface-rgb: 31,41,59;
+      --border: #3C465B;
+      --border-rgb: 60,70,91;
+      --accent: #FF5A4E;
+      --accent-rgb: 255,90,78;
+      --accent-hover: #F04438;
+      --accent-tint: rgba(255,90,78,.12);
+      --button-text: #141B2D;
+      --button-text-rgb: 20,27,45;
+      --primary-text: #F4F1EA;
+      --primary-text-rgb: 244,241,234;
+      --muted-text: #B8BEC9;
+      --muted-text-rgb: 184,190,201;
       --shadow-rgb: 0,0,0;
-      --overlay-rgb: 11,17,32;
+      --overlay-rgb: 20,27,45;
       --shadow: 0 18px 48px rgba(0,0,0,.32);
       --mono: "DM Mono", monospace;
       --sans: "Manrope", sans-serif;
     }
     [data-theme="light"] {
       color-scheme: light;
-      --background: #F8FAFC;
-      --background-rgb: 248,250,252;
-      --surface: #FFFFFF;
-      --surface-rgb: 255,255,255;
-      --border: #E2E8F0;
-      --border-rgb: 226,232,240;
-      --accent: #2563EB;
-      --accent-rgb: 37,99,235;
-      --accent-hover: #1D4ED8;
-      --accent-tint: #DBEAFE;
-      --button-text: #FFFFFF;
-      --button-text-rgb: 255,255,255;
-      --primary-text: #0F172A;
-      --primary-text-rgb: 15,23,42;
-      --muted-text: #475569;
-      --muted-text-rgb: 71,85,105;
-      --shadow-rgb: 15,23,42;
-      --overlay-rgb: 15,23,42;
-      --shadow: 0 18px 48px rgba(15,23,42,.12);
+      --background: #F4F1EA;
+      --background-rgb: 244,241,234;
+      --surface: #FFFCF6;
+      --surface-rgb: 255,252,246;
+      --border: #DDD6CB;
+      --border-rgb: 221,214,203;
+      --accent: #B2332A;
+      --accent-rgb: 178,51,42;
+      --accent-hover: #A93028;
+      --accent-tint: rgba(255,90,78,.14);
+      --button-text: #F4F1EA;
+      --button-text-rgb: 244,241,234;
+      --primary-text: #141B2D;
+      --primary-text-rgb: 20,27,45;
+      --muted-text: #555D6A;
+      --muted-text-rgb: 85,93,106;
+      --shadow-rgb: 20,27,45;
+      --overlay-rgb: 20,27,45;
+      --shadow: 0 18px 48px rgba(20,27,45,.12);
     }
 
     * { box-sizing: border-box; }
@@ -734,7 +734,7 @@
       .work, .labs, .terminal-section { background-image: radial-gradient(560px circle at var(--ambient-x) var(--ambient-y),rgba(var(--accent-rgb), 0.055),transparent 72%); background-attachment: fixed; }
       .contact { background-image: radial-gradient(560px circle at var(--ambient-x) var(--ambient-y),rgba(var(--accent-rgb), 0.055),transparent 72%),linear-gradient(120deg,var(--surface),var(--surface) 65%); background-attachment: fixed,scroll; }
     }
-    [data-theme="light"] body { background-image: radial-gradient(560px circle at var(--ambient-x,50vw) var(--ambient-y,30vh),rgba(var(--accent-rgb),.1),transparent 72%),radial-gradient(ellipse 54vw 70vh at 5% 22%,rgba(219,234,254,.72),transparent 78%),radial-gradient(ellipse 48vw 68vh at 96% 78%,rgba(var(--accent-rgb),.065),transparent 80%),linear-gradient(135deg,#F8FAFC 0%,#F1F6FF 52%,#F8FAFC 100%); background-attachment: fixed; }
+    [data-theme="light"] body { background-image: radial-gradient(560px circle at var(--ambient-x,50vw) var(--ambient-y,30vh),rgba(var(--accent-rgb),.1),transparent 72%),radial-gradient(ellipse 54vw 70vh at 5% 22%,rgba(255,90,78,.08),transparent 78%),radial-gradient(ellipse 48vw 68vh at 96% 78%,rgba(var(--accent-rgb),.065),transparent 80%),linear-gradient(135deg,#F4F1EA 0%,#FFF9F1 52%,#F4F1EA 100%); background-attachment: fixed; }
     [data-theme="light"] .hero,
     [data-theme="light"] .hero[data-day-phase="morning"],
     [data-theme="light"] .hero[data-day-phase="evening"] { background: radial-gradient(ellipse 58vw 65vh at 78% 24%,rgba(147,197,253,.54),transparent 76%),radial-gradient(ellipse 54vw 55vh at 20% 5%,rgba(186,230,253,.54),transparent 82%),linear-gradient(180deg,#CFE8FA 0%,#E4F3FC 62%,#F3FAFF 100%); }
@@ -892,6 +892,7 @@
       .theme-toggle { width: auto; min-width: 42px; min-height: 42px; padding: 0 10px; }
       .theme-toggle-label { display: none; }
       .language-control { width: 54px; flex: 0 0 54px; }
+      .language-feedback { bottom: calc(82px + env(safe-area-inset-bottom)); }
       .language-picker { justify-content: center; gap: 3px; padding: 0 4px; }
       .language-name { display: none; }
       .language-code { display: inline; }
@@ -1090,13 +1091,14 @@
             </optgroup>
           </select>
         </label>
-        <span class="language-feedback" id="language-feedback" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
       <button class="command-trigger" id="command-trigger" type="button" aria-haspopup="dialog" aria-controls="command-dialog" aria-label="Open command deck, Control or Command plus K" aria-keyshortcuts="Control+K Meta+K" title="Open command deck (Ctrl/Command+K)">CTRL K</button>
       <div class="nav-availability"><span class="status-dot"></span> WEB + APP DEVELOPMENT / AI</div>
       <span class="sr-only" id="theme-status" role="status" aria-live="polite" aria-atomic="true"></span>
     </nav>
   </header>
+
+  <span class="language-feedback" id="language-feedback" data-translation-preserve role="status" aria-live="polite" aria-atomic="true"></span>
 
   <dialog class="command-palette" id="command-dialog" aria-labelledby="command-title">
     <div class="command-palette-inner">
@@ -1598,13 +1600,13 @@
             <div class="contrast-tool">
               <div class="contrast-colors">
                 <label class="contrast-color" for="contrast-foreground">Text color
-                  <span class="contrast-color-picker"><input id="contrast-foreground" type="color" value="#F8FAFC"><span id="contrast-foreground-value">#F8FAFC</span></span>
+                  <span class="contrast-color-picker"><input id="contrast-foreground" type="color" value="#F4F1EA"><span id="contrast-foreground-value">#F4F1EA</span></span>
                 </label>
                 <label class="contrast-color" for="contrast-background">Background color
-                  <span class="contrast-color-picker"><input id="contrast-background" type="color" value="#0B1120"><span id="contrast-background-value">#0B1120</span></span>
+                  <span class="contrast-color-picker"><input id="contrast-background" type="color" value="#141B2D"><span id="contrast-background-value">#141B2D</span></span>
                 </label>
               </div>
-              <div class="contrast-preview" id="contrast-preview" style="color:#F8FAFC;background-color:#0B1120">
+              <div class="contrast-preview" id="contrast-preview" style="color:#F4F1EA;background-color:#141B2D">
                 <span class="contrast-preview-label">LIVE PREVIEW</span>
                 <strong>Readable design starts here.</strong>
                 <span>See how your text and background work together.</span>
@@ -1746,9 +1748,9 @@
     const themeStatus = document.querySelector("#theme-status");
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-    let themeAccentColor = "#38BDF8";
-    let themeAccentRgb = "56,189,248";
-    let themePrimaryTextRgb = "248,250,252";
+    let themeAccentColor = "#FF5A4E";
+    let themeAccentRgb = "255,90,78";
+    let themePrimaryTextRgb = "244,241,234";
     function updateTheme(theme, announce, persist) {
       const isLight = theme === "light";
       document.documentElement.dataset.theme = isLight ? "light" : "dark";
@@ -1757,7 +1759,7 @@
       themeToggle.title = `Switch to ${isLight ? "night" : "day"} mode`;
       themeToggleLabel.textContent = `${isLight ? "NIGHT" : "DAY"} MODE`;
       themeToggleIcon.textContent = isLight ? "☾" : "☀";
-      themeColorMeta.content = isLight ? "#F8FAFC" : "#0B1120";
+      themeColorMeta.content = isLight ? "#F4F1EA" : "#141B2D";
       const themeStyles = getComputedStyle(document.documentElement);
       themeAccentColor = themeStyles.getPropertyValue("--accent").trim();
       themeAccentRgb = themeStyles.getPropertyValue("--accent-rgb").trim();
@@ -3231,7 +3233,10 @@
           if (targetChild !== cursor) targetParent.insertBefore(targetChild, cursor);
           if (sourceChild.nodeType === Node.TEXT_NODE || sourceChild.nodeType === Node.COMMENT_NODE) {
             targetChild.data = sourceChild.data;
-          } else if (sourceChild.tagName !== "SCRIPT") {
+          } else if (
+            sourceChild.tagName !== "SCRIPT" &&
+            !targetChild.hasAttribute("data-translation-preserve")
+          ) {
             reconcileTranslatedChildren(targetChild, sourceChild);
           }
         } else {
@@ -3251,8 +3256,15 @@
       });
     }
 
+    function sanitizeTranslationSnapshot(cachedDocument) {
+      cachedDocument.querySelectorAll(
+        ".skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, #language-feedback"
+      ).forEach((element) => element.remove());
+    }
+
     function applyCachedTranslation(pageMarkup, language) {
       const cachedDocument = new DOMParser().parseFromString(pageMarkup, "text/html");
+      sanitizeTranslationSnapshot(cachedDocument);
       reconcileTranslatedChildren(document.body, cachedDocument.body);
       document.title = cachedDocument.title;
       activeSiteLanguage = language;
@@ -3260,6 +3272,187 @@
       siteLanguageSelect.value = language;
       updateLanguageBadge();
       updateLanguageDirection();
+    }
+
+    const dynamicTextRecords = new Map();
+    const dynamicAttributeRecords = new Map();
+    const translatedAttributes = ["aria-label", "alt", "placeholder", "title"];
+    let activeLanguageCatalog = null;
+    let dynamicContentObserver = null;
+
+    function normalizeCatalogKey(value) {
+      return value.replace(/\s+/g, " ").trim();
+    }
+
+    function preserveCatalogWhitespace(original, translated) {
+      const leading = original.match(/^\s*/)[0];
+      const trailing = original.match(/\s*$/)[0];
+      return `${leading}${translated}${trailing}`;
+    }
+
+    function isDynamicTranslationExcluded(element) {
+      return !element || element.closest(
+        'script, style, noscript, svg, [aria-hidden="true"], #assistant-reply, .assistant-result'
+      );
+    }
+
+    function protectDynamicContent(node) {
+      const element = node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      if (element && element !== document.body) {
+        element.setAttribute("data-translation-preserve", "");
+      }
+    }
+
+    function applyDynamicTextRecord(record) {
+      const translated = activeLanguageCatalog?.text?.[normalizeCatalogKey(record.original)];
+      if (typeof translated !== "string") {
+        record.lastApplied = null;
+        return;
+      }
+      const value = preserveCatalogWhitespace(record.original, translated);
+      record.lastApplied = value;
+      if (record.node.data !== value) record.node.data = value;
+    }
+
+    function applyDynamicAttributeRecord(record) {
+      const translated = activeLanguageCatalog?.attributes?.[record.attribute]?.[
+        normalizeCatalogKey(record.original)
+      ];
+      if (typeof translated !== "string") {
+        record.lastApplied = null;
+        return;
+      }
+      const value = preserveCatalogWhitespace(record.original, translated);
+      record.lastApplied = value;
+      if (record.element.getAttribute(record.attribute) !== value) {
+        record.element.setAttribute(record.attribute, value);
+      }
+    }
+
+    function rememberDynamicText(node) {
+      let record = dynamicTextRecords.get(node);
+      if (!record) {
+        record = { node, original: node.data, lastApplied: null };
+        dynamicTextRecords.set(node, record);
+      } else if (record.lastApplied !== node.data) {
+        record.original = node.data;
+        record.lastApplied = null;
+      }
+      applyDynamicTextRecord(record);
+    }
+
+    function rememberDynamicAttribute(element, attribute) {
+      let records = dynamicAttributeRecords.get(element);
+      if (!records) {
+        records = new Map();
+        dynamicAttributeRecords.set(element, records);
+      }
+      let record = records.get(attribute);
+      const currentValue = element.getAttribute(attribute);
+      if (!record) {
+        record = { element, attribute, original: currentValue, lastApplied: null };
+        records.set(attribute, record);
+      } else if (record.lastApplied !== currentValue) {
+        record.original = currentValue;
+        record.lastApplied = null;
+      }
+      applyDynamicAttributeRecord(record);
+    }
+
+    function collectDynamicTranslationRecords(root) {
+      if (root.nodeType === Node.TEXT_NODE) {
+        if (root.data.trim() && !isDynamicTranslationExcluded(root.parentElement)) {
+          rememberDynamicText(root);
+        }
+        return;
+      }
+      if (root.nodeType !== Node.ELEMENT_NODE || isDynamicTranslationExcluded(root)) return;
+
+      translatedAttributes.forEach((attribute) => {
+        if (root.hasAttribute(attribute)) rememberDynamicAttribute(root, attribute);
+      });
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        if (textNode.data.trim() && !isDynamicTranslationExcluded(textNode.parentElement)) {
+          rememberDynamicText(textNode);
+        }
+      }
+      root.querySelectorAll("*").forEach((element) => {
+        if (isDynamicTranslationExcluded(element)) return;
+        translatedAttributes.forEach((attribute) => {
+          if (element.hasAttribute(attribute)) rememberDynamicAttribute(element, attribute);
+        });
+      });
+    }
+
+    function restoreDynamicTranslationRecords() {
+      dynamicContentObserver?.disconnect();
+      dynamicContentObserver = null;
+      dynamicTextRecords.forEach((record, node) => {
+        if (node.isConnected && record.lastApplied !== null && node.data === record.lastApplied) {
+          node.data = record.original;
+        }
+        record.lastApplied = null;
+        if (!node.isConnected) dynamicTextRecords.delete(node);
+      });
+      dynamicAttributeRecords.forEach((records, element) => {
+        records.forEach((record) => {
+          if (
+            element.isConnected &&
+            record.lastApplied !== null &&
+            element.getAttribute(record.attribute) === record.lastApplied
+          ) {
+            element.setAttribute(record.attribute, record.original);
+          }
+          record.lastApplied = null;
+          if (!element.isConnected) records.delete(record.attribute);
+        });
+        if (!element.isConnected) dynamicAttributeRecords.delete(element);
+      });
+      activeLanguageCatalog = null;
+    }
+
+    function observeDynamicContent(catalog) {
+      activeLanguageCatalog = catalog;
+      dynamicTextRecords.forEach((record) => {
+        if (record.node.isConnected) applyDynamicTextRecord(record);
+      });
+      dynamicAttributeRecords.forEach((records, element) => {
+        if (element.isConnected) records.forEach(applyDynamicAttributeRecord);
+      });
+
+      dynamicContentObserver = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          if (mutation.type === "characterData") {
+            const record = dynamicTextRecords.get(mutation.target);
+            if (record && record.lastApplied === mutation.target.data) return;
+            protectDynamicContent(mutation.target);
+            rememberDynamicText(mutation.target);
+            return;
+          }
+          if (mutation.type === "attributes") {
+            const records = dynamicAttributeRecords.get(mutation.target);
+            const record = records?.get(mutation.attributeName);
+            if (record && record.lastApplied === mutation.target.getAttribute(mutation.attributeName)) return;
+            protectDynamicContent(mutation.target);
+            rememberDynamicAttribute(mutation.target, mutation.attributeName);
+            return;
+          }
+          mutation.addedNodes.forEach((node) => {
+            if (node.nodeType !== Node.ELEMENT_NODE && node.nodeType !== Node.TEXT_NODE) return;
+            protectDynamicContent(node);
+            collectDynamicTranslationRecords(node);
+          });
+        });
+      });
+      dynamicContentObserver.observe(document.body, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+        attributes: true,
+        attributeFilter: translatedAttributes,
+      });
     }
 
     let languageRequestId = 0;
@@ -3282,11 +3475,17 @@
       setLanguageFeedback(`Loading the ${selectedOption.dataset.name} language pack.`);
 
       try {
-        const response = await fetch(`./language-packs/${encodeURIComponent(language)}.html`);
-        if (!response.ok) throw new Error(`Language pack request failed with status ${response.status}.`);
-        const pageMarkup = await response.text();
+        const [packResponse, catalogResponse] = await Promise.all([
+          fetch(`./language-packs/${encodeURIComponent(language)}.html`),
+          fetch(`./translation-catalogs/${encodeURIComponent(language)}.json`),
+        ]);
+        if (!packResponse.ok) throw new Error(`Language pack request failed with status ${packResponse.status}.`);
+        if (!catalogResponse.ok) throw new Error(`Language catalog request failed with status ${catalogResponse.status}.`);
+        const [pageMarkup, catalog] = await Promise.all([packResponse.text(), catalogResponse.json()]);
         if (requestId !== languageRequestId || activeSiteLanguage !== language) return;
+        restoreDynamicTranslationRecords();
         applyCachedTranslation(pageMarkup, language);
+        observeDynamicContent(catalog);
         saveLanguagePreference(language);
         setLanguageFeedback(`${selectedOption.dataset.name} pack is ready offline.`, true);
       } catch (error) {
@@ -3303,6 +3502,7 @@
 
     updateLanguageBadge();
     updateLanguageDirection();
+    observeDynamicContent(null);
     if (activeSiteLanguage !== "en") loadLanguagePack(activeSiteLanguage, "en");
     siteLanguageSelect.addEventListener("change", () => {
       const selectedOption = siteLanguageSelect.selectedOptions[0];
