@@ -40,7 +40,7 @@ function createScene() {
   }
   const document = {
     hidden: false,
-    documentElement: { classList: { add() {} } },
+    documentElement: { dataset: { theme: "dark" }, classList: { add() {} } },
     addEventListener() {},
     querySelector: () => ({ value: "", addEventListener() {} }),
     querySelectorAll: () => [],

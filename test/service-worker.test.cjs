@@ -6,8 +6,10 @@ const { runInNewContext } = require("node:vm");
 function createWorker() {
   const listeners = {};
   const cachedRequests = [];
+  const appShellRequests = [];
   const cache = {
     put: async (request) => cachedRequests.push(request),
+    addAll: async (requests) => appShellRequests.push(...requests),
   };
   const caches = {
     open: async () => cache,
@@ -15,13 +17,17 @@ function createWorker() {
   };
   const response = { ok: true, clone() { return this; } };
   const self = {
-    location: { origin: "https://portfolio.example" },
+    location: {
+      origin: "https://portfolio.example",
+      href: "https://portfolio.example/service-worker.js",
+    },
     addEventListener: (name, listener) => { listeners[name] = listener; },
+    skipWaiting: async () => {},
   };
   runInNewContext(readFileSync("service-worker.js", "utf8"), {
     self, caches, URL, fetch: async () => response, console,
   });
-  return { listeners, cachedRequests, response };
+  return { listeners, cachedRequests, appShellRequests, response };
 }
 
 function dispatchFetch(worker, options = {}) {
@@ -55,4 +61,19 @@ test("ordinary same-origin assets can still be cached", async () => {
   const { request, response } = dispatchFetch(worker, { destination: "image" });
   assert.equal(await response, worker.response);
   assert.deepEqual(worker.cachedRequests, [request]);
+});
+
+test("install preloads every hosted language pack", async () => {
+  const worker = createWorker();
+  let installPromise;
+  worker.listeners.install({
+    waitUntil(promise) { installPromise = promise; },
+  });
+  await installPromise;
+
+  assert.ok(worker.appShellRequests.includes("./index.html"));
+  const packs = worker.cachedRequests.filter((request) => String(request).includes("/language-packs/"));
+  assert.equal(packs.length, 31);
+  assert.ok(packs.some((request) => String(request).endsWith("/language-packs/hi.html")));
+  assert.ok(packs.some((request) => String(request).endsWith("/language-packs/zh-CN.html")));
 });

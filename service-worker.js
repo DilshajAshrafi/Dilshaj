@@ -1,7 +1,8 @@
-const CACHE_NAME = "dilshaj-portfolio-shell-v23";
+const CACHE_NAME = "dilshaj-portfolio-shell-v35";
 const APP_SHELL = [
   "./",
   "./index.html",
+  "./thank-you.html",
   "./resume.html",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
@@ -9,6 +10,11 @@ const APP_SHELL = [
   "./assets/app-icon-512.png",
   "./assets/dilshaj-face-cropped.jpg"
 ];
+const LANGUAGE_PACKS = [
+  "as", "bn", "doi", "gu", "hi", "kn", "gom", "mai", "ml", "mni-Mtei",
+  "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur", "es",
+  "fr", "de", "pt-PT", "ar", "zh-CN", "ru", "ja", "ko", "it", "tr"
+].map((language) => `./language-packs/${language}.html`);
 
 async function cacheResponse(request, response) {
   if (!response.ok) return response;
@@ -24,8 +30,20 @@ async function cacheResponse(request, response) {
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
-      .then(() => self.skipWaiting())
+      .then(async (cache) => {
+        await cache.addAll(APP_SHELL);
+        await Promise.all(LANGUAGE_PACKS.map(async (packUrl) => {
+          const absoluteUrl = new URL(packUrl, self.location.href).href;
+          try {
+            const response = await fetch(absoluteUrl);
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            await cache.put(absoluteUrl, response);
+          } catch (error) {
+            console.warn(`Offline language pack preload failed for ${packUrl}:`, error.message);
+          }
+        }));
+        return self.skipWaiting();
+      })
   );
 });
 
