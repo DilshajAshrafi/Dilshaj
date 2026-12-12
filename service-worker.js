@@ -1,13 +1,10 @@
-const CACHE_NAME = "dilshaj-portfolio-shell-v17";
+const CACHE_NAME = "dilshaj-portfolio-shell-v23";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./resume.html",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
-  "./assets/earth.svg",
-  "./assets/earth-clouds.svg",
-  "./assets/moon.svg",
   "./assets/app-icon-192.png",
   "./assets/app-icon-512.png",
   "./assets/dilshaj-face-cropped.jpg"

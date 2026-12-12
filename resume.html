@@ -5,34 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Project-focused resume for Dilshaj Ashrafi, a CSE + AI student focused on web and application development and artificial intelligence.">
   <meta name="author" content="Dilshaj Ashrafi">
-  <meta name="theme-color" content="#05090d">
+  <meta name="theme-color" content="#0B1120">
+  <script>
+    (function () {
+      try {
+        if (window.localStorage.getItem("dilshaj-portfolio-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').content = "#F8FAFC";
+        }
+      } catch (error) {
+        console.warn("Theme preference could not be read:", error);
+      }
+    })();
+  </script>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Resume — Dilshaj Ashrafi</title>
   <style>
-    :root { color-scheme: dark; --green:#b7fa63; --blue:#47b8ff; --ink:#080d11; --text:#edf5f5; --muted:#a2b0b4; --line:rgba(255,255,255,.13); }
+    :root {
+      color-scheme: dark;
+      --background:#0B1120;
+      --surface:#1E293B;
+      --border:#334155;
+      --accent:#38BDF8;
+      --accent-rgb:56,189,248;
+      --accent-hover:#0EA5E9;
+      --accent-tint:rgba(56,189,248,.12);
+      --button-text:#0B1120;
+      --primary-text:#F8FAFC;
+      --muted-text:#94A3B8;
+    }
+    [data-theme="light"] {
+      color-scheme: light;
+      --background:#F8FAFC;
+      --surface:#FFFFFF;
+      --border:#E2E8F0;
+      --accent:#2563EB;
+      --accent-rgb:37,99,235;
+      --accent-hover:#1D4ED8;
+      --accent-tint:#DBEAFE;
+      --button-text:#FFFFFF;
+      --primary-text:#0F172A;
+      --muted-text:#475569;
+    }
     * { box-sizing:border-box; }
-    body { margin:0; background:#05090d; color:var(--text); font:14px/1.65 "Segoe UI",Arial,sans-serif; }
+    body { margin:0; background:var(--background); color:var(--primary-text); font:14px/1.65 "Segoe UI",Arial,sans-serif; transition:background-color .25s ease,color .25s ease; }
     a { color:inherit; }
     .toolbar { width:min(900px,calc(100% - 40px)); margin:24px auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
-    .toolbar a { color:var(--green); text-decoration:none; font-size:12px; }
-    .toolbar button { padding:11px 16px; border:0; background:var(--green); color:#07100b; font-weight:700; cursor:pointer; }
-    .resume { width:min(900px,calc(100% - 40px)); margin:0 auto 50px; padding:clamp(25px,6vw,58px); border:1px solid var(--line); background:linear-gradient(145deg,#0b141a,#080d11 70%); }
-    .eyebrow { color:var(--green); font:10px Consolas,monospace; letter-spacing:.16em; text-transform:uppercase; }
+    .toolbar a { color:var(--accent); text-decoration:none; font-size:12px; }
+    .toolbar button, .theme-toggle { padding:11px 16px; border:1px solid var(--border); border-radius:6px; background:var(--accent); color:var(--button-text); font-weight:700; cursor:pointer; transition:background-color .25s ease,color .25s ease,border-color .25s ease; }
+    .toolbar button:hover { background:var(--accent-hover); }
+    .resume { width:min(900px,calc(100% - 40px)); margin:0 auto 50px; padding:clamp(25px,6vw,58px); border:1px solid var(--border); background:var(--surface); transition:background-color .25s ease,color .25s ease,border-color .25s ease; }
+    .eyebrow { color:var(--accent); font:10px Consolas,monospace; letter-spacing:.16em; text-transform:uppercase; }
     .resume-heading { display:grid; grid-template-columns:112px minmax(0,1fr); align-items:center; gap:24px; }
-    .resume-photo { width:112px; height:112px; object-fit:cover; object-position:center 32%; border:2px solid rgba(183,250,99,.75); border-radius:50%; box-shadow:0 0 0 7px rgba(71,184,255,.07),0 0 30px rgba(71,184,255,.13); }
+    .resume-photo { width:112px; height:112px; object-fit:cover; object-position:center 32%; border:2px solid var(--accent); border-radius:50%; box-shadow:0 0 0 7px var(--accent-tint),0 0 30px rgba(var(--accent-rgb),.13); }
     h1 { margin:10px 0 0; font-size:clamp(36px,7vw,58px); letter-spacing:-.06em; line-height:1; }
-    .role { margin:12px 0; color:var(--blue); font-size:16px; }
-    .contact { display:flex; flex-wrap:wrap; gap:8px 18px; padding-bottom:22px; border-bottom:1px solid var(--line); color:var(--muted); font-size:12px; }
+    .role { margin:12px 0; color:var(--accent); font-size:16px; }
+    .contact { display:flex; flex-wrap:wrap; gap:8px 18px; padding-bottom:22px; border-bottom:1px solid var(--border); color:var(--muted-text); font-size:12px; }
     .contact a { text-decoration:none; }
     section { margin-top:25px; }
-    h2 { margin:0 0 10px; color:var(--green); font:11px Consolas,monospace; letter-spacing:.13em; text-transform:uppercase; }
-    p { margin:0; color:#c2ccce; }
-    .project { padding:13px 0; border-top:1px solid var(--line); }
+    h2 { margin:0 0 10px; color:var(--accent); font:11px Consolas,monospace; letter-spacing:.13em; text-transform:uppercase; }
+    p { margin:0; color:var(--muted-text); }
+    .project { padding:13px 0; border-top:1px solid var(--border); }
     .project h3 { margin:0 0 4px; font-size:15px; }
     .project p { font-size:12px; }
-    .project a { display:inline-block; margin-top:5px; color:var(--blue); font-size:11px; }
-    .skills { color:#c2ccce; }
-    .note { margin-top:24px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:10px; }
+    .project a { display:inline-block; margin-top:5px; color:var(--accent); font-size:11px; }
+    .skills { color:var(--muted-text); }
+    .note { margin-top:24px; padding-top:14px; border-top:1px solid var(--border); color:var(--muted-text); font-size:10px; }
+    .theme-toggle { padding:8px 12px; font-size:11px; }
     @media (max-width:520px) {
       .resume-heading { grid-template-columns:84px minmax(0,1fr); gap:16px; }
       .resume-photo { width:84px; height:84px; }
@@ -61,6 +100,7 @@
   <div class="toolbar">
     <a href="index.html">← BACK TO PORTFOLIO</a>
     <a href="resume.pdf" download>DOWNLOAD PDF ↓</a>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">LIGHT MODE</button>
     <button type="button" onclick="window.print()">PRINT / SAVE AS PDF</button>
   </div>
   <main class="resume">
@@ -116,5 +156,27 @@
     </section>
     <p class="note">This project-focused resume uses information published in Dilshaj's portfolio. Add education, employment history, dates, and measurable outcomes before using it as a formal job-application CV.</p>
   </main>
+  <script>
+    const themeToggle = document.querySelector("#theme-toggle");
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    function updateTheme(theme, persist) {
+      const isLight = theme === "light";
+      document.documentElement.dataset.theme = isLight ? "light" : "dark";
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute("aria-label", `Switch to ${isLight ? "dark" : "light"} mode`);
+      themeToggle.textContent = `${isLight ? "DARK" : "LIGHT"} MODE`;
+      themeColorMeta.content = isLight ? "#F8FAFC" : "#0B1120";
+      if (persist === false) return;
+      try {
+        window.localStorage.setItem("dilshaj-portfolio-theme", isLight ? "light" : "dark");
+      } catch (error) {
+        console.warn("Theme preference could not be saved:", error);
+      }
+    }
+    updateTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark", false);
+    themeToggle.addEventListener("click", () => {
+      updateTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+    });
+  </script>
 </body>
 </html>

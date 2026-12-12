@@ -168,3 +168,100 @@ test("gallery switches between project screenshot and illustration, including lo
   assert.equal(image.hidden, true);
   assert.match(caption.textContent, /could not be loaded/);
 });
+
+test("phone navigation is a labeled five-tab bar with no expandable plus control", () => {
+  const nav = html.match(/<div class="nav-links" id="primary-navigation-links">([\s\S]*?)<\/div>/);
+  assert.ok(nav, "Primary navigation must be present");
+  const mobileTabs = [...nav[1].matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)]
+    .filter(([, href]) => ["#top", "#work", "#about", "#labs", "#contact"].includes(href));
+  assert.equal(mobileTabs.length, 5);
+  for (const [, , markup] of mobileTabs) {
+    assert.match(markup, /class="nav-icon" aria-hidden="true"/);
+    assert.match(markup, /<span>(Home|Work|About|Labs|Contact)<\/span>/);
+  }
+  assert.doesNotMatch(html, /id="mobile-nav-toggle"|mobile-nav-icon/);
+  assert.match(html, /grid-template-columns: repeat\(5, minmax\(0, 1fr\)\)/);
+  assert.match(html, /homeNavLink\.setAttribute\("aria-current", "location"\)/);
+});
+
+test("home hero has no solar-system artwork or Earth controls", () => {
+  const hero = html.slice(html.indexOf('<section class="hero"'), html.indexOf("</section>", html.indexOf('<section class="hero"')));
+  assert.ok(hero.length > 0, "Home hero must be present");
+  assert.doesNotMatch(hero, /class="orbital"|solar-orbit-track|earth-telemetry|cloud-toggle|earth-facts-trigger/);
+  assert.doesNotMatch(html, /id="earth-facts-dialog"|id="cloud-toggle"/);
+  assert.match(hero, /id="hero-welcome"/);
+});
+
+test("Kisaan Sathi project artwork retains its plant illustration", () => {
+  const projectStart = html.indexOf('id="project-kisaan"');
+  const nextProject = html.indexOf('id="project-ai"', projectStart);
+  const kisaanCard = html.slice(projectStart, nextProject);
+  assert.ok(projectStart !== -1 && nextProject !== -1, "Kisaan Sathi card must be present");
+  assert.match(kisaanCard, /class="scene-sway"/);
+  assert.doesNotMatch(kisaanCard, /<image href="assets\/earth\.svg"/);
+});
+
+test("theme toggle applies the palette, updates its accessible state, and persists the selection", () => {
+  const label = { textContent: "LIGHT MODE" };
+  const icon = { textContent: "L" };
+  const toggle = {
+    attributes: { "aria-pressed": "false" },
+    handlers: {},
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(name, handler) { this.handlers[name] = handler; },
+    querySelector(selector) { return selector === ".theme-toggle-label" ? label : icon; },
+  };
+  const status = { textContent: "" };
+  const themeColor = { content: "#0B1120" };
+  const document = {
+    documentElement: { dataset: {} },
+    querySelector(selector) {
+      return {
+        "#theme-toggle": toggle,
+        "#theme-status": status,
+        'meta[name="theme-color"]': themeColor,
+      }[selector];
+    },
+  };
+  const saved = {};
+  const window = {
+    localStorage: {
+      setItem(key, value) { saved[key] = value; },
+    },
+  };
+  const getComputedStyle = (element) => ({
+    getPropertyValue(property) {
+      const light = element.dataset.theme === "light";
+      return {
+        "--accent": light ? "#2563EB" : "#38BDF8",
+        "--accent-rgb": light ? "37,99,235" : "56,189,248",
+        "--primary-text-rgb": light ? "15,23,42" : "248,250,252",
+      }[property];
+    },
+  });
+
+  vm.runInNewContext(scriptBetween(
+    '    const themePreferenceKey = "dilshaj-portfolio-theme";',
+    '    const canvas = document.querySelector("#starfield");',
+  ), { document, window, getComputedStyle });
+
+  assert.equal(document.documentElement.dataset.theme, "dark");
+  assert.equal(toggle.attributes["aria-pressed"], "false");
+  assert.equal(toggle.attributes["aria-label"], "Switch to light mode");
+  assert.equal(label.textContent, "LIGHT MODE");
+  assert.equal(saved["dilshaj-portfolio-theme"], undefined);
+
+  toggle.handlers.click();
+  assert.equal(document.documentElement.dataset.theme, "light");
+  assert.equal(toggle.attributes["aria-pressed"], "true");
+  assert.equal(toggle.attributes["aria-label"], "Switch to dark mode");
+  assert.equal(label.textContent, "DARK MODE");
+  assert.equal(themeColor.content, "#F8FAFC");
+  assert.equal(saved["dilshaj-portfolio-theme"], "light");
+  assert.equal(status.textContent, "Light mode enabled.");
+
+  toggle.handlers.click();
+  assert.equal(document.documentElement.dataset.theme, "dark");
+  assert.equal(themeColor.content, "#0B1120");
+  assert.equal(saved["dilshaj-portfolio-theme"], "dark");
+});

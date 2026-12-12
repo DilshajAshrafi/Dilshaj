@@ -48,6 +48,7 @@ function createScene() {
   const scene = vm.createContext({
     canvas, context: drawing, document, performanceLite: false, prefersReducedMotion: false,
     motionLimited: false, experience: { motion: "auto", text: "normal", contrast: "normal" },
+    themeAccentColor: "#38BDF8", themeAccentRgb: "56,189,248", themePrimaryTextRgb: "248,250,252",
     window: { devicePixelRatio: 1, PerformanceObserver, addEventListener() {} },
     PerformanceObserver, IntersectionObserver,
     syncLocalClock() {},
