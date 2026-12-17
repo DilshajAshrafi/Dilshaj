@@ -26,7 +26,7 @@
     "EN": "ZH",
     "WEB + APP DEVELOPMENT / AI": "网站及应用开发/人工智能",
     "PORTFOLIO / COMMAND DECK": "投资组合/指挥甲板",
-    "Ã—": "",
+    "×": "",
     "Search pages and projects": "搜索页面和项目",
     "Selected work": "精选作品",
     "Browse featured projects": "浏览特色项目",
@@ -119,8 +119,6 @@
     "WEB DEVELOPMENT": "网站开发",
     "APPLICATION DEVELOPMENT": "应用程序开发",
     "ARTIFICIAL INTELLIGENCE": "人工智能",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "它的工具融合了反思和日常专注功能。浏览案例文件查看源代码，并尝试一个简单的计时器演示。",
     "BUILD / TRANSPARENT DEMOS": "构建/透明演示",
     "Say what a demo actually does.": "说明一下演示版实际能做什么。",
@@ -157,7 +155,16 @@
     "VIEW / PRINT CV": "查看/打印简历",
     "© 2026 DILSHAJ ASHRAFI": "© 2026 迪尔沙杰·阿什拉菲",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "由谷歌翻译 · 首次使用后可离线使用",
-    "BACK TO TOP ↑": "返回顶部 ↑"
+    "BACK TO TOP ↑": "返回顶部 ↑",
+    "Selected projects": "精选作品",
+    "Profile": "关于迪尔沙吉",
+    "Technical focus": "重点、技能和里程碑",
+    "Application development": "网站和应用程序开发",
+    "Flagship Deployments": "案例研究",
+    "ALL FOCUS": "所有项目",
+    "WEB & APP": "网站和应用程序开发",
+    "AI SYSTEMS": "人工智能",
+    "Skills": "网站开发"
   },
   "attributes": {
     "aria-label": {

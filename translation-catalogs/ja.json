@@ -23,10 +23,8 @@
     "DAY MODE": "デイモード",
     "English": "Japanese",
     "EN": "JA",
-    "CTRL K": "Ctrl+K",
     "WEB + APP DEVELOPMENT / AI": "ウェブ＋アプリ開発／AI",
     "PORTFOLIO / COMMAND DECK": "ポートフォリオ／コマンドデッキ",
-    "Ã—": "×",
     "Search pages and projects": "ページとプロジェクトを検索",
     "Selected work": "厳選作品",
     "Browse featured projects": "注目のプロジェクトを閲覧する",
@@ -114,8 +112,6 @@
     "WEB DEVELOPMENT": "ウェブ開発",
     "APPLICATION DEVELOPMENT": "アプリケーション開発",
     "ARTIFICIAL INTELLIGENCE": "人工知能",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "そのツールは、内省機能と日常的な集中力向上機能を兼ね備えています。事例ファイルを調べて出典を確認し、簡単なタイマーのデモをお試しください。",
     "BUILD / TRANSPARENT DEMOS": "構築／透明デモ",
     "Say what a demo actually does.": "デモが実際に何をするのか説明してください。",
@@ -152,7 +148,16 @@
     "VIEW / PRINT CV": "履歴書の表示／印刷",
     "© 2026 DILSHAJ ASHRAFI": "© 2026 ディルシャジ・アシュラフィ",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "Google翻訳 · 初回使用後はオフライン",
-    "BACK TO TOP ↑": "ページトップへ戻る↑"
+    "BACK TO TOP ↑": "ページトップへ戻る↑",
+    "Selected projects": "厳選作品",
+    "Profile": "ディルシャジについて",
+    "Technical focus": "焦点、スキル、そしてマイルストーン",
+    "Application development": "ウェブ＆アプリ開発",
+    "Flagship Deployments": "事例研究",
+    "ALL FOCUS": "すべてのプロジェクト",
+    "WEB & APP": "ウェブ＆アプリ開発",
+    "AI SYSTEMS": "人工知能",
+    "Skills": "ウェブ開発"
   },
   "attributes": {
     "aria-label": {

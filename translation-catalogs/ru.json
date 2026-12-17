@@ -12,7 +12,6 @@
     "Sound starts at your saved level. Adjust it anytime with the music controls.": "Звук воспроизводится с сохраненного вами уровня. Вы можете изменить его в любое время с помощью элементов управления музыкой.",
     "SKIP TO CONTENT": "ПЕРЕЙТИ К СОДЕРЖАНИЮ",
     "BACK TO TOP": "ВЕРНУТЬСЯ НАВЕРХ",
-    "DA": "ДА",
     "DILSHAJ ASHRAFI": "Дилшадж Ашрафи",
     "Home": "Главная",
     "Work": "Работа",
@@ -26,7 +25,7 @@
     "EN": "RU",
     "WEB + APP DEVELOPMENT / AI": "Разработка веб-приложений и мобильных приложений / Искусственный интеллект",
     "PORTFOLIO / COMMAND DECK": "ПОРТФОЛИО / КОМАНДНАЯ ПАЛУБА",
-    "Ã—": "Ö",
+    "×": "Ö",
     "Search pages and projects": "Поиск страниц и проектов",
     "Selected work": "Избранные работы",
     "Browse featured projects": "Просмотрите избранные проекты",
@@ -117,8 +116,6 @@
     "WEB DEVELOPMENT": "Веб-разработка",
     "APPLICATION DEVELOPMENT": "РАЗРАБОТКА ПРИЛОЖЕНИЙ",
     "ARTIFICIAL INTELLIGENCE": "ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "Его инструменты сочетают в себе функции рефлексии и концентрации внимания в повседневной жизни. Изучите материалы дела, чтобы увидеть источник информации, и попробуйте небольшую демонстрационную версию таймера.",
     "BUILD / TRANSPARENT DEMOS": "СОЗДАНИЕ / ПРОЗРАЧНЫЕ ДЕМОНСТРАЦИИ",
     "Say what a demo actually does.": "Опишите, что именно делает демонстрационная версия.",
@@ -153,7 +150,16 @@
     "VIEW / PRINT CV": "ПРОСМОТР / РАСПЕЧАТКА РЕЗЮМЕ",
     "© 2026 DILSHAJ ASHRAFI": "© 2026 Дилшадж Ашрафи",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "Перевод выполнен Google · Работает в автономном режиме после первого использования",
-    "BACK TO TOP ↑": "ВЕРНУТЬСЯ НАВЕРХ ↑"
+    "BACK TO TOP ↑": "ВЕРНУТЬСЯ НАВЕРХ ↑",
+    "Selected projects": "Избранные работы",
+    "Profile": "О Дилшадж",
+    "Technical focus": "Фокус, навыки и этапы",
+    "Application development": "Разработка веб-сайтов и мобильных приложений",
+    "Flagship Deployments": "Примеры из практики",
+    "ALL FOCUS": "Все проекты",
+    "WEB & APP": "Разработка веб-сайтов и мобильных приложений",
+    "AI SYSTEMS": "Искусственный интеллект",
+    "Skills": "Веб-разработка"
   },
   "attributes": {
     "aria-label": {

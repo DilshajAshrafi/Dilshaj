@@ -72,6 +72,9 @@ test("install preloads every language pack and text catalog", async () => {
   await installPromise;
 
   assert.ok(worker.appShellRequests.includes("./index.html"));
+  for (const page of ["./work.html", "./cli.html", "./about.html", "./labs.html", "./collaborate.html", "./contact.html", "./styles.css", "./site.js"]) {
+    assert.ok(worker.appShellRequests.includes(page), `App shell must cache ${page}`);
+  }
   const catalogs = worker.appShellRequests.filter((request) => String(request).includes("/translation-catalogs/"));
   assert.equal(catalogs.length, 31);
   assert.ok(catalogs.some((request) => String(request).endsWith("/translation-catalogs/hi.json")));

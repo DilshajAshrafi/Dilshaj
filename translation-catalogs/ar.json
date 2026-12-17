@@ -119,8 +119,6 @@
     "WEB DEVELOPMENT": "تطوير الويب",
     "APPLICATION DEVELOPMENT": "تطوير التطبيقات",
     "ARTIFICIAL INTELLIGENCE": "الذكاء الاصطناعي",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "تجمع أدواته بين ميزات التأمل والتركيز اليومي. استكشف ملف الحالة للاطلاع على المصدر وجرّب عرضًا توضيحيًا لمؤقت صغير.",
     "BUILD / TRANSPARENT DEMOS": "بناء / عروض توضيحية شفافة",
     "Say what a demo actually does.": "اشرح ما يفعله العرض التوضيحي فعلياً.",
@@ -157,7 +155,16 @@
     "VIEW / PRINT CV": "عرض / طباعة السيرة الذاتية",
     "© 2026 DILSHAJ ASHRAFI": "© 2026 ديلشاج أشرفي",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "ترجمات جوجل · غير متصل بالإنترنت بعد الاستخدام الأول",
-    "BACK TO TOP ↑": "العودة إلى الأعلى ↑"
+    "BACK TO TOP ↑": "العودة إلى الأعلى ↑",
+    "Selected projects": "العمل المختار",
+    "Profile": "حول دلشاج",
+    "Technical focus": "التركيز والمهارات والمعالم الرئيسية",
+    "Application development": "تطوير مواقع الويب والتطبيقات",
+    "Flagship Deployments": "دراسات حالة",
+    "ALL FOCUS": "جميع المشاريع",
+    "WEB & APP": "تطوير مواقع الويب والتطبيقات",
+    "AI SYSTEMS": "الذكاء الاصطناعي",
+    "Skills": "تطوير الويب"
   },
   "attributes": {
     "aria-label": {

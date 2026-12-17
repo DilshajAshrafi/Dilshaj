@@ -12,7 +12,6 @@
     "Sound starts at your saved level. Adjust it anytime with the music controls.": "ଶବ୍ଦ ଆପଣଙ୍କ ସେଭ୍ ହୋଇଥିବା ସ୍ତରରେ ଆରମ୍ଭ ହୁଏ। ସଙ୍ଗୀତ ନିୟନ୍ତ୍ରଣ ସହିତ ଯେକୌଣସି ସମୟରେ ଏହାକୁ ଆଡଜଷ୍ଟ କରନ୍ତୁ।",
     "SKIP TO CONTENT": "ବିଷୟବସ୍ତୁକୁ ଯାଆନ୍ତୁ",
     "BACK TO TOP": "ଉପରକୁ ଫେରନ୍ତୁ",
-    "DA": "ଡିଏ",
     "DILSHAJ ASHRAFI": "ଦିଲଶାଜ ଆଶ୍ରାଫି",
     "Home": "ଘର",
     "Work": "କାମ",
@@ -25,7 +24,6 @@
     "DAY MODE": "ଡେ ମୋଡ୍",
     "English": "Odia",
     "EN": "OR",
-    "CTRL K": "CTRL K Keyboard",
     "WEB + APP DEVELOPMENT / AI": "ୱେବ୍ + ଆପ୍ ଡେଭଲପମେଣ୍ଟ / ଏଆଇ",
     "PORTFOLIO / COMMAND DECK": "ପୋର୍ଟଫୋଲିଓ / କମାଣ୍ଡ ଡେକ୍",
     "Search pages and projects": "ପୃଷ୍ଠା ଏବଂ ପ୍ରୋଜେକ୍ଟ ସନ୍ଧାନ କରନ୍ତୁ",
@@ -118,8 +116,6 @@
     "WEB DEVELOPMENT": "ୱେବ୍ ଡେଭଲପମେଣ୍ଟ୍",
     "APPLICATION DEVELOPMENT": "ଆବେଦନ ବିକାଶ",
     "ARTIFICIAL INTELLIGENCE": "କୃତ୍ରିମ ବୁଦ୍ଧିମତା",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "ଏହାର ଉପକରଣଗୁଡ଼ିକ ପ୍ରତିଫଳନ ଏବଂ ପ୍ରତିଦିନର ଫୋକସ୍ ବୈଶିଷ୍ଟ୍ୟଗୁଡ଼ିକୁ ମିଶ୍ରଣ କରେ। ଉତ୍ସ ଦେଖିବା ପାଇଁ କେସ୍ ଫାଇଲ୍ ଅନୁସନ୍ଧାନ କରନ୍ତୁ ଏବଂ ଏକ ଛୋଟ ଟାଇମର୍ ଡେମୋ ଚେଷ୍ଟା କରନ୍ତୁ।",
     "BUILD / TRANSPARENT DEMOS": "ନିର୍ମାଣ / ସ୍ୱଚ୍ଛ ଡେମୋଗୁଡ଼ିକ",
     "Say what a demo actually does.": "ଏକ ଡେମୋ ପ୍ରକୃତରେ କ'ଣ କରେ କୁହନ୍ତୁ।",
@@ -157,7 +153,16 @@
     "VIEW / PRINT CV": "ସିଭି ଦେଖନ୍ତୁ / ପ୍ରିଣ୍ଟ କରନ୍ତୁ",
     "© 2026 DILSHAJ ASHRAFI": "© ୨୦୨୬ ଦିଲଶାଜ ଆଶ୍ରାଫି",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "ପ୍ରଥମ ବ୍ୟବହାର ପରେ GOOGLE · ଅଫଲାଇନ୍ ଦ୍ୱାରା ଅନୁବାଦ",
-    "BACK TO TOP ↑": "ଉପରକୁ ଫେରନ୍ତୁ ↑"
+    "BACK TO TOP ↑": "ଉପରକୁ ଫେରନ୍ତୁ ↑",
+    "Selected projects": "ଚୟନିତ କାର୍ଯ୍ୟ",
+    "Profile": "ଦିଲସାଜଙ୍କ ବିଷୟରେ",
+    "Technical focus": "ଧ୍ୟାନ, ଦକ୍ଷତା, ଏବଂ ମାଇଲଖୁଣ୍ଟ",
+    "Application development": "ୱେବ୍ ଏବଂ ଆପ୍ ଡେଭଲପମେଣ୍ଟ",
+    "Flagship Deployments": "କେସ୍ ଅଧ୍ୟୟନ",
+    "ALL FOCUS": "ସମସ୍ତ ପ୍ରୋଜେକ୍ଟ",
+    "WEB & APP": "ୱେବ୍ ଏବଂ ଆପ୍ ଡେଭଲପମେଣ୍ଟ",
+    "AI SYSTEMS": "କୃତ୍ରିମ ବୁଦ୍ଧିମତ୍ତା",
+    "Skills": "ୱେବ୍ ଡେଭଲପମେଣ୍ଟ୍"
   },
   "attributes": {
     "aria-label": {

@@ -5,7 +5,7 @@ const { test } = require("node:test");
 const vm = require("node:vm");
 
 test("contrast tool reports WCAG thresholds without rounding before comparison", () => {
-  const html = readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const html = readFileSync(path.join(__dirname, "..", "site.js"), "utf8");
   const start = html.indexOf('    const contrastForeground = document.querySelector("#contrast-foreground");');
   const end = html.indexOf('    const githubActivity = document.querySelector("#github-activity");', start);
   assert.ok(start !== -1 && end !== -1, "Contrast tool script must be present");

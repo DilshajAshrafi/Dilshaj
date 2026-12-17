@@ -21,10 +21,9 @@
     "DAY MODE": "TAGMODUS",
     "English": "German",
     "EN": "DE",
-    "CTRL K": "STRG K",
     "WEB + APP DEVELOPMENT / AI": "Web- und App-Entwicklung / KI",
     "PORTFOLIO / COMMAND DECK": "PORTFOLIO / KOMMANDORT",
-    "Ã—": "Õ",
+    "×": "Õ",
     "Search pages and projects": "Suchseiten und Projekte",
     "Selected work": "Ausgewählte Arbeiten",
     "Browse featured projects": "Ausgewählte Projekte durchsuchen",
@@ -110,8 +109,6 @@
     "WEB DEVELOPMENT": "Webentwicklung",
     "APPLICATION DEVELOPMENT": "ANWENDUNGSENTWICKLUNG",
     "ARTIFICIAL INTELLIGENCE": "KÜNSTLICHE INTELLIGENZ",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "Die Tools vereinen Reflexions- und Alltagsfokussierungsfunktionen. Sehen Sie sich die Fallakte an, um die Quelle zu finden, und probieren Sie eine kurze Timer-Demo aus.",
     "BUILD / TRANSPARENT DEMOS": "BAUEN / TRANSPARENTE DEMOS",
     "Say what a demo actually does.": "Erkläre, was eine Demo konkret bewirkt.",
@@ -146,7 +143,16 @@
     "VIEW / PRINT CV": "LEBENSLAUF ANSEHEN / DRUCKEN",
     "© 2026 DILSHAJ ASHRAFI": "© 2026 Dilshaj Ashrafi",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "Übersetzungen von Google · Offline nach der ersten Verwendung",
-    "BACK TO TOP ↑": "ZURÜCK ZUM SEITENANFANG ↑"
+    "BACK TO TOP ↑": "ZURÜCK ZUM SEITENANFANG ↑",
+    "Selected projects": "Ausgewählte Arbeiten",
+    "Profile": "Über Dilshaj",
+    "Technical focus": "Schwerpunkte, Fähigkeiten und Meilensteine",
+    "Application development": "Web- und App-Entwicklung",
+    "Flagship Deployments": "Fallstudien",
+    "ALL FOCUS": "Alle Projekte",
+    "WEB & APP": "Web- und App-Entwicklung",
+    "AI SYSTEMS": "Künstliche Intelligenz",
+    "Skills": "Webentwicklung"
   },
   "attributes": {
     "aria-label": {

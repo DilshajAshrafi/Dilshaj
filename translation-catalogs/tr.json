@@ -24,7 +24,6 @@
     "EN": "TR",
     "WEB + APP DEVELOPMENT / AI": "WEB + UYGULAMA GELİŞTİRME / YAPAY ZEKÂ",
     "PORTFOLIO / COMMAND DECK": "PORTFOLYO / KOMUTA GÜVERTE",
-    "Ã—": "×",
     "Search pages and projects": "Arama sayfaları ve projeler",
     "Selected work": "Seçilen çalışmalar",
     "Browse featured projects": "Öne çıkan projelere göz atın",
@@ -110,8 +109,6 @@
     "WEB DEVELOPMENT": "WEB GELİŞTİRME",
     "APPLICATION DEVELOPMENT": "UYGULAMA GELİŞTİRME",
     "ARTIFICIAL INTELLIGENCE": "YAPAY ZEKA",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "Araçları, düşünme ve günlük odaklanma özelliklerini bir araya getiriyor. Kaynağı görmek ve küçük bir zamanlayıcı demosunu denemek için vaka dosyasını inceleyin.",
     "BUILD / TRANSPARENT DEMOS": "YAPI / ŞEFFAF DEMOLAR",
     "Say what a demo actually does.": "Bir demo'nun aslında ne işe yaradığını anlatın.",
@@ -144,7 +141,16 @@
     "Your message is sent through FormSubmit. Please do not include sensitive information.": "Mesajınız FormSubmit aracılığıyla gönderiliyor. Lütfen hassas bilgiler eklemeyin.",
     "VIEW / PRINT CV": "CV'Yİ GÖRÜNTÜLE / YAZDIR",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "GOOGLE TARAFINDAN ÇEVİRİ · İLK KULLANIMDAN SONRA ÇEVRİMDIŞI",
-    "BACK TO TOP ↑": "BAŞA DÖN ↑"
+    "BACK TO TOP ↑": "BAŞA DÖN ↑",
+    "Selected projects": "Seçilen çalışmalar",
+    "Profile": "Dilshaj Hakkında",
+    "Technical focus": "Odak noktası, beceriler ve dönüm noktaları",
+    "Application development": "Web ve uygulama geliştirme",
+    "Flagship Deployments": "Vaka incelemeleri",
+    "ALL FOCUS": "Tüm projeler",
+    "WEB & APP": "Web ve uygulama geliştirme",
+    "AI SYSTEMS": "Yapay zeka",
+    "Skills": "WEB GELİŞTİRME"
   },
   "attributes": {
     "aria-label": {

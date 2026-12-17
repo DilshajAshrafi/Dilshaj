@@ -24,7 +24,7 @@
     "EN": "PT",
     "WEB + APP DEVELOPMENT / AI": "DESENVOLVIMENTO WEB + APP / IA",
     "PORTFOLIO / COMMAND DECK": "PORTFÓLIO / BARALHO DE COMANDO",
-    "Ã—": "UM-",
+    "×": "UM-",
     "Search pages and projects": "Páginas e projetos de investigação",
     "Selected work": "Obra selecionada",
     "Browse featured projects": "Veja os projetos em destaque",
@@ -114,8 +114,6 @@
     "WEB DEVELOPMENT": "DESENVOLVIMENTO WEB",
     "APPLICATION DEVELOPMENT": "DESENVOLVIMENTO DE APLICAÇÕES",
     "ARTIFICIAL INTELLIGENCE": "INTELIGÊNCIA ARTIFICIAL",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "As suas ferramentas combinam recursos de reflexão e foco para o dia a dia. Explore o ficheiro de caso para ver o código-fonte e experimentar uma pequena demonstração com o temporizador.",
     "BUILD / TRANSPARENT DEMOS": "CONSTRUIR / DEMONSTRAÇÕES TRANSPARENTES",
     "Say what a demo actually does.": "Explique o que uma demonstração realmente faz.",
@@ -149,7 +147,16 @@
     "Your message is sent through FormSubmit. Please do not include sensitive information.": "A sua mensagem foi enviada através do FormSubmit. Por favor, não inclua informações confidenciais.",
     "VIEW / PRINT CV": "VISUALIZAR/IMPRIMIR CURRÍCULO",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "TRADUÇÕES GOOGLE · OFFLINE APÓS A PRIMEIRA UTILIZAÇÃO",
-    "BACK TO TOP ↑": "VOLTAR AO INÍCIO ↑"
+    "BACK TO TOP ↑": "VOLTAR AO INÍCIO ↑",
+    "Selected projects": "Obra selecionada",
+    "Profile": "Sobre Dilshaj",
+    "Technical focus": "Foco, competências e marcos",
+    "Application development": "Desenvolvimento web e de aplicações",
+    "Flagship Deployments": "Estudos de caso",
+    "ALL FOCUS": "Todos os projetos",
+    "WEB & APP": "Desenvolvimento web e de aplicações",
+    "AI SYSTEMS": "Inteligência artificial",
+    "Skills": "DESENVOLVIMENTO WEB"
   },
   "attributes": {
     "aria-label": {

@@ -111,8 +111,6 @@
     "WEB DEVELOPMENT": "웹 개발",
     "APPLICATION DEVELOPMENT": "애플리케이션 개발",
     "ARTIFICIAL INTELLIGENCE": "인공지능",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "이 도구는 성찰과 일상 집중 기능을 결합합니다. 사례 파일을 살펴보고 출처를 확인한 후 간단한 타이머 데모를 사용해 보세요.",
     "BUILD / TRANSPARENT DEMOS": "빌드/투명 데모",
     "Say what a demo actually does.": "데모가 실제로 무엇을 하는지 설명해 보세요.",
@@ -148,7 +146,16 @@
     "VIEW / PRINT CV": "이력서 보기/인쇄",
     "© 2026 DILSHAJ ASHRAFI": "© 2026 딜샤즈 아슈라피",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "구글 번역 · 최초 사용 후 오프라인으로 전환",
-    "BACK TO TOP ↑": "맨 위로 돌아가기 ↑"
+    "BACK TO TOP ↑": "맨 위로 돌아가기 ↑",
+    "Selected projects": "선택된 작품",
+    "Profile": "딜샤즈 소개",
+    "Technical focus": "집중력, 기술 및 주요 성과",
+    "Application development": "웹 및 앱 개발",
+    "Flagship Deployments": "사례 연구",
+    "ALL FOCUS": "모든 프로젝트",
+    "WEB & APP": "웹 및 앱 개발",
+    "AI SYSTEMS": "인공지능",
+    "Skills": "웹 개발"
   },
   "attributes": {
     "aria-label": {

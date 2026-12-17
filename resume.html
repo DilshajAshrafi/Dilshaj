@@ -18,6 +18,7 @@
       }
     })();
   </script>
+  <link rel="canonical" href="https://dilshaj.vercel.app/resume.html">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Resume — Dilshaj Ashrafi</title>
   <style>
@@ -50,11 +51,19 @@
     * { box-sizing:border-box; }
     body { margin:0; background:var(--background); color:var(--primary-text); font:14px/1.65 "Segoe UI",Arial,sans-serif; transition:background-color .25s ease,color .25s ease; }
     a { color:inherit; }
+    .dev-banner { display:flex; align-items:center; justify-content:center; gap:9px; padding:10px 16px; border-bottom:1px solid var(--border); background:var(--accent-tint); color:var(--primary-text); font:10px/1.5 Consolas,monospace; letter-spacing:.08em; text-align:center; }
+    .dev-banner-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); flex:0 0 auto; }
     .toolbar { width:min(900px,calc(100% - 40px)); margin:24px auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
     .toolbar a { color:var(--accent); text-decoration:none; font-size:12px; }
-    .toolbar button, .theme-toggle { padding:11px 16px; border:1px solid var(--border); border-radius:6px; background:var(--accent); color:var(--button-text); font-weight:700; cursor:pointer; transition:background-color .25s ease,color .25s ease,border-color .25s ease; }
+    .toolbar button, .theme-toggle { padding: 11px 16px; border:1px solid var(--border); border-radius:8px; background:var(--accent); color:var(--button-text); font-weight:700; cursor:pointer; transition:background-color .25s ease,color .25s ease,border-color .25s ease; }
     .toolbar button:hover { background:var(--accent-hover); }
-    .resume { width:min(900px,calc(100% - 40px)); margin:0 auto 50px; padding:clamp(25px,6vw,58px); border:1px solid var(--border); background:var(--surface); transition:background-color .25s ease,color .25s ease,border-color .25s ease; }
+    .toolbar-group { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .role-filter { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .role-filter button { padding:7px 12px; border:1px solid var(--border); border-radius:999px; background:transparent; color:var(--muted-text); font:11px Consolas,monospace; cursor:pointer; transition:border-color .2s ease,color .2s ease,background-color .2s ease; }
+    .role-filter button[aria-pressed="true"], .role-filter button:hover { border-color:var(--accent); color:var(--accent); background:var(--accent-tint); }
+    .resume-lang { min-height:36px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--primary-text); font:12px "Segoe UI",Arial,sans-serif; }
+    .project[hidden] { display:none; }
+    .resume { width:min(900px,calc(100% - 40px)); margin:0 auto 50px; padding:clamp(25px,6vw,58px); border:1px solid var(--border); border-radius:14px; background:var(--surface); transition:background-color .25s ease,color .25s ease,border-color .25s ease; }
     .eyebrow { color:var(--accent); font:10px Consolas,monospace; letter-spacing:.16em; text-transform:uppercase; }
     .resume-heading { display:grid; grid-template-columns:112px minmax(0,1fr); align-items:center; gap:24px; }
     .resume-photo { width:112px; height:112px; object-fit:cover; object-position:center 32%; border:2px solid var(--accent); border-radius:50%; box-shadow:0 0 0 7px var(--accent-tint),0 0 30px rgba(var(--accent-rgb),.13); }
@@ -82,7 +91,7 @@
       @page { size:A4; margin:15mm; }
       :root { color-scheme:light; }
       body { background:#fff; color:#101619; font-size:11px; }
-      .toolbar, .note { display:none !important; }
+      .dev-banner, .toolbar, .role-filter, .note { display:none !important; }
       .resume { width:auto; margin:0; padding:0; border:0; background:#fff; }
       h1 { font-size:34px; }
       .resume-heading { grid-template-columns:88px 1fr; gap:18px; }
@@ -97,11 +106,33 @@
   </style>
 </head>
 <body>
+  <div class="dev-banner" role="note" aria-label="Site status"><span class="dev-banner-dot" aria-hidden="true"></span><span>PORTFOLIO STILL UNDER DEVELOPMENT — PAGES &amp; FEATURES ARE ACTIVELY BEING REFINED</span></div>
   <div class="toolbar">
     <a href="index.html">← BACK TO PORTFOLIO</a>
-    <a href="resume.pdf" download>DOWNLOAD PDF ↓</a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">LIGHT MODE</button>
-    <button type="button" onclick="window.print()">PRINT / SAVE AS PDF</button>
+    <div class="toolbar-group">
+      <select class="resume-lang" id="resume-language" aria-label="Translate resume">
+        <option value="en" selected>English (EN)</option>
+        <option value="hi">Hindi (HI)</option>
+        <option value="as">Assamese (AS)</option>
+        <option value="bn">Bengali (BN)</option>
+        <option value="gu">Gujarati (GU)</option>
+        <option value="kn">Kannada (KN)</option>
+        <option value="ml">Malayalam (ML)</option>
+        <option value="mr">Marathi (MR)</option>
+        <option value="pa">Punjabi (PA)</option>
+        <option value="ta">Tamil (TA)</option>
+        <option value="te">Telugu (TE)</option>
+        <option value="ur">Urdu (UR)</option>
+        <option value="ar">Arabic (AR)</option>
+        <option value="es">Spanish (ES)</option>
+        <option value="fr">French (FR)</option>
+        <option value="de">German (DE)</option>
+        <option value="ja">Japanese (JA)</option>
+      </select>
+      <a href="resume.pdf" download>DOWNLOAD PDF ↓</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light mode">LIGHT MODE</button>
+      <button type="button" onclick="window.print()">PRINT / SAVE AS PDF</button>
+    </div>
   </div>
   <main class="resume">
     <header class="resume-heading">
@@ -110,6 +141,11 @@
         <div class="eyebrow">Portfolio resume / 2026</div>
         <h1>Dilshaj Ashrafi</h1>
         <p class="role">CSE + AI Student · Web &amp; App Development · Artificial Intelligence</p>
+        <div class="role-filter" role="group" aria-label="Filter resume emphasis">
+          <button type="button" data-resume-role="all" aria-pressed="true">ALL FOCUS</button>
+          <button type="button" data-resume-role="web" aria-pressed="false">WEB &amp; APP</button>
+          <button type="button" data-resume-role="ai" aria-pressed="false">AI SYSTEMS</button>
+        </div>
       </div>
     </header>
     <div class="contact">
@@ -133,17 +169,17 @@
 
     <section>
       <h2>Selected projects</h2>
-      <article class="project">
+      <article class="project" data-resume-tags="web ai">
         <h3>Kisaan Sathi — Smart Farmer AI Platform</h3>
         <p>Co-created a farmer-support web application with AI-focused crop guidance, irrigation planning, soil and pest care, and scheme information.</p>
         <a href="https://kissansathiindia.vercel.app/">View live project ↗</a>
         <a href="https://github.com/DilshajAshrafi/kissan-sathi">Web source ↗</a>
       </article>
-      <article class="project">
+      <article class="project" data-resume-tags="ai">
         <h3>Autonomous AI Assistant &amp; Knowledge Engine</h3>
         <p>Featured project exploring autonomous AI assistance and connected knowledge systems.</p>
       </article>
-      <article class="project">
+      <article class="project" data-resume-tags="web ai">
         <h3>Mind Care — Collaborative AI-enabled Website</h3>
         <p>A student-made wellbeing web app with mood reflection, focus tools, multilingual support, and optional AI chat. The project README credits Dilshaj among four developers.</p>
         <a href="https://github.com/DilshajAshrafi/mind-care">Source repository ↗</a>
@@ -177,6 +213,52 @@
     themeToggle.addEventListener("click", () => {
       updateTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
     });
+
+    const roleButtons = [...document.querySelectorAll("[data-resume-role]")];
+    const resumeProjects = [...document.querySelectorAll("[data-resume-tags]")];
+    roleButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const selected = button.dataset.resumeRole;
+        roleButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        resumeProjects.forEach((project) => {
+          const tags = (project.dataset.resumeTags || "").split(/\s+/);
+          project.hidden = selected !== "all" && !tags.includes(selected);
+        });
+      });
+    });
+
+    const resumeLanguage = document.querySelector("#resume-language");
+    const resumeMain = document.querySelector("main.resume");
+    const originalResumeTexts = new Map();
+    if (resumeMain) {
+      const walker = document.createTreeWalker(resumeMain, NodeFilter.SHOW_TEXT);
+      let textNode;
+      while ((textNode = walker.nextNode())) {
+        if (textNode.data.trim()) originalResumeTexts.set(textNode, textNode.data);
+      }
+    }
+    if (resumeLanguage) {
+      resumeLanguage.addEventListener("change", async () => {
+        const lang = resumeLanguage.value;
+        document.documentElement.dir = ["ar", "ur", "sd"].includes(lang) ? "rtl" : "ltr";
+        if (lang === "en") {
+          originalResumeTexts.forEach((orig, node) => { node.data = orig; });
+          return;
+        }
+        try {
+          const response = await fetch(`./translation-catalogs/${encodeURIComponent(lang)}.json`);
+          if (!response.ok) return;
+          const catalog = await response.json();
+          originalResumeTexts.forEach((orig, node) => {
+            const key = orig.replace(/\s+/g, " ").trim();
+            const translated = catalog?.text?.[key];
+            node.data = typeof translated === "string" ? orig.replace(key, translated) : orig;
+          });
+        } catch (error) {
+          console.warn("Resume catalog load failed:", error);
+        }
+      });
+    }
   </script>
 </body>
 </html>

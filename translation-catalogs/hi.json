@@ -13,6 +13,7 @@
     "DILSHAJ ASHRAFI": "दिलशाज अशरफी",
     "Home": "होम",
     "Work": "काम",
+    "About": "परिचय",
     "Labs": "लैब्स",
     "Collaborate": "सहयोग करें",
     "Contact": "संपर्क करें",
@@ -104,8 +105,6 @@
     "WEB DEVELOPMENT": "वेब डेवलपमेंट",
     "APPLICATION DEVELOPMENT": "एप्लीकेशन डेवलपमेंट",
     "ARTIFICIAL INTELLIGENCE": "आर्टिफिशियल इंटेलिजेंस",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "इसके टूल्स रिफ्लेक्शन और रोज़ाना फोकस फीचर्स को मिलाते हैं। सोर्स देखने के लिए केस फ़ाइल देखें और एक छोटा टाइमर डेमो ट्राई करें।",
     "BUILD / TRANSPARENT DEMOS": "निर्माण / पारदर्शी डेमो",
     "Say what a demo actually does.": "बताइए कि डेमो असल में क्या करता है।",
@@ -137,7 +136,16 @@
     "VIEW / PRINT CV": "CV देखें / प्रिंट करें",
     "© 2026 DILSHAJ ASHRAFI": "© 2026 दिलशाज अशरफी",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "Google द्वारा अनुवाद · पहले इस्तेमाल के बाद ऑफ़लाइन",
-    "BACK TO TOP ↑": "वापस ऊपर जाएं ↑"
+    "BACK TO TOP ↑": "वापस ऊपर जाएं ↑",
+    "Selected projects": "चुना गया काम",
+    "Profile": "दिलशाज के बारे में",
+    "Technical focus": "फोकस, स्किल्स और माइलस्टोन्स",
+    "Application development": "वेब और ऐप विकास",
+    "Flagship Deployments": "मामले का अध्ययन",
+    "ALL FOCUS": "सभी प्रोजेक्ट्स",
+    "WEB & APP": "वेब और ऐप विकास",
+    "AI SYSTEMS": "आर्टिफिशियल इंटेलिजेंस",
+    "Skills": "वेब डेवलपमेंट"
   },
   "attributes": {
     "aria-label": {

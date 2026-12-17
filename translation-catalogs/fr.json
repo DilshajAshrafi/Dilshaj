@@ -109,8 +109,6 @@
     "WEB DEVELOPMENT": "DÉVELOPPEMENT WEB",
     "APPLICATION DEVELOPMENT": "DÉVELOPPEMENT D'APPLICATIONS",
     "ARTIFICIAL INTELLIGENCE": "INTELLIGENCE ARTIFICIELLE",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "Ses outils combinent réflexion et fonctionnalités de concentration au quotidien. Explorez le dossier pour voir le code source et essayez une courte démonstration de minuterie.",
     "BUILD / TRANSPARENT DEMOS": "DÉMONSTRATIONS DE CONSTRUCTION / TRANSPARENTES",
     "Say what a demo actually does.": "Expliquez ce que fait réellement une démo.",
@@ -142,7 +140,16 @@
     "Your message is sent through FormSubmit. Please do not include sensitive information.": "Votre message est envoyé via FormSubmit. Veuillez ne pas inclure d'informations sensibles.",
     "VIEW / PRINT CV": "CONSULTER / IMPRIMER LE CV",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "TRADUCTIONS PAR GOOGLE · HORS LIGNE APRÈS LA PREMIÈRE UTILISATION",
-    "BACK TO TOP ↑": "RETOUR EN HAUT ↑"
+    "BACK TO TOP ↑": "RETOUR EN HAUT ↑",
+    "Selected projects": "Œuvres sélectionnées",
+    "Profile": "À propos de Dilshaj",
+    "Technical focus": "Concentration, compétences et étapes clés",
+    "Application development": "Développement web et d'applications",
+    "Flagship Deployments": "Études de cas",
+    "ALL FOCUS": "Tous les projets",
+    "WEB & APP": "Développement web et d'applications",
+    "AI SYSTEMS": "Intelligence artificielle",
+    "Skills": "DÉVELOPPEMENT WEB"
   },
   "attributes": {
     "aria-label": {

@@ -5,7 +5,7 @@ const { test } = require("node:test");
 const vm = require("node:vm");
 
 function createScene() {
-  const html = readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const html = readFileSync(path.join(__dirname, "..", "site.js"), "utf8");
   const start = html.indexOf("    let stars = [];");
   const end = html.indexOf("    const scrollProgressBar", start);
   assert.ok(start !== -1 && end !== -1, "Starfield script must be present");

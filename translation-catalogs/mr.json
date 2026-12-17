@@ -12,7 +12,6 @@
     "Sound starts at your saved level. Adjust it anytime with the music controls.": "तुम्ही सेव्ह केलेल्या पातळीवर आवाज सुरू होतो. म्युझिक कंट्रोल्स वापरून तो कधीही कमी-जास्त करा.",
     "SKIP TO CONTENT": "सामग्रीवर जा",
     "BACK TO TOP": "वर परत जा",
-    "DA": "डीए",
     "DILSHAJ ASHRAFI": "दिलशाज अश्रफी",
     "Home": "घर",
     "Work": "काम",
@@ -119,8 +118,6 @@
     "WEB DEVELOPMENT": "वेब विकास",
     "APPLICATION DEVELOPMENT": "ॲप्लिकेशन विकास",
     "ARTIFICIAL INTELLIGENCE": "कृत्रिम बुद्धिमत्ता",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "यातील साधनांमध्ये चिंतन आणि दैनंदिन लक्ष केंद्रित करण्याची वैशिष्ट्ये एकत्रित केलेली आहेत. सोर्स पाहण्यासाठी केस फाईल तपासा आणि एका छोट्या टायमरचा डेमो वापरून पहा.",
     "BUILD / TRANSPARENT DEMOS": "बांधकाम / पारदर्शक प्रात्यक्षिके",
     "Say what a demo actually does.": "डेमो प्रत्यक्षात काय करतो ते सांगा.",
@@ -158,7 +155,16 @@
     "VIEW / PRINT CV": "सीव्ही पहा / प्रिंट करा",
     "© 2026 DILSHAJ ASHRAFI": "© २०२६ दिलशाज अश्रफी",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "गूगलद्वारे भाषांतर · पहिल्या वापरानंतर ऑफलाइन",
-    "BACK TO TOP ↑": "वर परत जा ↑"
+    "BACK TO TOP ↑": "वर परत जा ↑",
+    "Selected projects": "निवडलेले काम",
+    "Profile": "दिलशाज बद्दल",
+    "Technical focus": "लक्ष, कौशल्ये आणि टप्पे",
+    "Application development": "वेब आणि ॲप डेव्हलपमेंट",
+    "Flagship Deployments": "प्रकरण अभ्यास",
+    "ALL FOCUS": "सर्व प्रकल्प",
+    "WEB & APP": "वेब आणि ॲप डेव्हलपमेंट",
+    "AI SYSTEMS": "कृत्रिम बुद्धिमत्ता",
+    "Skills": "वेब विकास"
   },
   "attributes": {
     "aria-label": {

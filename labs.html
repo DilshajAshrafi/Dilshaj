@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <script>
+    (function () {
+      var preferredTheme = null;
+      try {
+        preferredTheme = window.localStorage.getItem("dilshaj-portfolio-theme");
+      } catch (error) {
+        console.warn("Theme preference could not be read:", error);
+      }
+      if (preferredTheme === "light") {
+        document.documentElement.dataset.theme = "light";
+        document.querySelector('meta[name="theme-color"]').content = "#F8FAFC";
+      }
+    })();
+  </script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="AI guide, prompt composer, GitHub activity feed, WCAG contrast checker, and learning journal.">
+  <meta name="author" content="Dilshaj Ashrafi">
+  <meta property="og:title" content="Labs &amp; Experiments — Dilshaj Ashrafi">
+  <meta property="og:description" content="AI guide, prompt composer, GitHub activity feed, WCAG contrast checker, and learning journal.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dilshaj.vercel.app/labs.html">
+  <meta property="og:image" content="https://dilshaj.vercel.app/assets/social-preview.jpg">
+  <meta property="og:image:alt" content="Dilshaj Ashrafi portfolio in midnight navy, slate, and electric cyan">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dilshaj.vercel.app/assets/social-preview.jpg">
+  <link rel="canonical" href="https://dilshaj.vercel.app/labs.html">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Labs &amp; Experiments — Dilshaj Ashrafi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+  <a class="return-orbit" id="return-orbit" href="#main-content" aria-label="Back to top">
+    <span class="return-orbit-mark" aria-hidden="true">↑</span>
+    <span>BACK TO TOP</span>
+  </a>
+  <header class="site-header">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="brand" href="index.html" aria-label="Dilshaj Ashrafi home"><span class="brand-mark"><span>DA</span></span><span class="brand-name">DILSHAJ ASHRAFI</span></a>
+      <div class="nav-links" id="primary-navigation-links">
+        <a href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></a>
+        <a href="work.html"><span class="nav-icon" aria-hidden="true">▦</span><span>Work</span></a>
+        <a href="cli.html"><span class="nav-icon" aria-hidden="true">&gt;_</span><span>CLI</span></a>
+        <a href="about.html"><span class="nav-icon" aria-hidden="true">◉</span><span>About</span></a>
+        <a href="labs.html" class="active" aria-current="page"><span class="nav-icon" aria-hidden="true">⚗</span><span>Labs</span></a>
+        <a href="collaborate.html"><span class="nav-icon" aria-hidden="true">↗</span><span>Collaborate</span></a>
+        <a href="contact.html"><span class="nav-icon" aria-hidden="true">✉</span><span>Contact</span></a>
+        <a href="resume.html"><span class="nav-icon" aria-hidden="true">▤</span><span>Resume</span></a>
+      </div>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to day mode" title="Switch to day mode">
+        <span class="theme-toggle-icon" aria-hidden="true">☀</span><span class="theme-toggle-label">DAY MODE</span>
+      </button>
+      <div class="language-control">
+        <label class="language-picker" translate="no">
+          <span class="language-globe" aria-hidden="true">🌐</span>
+          <span class="language-name" id="language-name">English</span>
+          <span class="language-code" id="language-code">EN</span>
+          <select id="site-language" aria-label="Translate the website">
+            <optgroup label="INDIAN SCHEDULED LANGUAGES">
+              <option value="as" data-name="Assamese" data-code="AS">🇮🇳 Assamese · অসমীয়া</option>
+              <option value="bn" data-name="Bengali" data-code="BN">🇮🇳 Bengali · বাংলা</option>
+              <option value="brx" data-name="Bodo" data-code="BRX" disabled>🇮🇳 Bodo · not supported by Google</option>
+              <option value="doi" data-name="Dogri" data-code="DOI">🇮🇳 Dogri · डोगरी</option>
+              <option value="gu" data-name="Gujarati" data-code="GU">🇮🇳 Gujarati · ગુજરાતી</option>
+              <option value="hi" data-name="Hindi" data-code="HI">🇮🇳 Hindi · हिन्दी</option>
+              <option value="kn" data-name="Kannada" data-code="KN">🇮🇳 Kannada · ಕನ್ನಡ</option>
+              <option value="ks" data-name="Kashmiri" data-code="KS" disabled>🇮🇳 Kashmiri · not supported by Google</option>
+              <option value="gom" data-name="Konkani" data-code="GOM">🇮🇳 Konkani · कोंकणी</option>
+              <option value="mai" data-name="Maithili" data-code="MAI">🇮🇳 Maithili · मैथिली</option>
+              <option value="ml" data-name="Malayalam" data-code="ML">🇮🇳 Malayalam · മലയാളം</option>
+              <option value="mni-Mtei" data-name="Manipuri (Meiteilon)" data-code="MNI">🇮🇳 Manipuri · মৈতৈলোন</option>
+              <option value="mr" data-name="Marathi" data-code="MR">🇮🇳 Marathi · मराठी</option>
+              <option value="ne" data-name="Nepali" data-code="NE">🇮🇳 Nepali · नेपाली</option>
+              <option value="or" data-name="Odia" data-code="OR">🇮🇳 Odia · ଓଡ଼ିଆ</option>
+              <option value="pa" data-name="Punjabi" data-code="PA">🇮🇳 Punjabi · ਪੰਜਾਬੀ</option>
+              <option value="sa" data-name="Sanskrit" data-code="SA">🇮🇳 Sanskrit · संस्कृतम्</option>
+              <option value="sat" data-name="Santali" data-code="SAT">🇮🇳 Santali · ᱥᱟᱱᱛᱟᱲᱤ</option>
+              <option value="sd" data-name="Sindhi" data-code="SD">🇮🇳 Sindhi · سنڌي</option>
+              <option value="ta" data-name="Tamil" data-code="TA">🇮🇳 Tamil · தமிழ்</option>
+              <option value="te" data-name="Telugu" data-code="TE">🇮🇳 Telugu · తెలుగు</option>
+              <option value="ur" data-name="Urdu" data-code="UR">🇮🇳 Urdu · اردو</option>
+            </optgroup>
+            <optgroup label="INTERNATIONAL LANGUAGES">
+              <option value="en" data-name="English" data-code="EN" selected>🇬🇧 English</option>
+              <option value="es" data-name="Spanish" data-code="ES">🇪🇸 Spanish · Español</option>
+              <option value="fr" data-name="French" data-code="FR">🇫🇷 French · Français</option>
+              <option value="de" data-name="German" data-code="DE">🇩🇪 German · Deutsch</option>
+              <option value="pt-PT" data-name="Portuguese" data-code="PT">🇵🇹 Portuguese · Português</option>
+              <option value="ar" data-name="Arabic" data-code="AR">🇸🇦 Arabic · العربية</option>
+              <option value="zh-CN" data-name="Chinese (Simplified)" data-code="ZH">🇨🇳 Chinese (Simplified) · 简体中文</option>
+              <option value="ru" data-name="Russian" data-code="RU">🇷🇺 Russian · Русский</option>
+              <option value="ja" data-name="Japanese" data-code="JA">🇯🇵 Japanese · 日本語</option>
+              <option value="ko" data-name="Korean" data-code="KO">🇰🇷 Korean · 한국어</option>
+              <option value="it" data-name="Italian" data-code="IT">🇮🇹 Italian · Italiano</option>
+              <option value="tr" data-name="Turkish" data-code="TR">🇹🇷 Turkish · Türkçe</option>
+            </optgroup>
+          </select>
+        </label>
+      </div>
+      <button class="command-trigger" id="command-trigger" type="button" aria-haspopup="dialog" aria-controls="command-dialog" aria-label="Open command deck, Control or Command plus K" aria-keyshortcuts="Control+K Meta+K" title="Open command deck (Ctrl/Command+K)">CTRL K</button>
+      <div class="nav-availability"><span class="status-dot"></span> WEB + APP DEVELOPMENT / AI</div>
+      <span class="sr-only" id="theme-status" role="status" aria-live="polite" aria-atomic="true"></span>
+    </nav>
+  </header>
+
+  <span class="language-feedback" id="language-feedback" data-translation-preserve role="status" aria-live="polite" aria-atomic="true"></span>
+
+  <dialog class="command-palette" id="command-dialog" aria-labelledby="command-title">
+    <div class="command-palette-inner">
+      <div class="command-palette-head">
+        <div class="eyebrow" id="command-title">PORTFOLIO / COMMAND DECK</div>
+        <button class="command-close" type="button" aria-label="Close command deck">×</button>
+      </div>
+      <label class="sr-only" for="command-search">Search pages and projects</label>
+      <input class="command-search" id="command-search" type="search" autocomplete="off" placeholder="Search pages, projects, and actions…">
+      <div class="command-results" id="command-results" role="group" aria-label="Pages and project actions">
+        <button class="command-item" type="button" data-command-target="index.html" data-command-keywords="home start hero overview" data-translation-preserve>
+          <span><strong>Home</strong><small>Landing overview and guided tour</small></span><kbd>HOME</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-target="work.html" data-command-keywords="projects portfolio work">
+          <span><strong>Selected work</strong><small>Browse featured projects</small></span><kbd>WORK</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-target="cli.html" data-command-keywords="cli terminal commands">
+          <span><strong>Portfolio terminal</strong><small>Run a local portfolio command</small></span><kbd>CLI</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-target="about.html" data-command-keywords="profile study skills milestones">
+          <span><strong>About Dilshaj</strong><small>Focus, skills, and milestones</small></span><kbd>ABOUT</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-target="labs.html" data-command-keywords="experiments ai guide prompt github">
+          <span><strong>Experiments &amp; AI tools</strong><small>Open the labs section</small></span><kbd>LABS</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-target="collaborate.html" data-command-keywords="internship collaboration feedback testimonial">
+          <span><strong>Collaboration &amp; feedback</strong><small>Discuss an opportunity or share project feedback</small></span><kbd>CONNECT</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-target="contact.html" data-command-keywords="email whatsapp call message">
+          <span><strong>Contact</strong><small>Find ways to get in touch</small></span><kbd>CONTACT</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-target="resume.html" data-command-keywords="cv print resume">
+          <span><strong>View resume</strong><small>Open or print the project-focused resume</small></span><kbd>CV</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-case="kisaan" data-command-keywords="kisaan sathi farmer agriculture">
+          <span><strong>Open Kisaan Sathi case file</strong><small>Farmer-support web application</small></span><kbd>PROJECT</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-case="assistant" data-command-keywords="autonomous ai engine knowledge">
+          <span><strong>Open Autonomous AI case file</strong><small>AI assistance and knowledge systems</small></span><kbd>PROJECT</kbd>
+        </button>
+        <button class="command-item" type="button" data-command-case="mind-care" data-command-keywords="mind care wellbeing web app">
+          <span><strong>Open Mind Care case file</strong><small>Collaborative wellbeing web app</small></span><kbd>PROJECT</kbd>
+        </button>
+      </div>
+      <p class="command-status" id="command-status" role="status" aria-live="polite"></p>
+      <div class="command-hints" aria-hidden="true"><span><kbd>↑ ↓</kbd> NAVIGATE</span><span><kbd>ENTER</kbd> SELECT</span><span><kbd>ESC</kbd> CLOSE</span></div>
+    </div>
+  </dialog>
+
+  <main class="page-shell-main" id="main-content" tabindex="-1">
+    <div class="dev-banner" data-translation-preserve role="note" aria-label="Site status">
+      <div class="shell dev-banner-inner">
+        <span class="dev-banner-status"><span class="dev-banner-dot" aria-hidden="true"></span><span>PORTFOLIO STILL UNDER DEVELOPMENT — PAGES &amp; FEATURES ARE ACTIVELY BEING REFINED</span></span>
+        <div class="dev-banner-controls">
+          <button class="banner-control" id="music-toggle" type="button" aria-label="Play background music" aria-pressed="false">
+            <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span id="music-label">MUSIC: OFF</span>
+          </button>
+          <button class="banner-control" id="fullscreen-toggle" type="button" aria-label="Enter fullscreen mode" aria-pressed="false">
+            <span id="fullscreen-label">ENTER FULLSCREEN</span>
+          </button>
+          <span class="music-status" id="music-status" role="status" aria-live="polite"></span>
+          <span class="immersive-status" id="fullscreen-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <section class="section labs" id="labs" tabindex="-1">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div>
+            <div class="eyebrow">04 / ENGINEERED TOOLS</div>
+            <h2>The Systems Matrix<span style="color:var(--accent)">.</span></h2>
+          </div>
+          <p class="section-note">Small tools and project notes around web apps, application development, and AI.</p>
+        </div>
+        <div class="labs-grid">
+          <article class="lab-panel" data-reveal aria-labelledby="assistant-title">
+            <div class="lab-kicker">LIVE AI / SERVER-SIDE</div>
+            <h3 id="assistant-title">Ask the portfolio guide.</h3>
+            <p>Ask about web or app development, AI concepts, or the projects featured on this site.</p>
+            <form class="prompt-form assistant-form" id="assistant-form">
+              <label for="assistant-message">Your question
+                <textarea id="assistant-message" name="message" maxlength="1000" required placeholder="What makes a useful web app?"></textarea>
+              </label>
+              <button class="button" type="submit">ASK THE GUIDE <span class="button-arrow">↗</span></button>
+            </form>
+            <p class="assistant-status" id="assistant-status" role="status" aria-live="polite"></p>
+            <div class="assistant-result" id="assistant-result" role="region" aria-label="Portfolio guide reply" aria-live="polite" hidden>
+              <p id="assistant-reply" data-translation-preserve></p>
+            </div>
+          </article>
+
+          <article class="lab-panel" data-reveal aria-labelledby="prompt-builder-title">
+            <div class="lab-kicker">AI PROMPT COMPOSER / LOCAL PREVIEW</div>
+            <h3 id="prompt-builder-title">Shape an idea into a prompt.</h3>
+            <p>Turn a project idea into a structured prompt with clear steps, checks, and boundaries.</p>
+            <form class="prompt-form" id="prompt-builder-form">
+              <label for="prompt-context">Project area
+                <select id="prompt-context" name="context">
+                  <option value="web application development">Web application development</option>
+                  <option value="artificial intelligence">Artificial intelligence</option>
+                  <option value="AI-powered application development">AI-powered application development</option>
+                </select>
+              </label>
+              <label for="prompt-goal">What do you want to build?
+                <textarea id="prompt-goal" name="goal" maxlength="240" required placeholder="Example: a project page that helps visitors compare features"></textarea>
+              </label>
+              <button class="button" type="submit">BUILD A PROMPT <span class="button-arrow">↗</span></button>
+            </form>
+            <div class="prompt-result" id="prompt-result" hidden aria-live="polite">
+              <h4>Prompt preview</h4>
+              <pre id="prompt-result-text"></pre>
+            </div>
+          </article>
+
+          <article class="lab-panel" data-reveal aria-labelledby="github-activity-title">
+            <div class="lab-kicker">PUBLIC PROFILE / LIVE FEED</div>
+            <h3 id="github-activity-title">GitHub activity.</h3>
+            <p>Recent public events from the GitHub profile. This feed depends on GitHub being reachable.</p>
+            <p class="activity-status" id="github-activity-status" role="status" aria-live="polite">Public activity loads when this section is visible.</p>
+            <ul class="activity-list" id="github-activity" aria-label="Recent public GitHub activity"></ul>
+            <button class="activity-refresh" id="github-activity-refresh" type="button">REFRESH ACTIVITY <span class="activity-refresh-icon" aria-hidden="true">↻</span></button>
+            <a class="activity-profile" href="https://github.com/DilshajAshrafi" target="_blank" rel="noreferrer">OPEN GITHUB PROFILE ↗</a>
+            <a class="activity-profile" href="https://github.com/DilshajAshrafi?tab=repositories" target="_blank" rel="noreferrer">BROWSE REPOSITORIES ↗</a>
+          </article>
+
+          <article class="lab-panel" data-reveal aria-labelledby="contrast-check-title">
+            <div class="lab-kicker">INTERACTIVE TOOL / RUNS LOCALLY</div>
+            <h3 id="contrast-check-title">Check color contrast.</h3>
+            <p>Choose two colors to check their contrast for readable text. Nothing is sent to a server.</p>
+            <div class="contrast-tool">
+              <div class="contrast-colors">
+                <label class="contrast-color" for="contrast-foreground">Text color
+                  <span class="contrast-color-picker"><input id="contrast-foreground" type="color" value="#F8FAFC"><span id="contrast-foreground-value">#F8FAFC</span></span>
+                </label>
+                <label class="contrast-color" for="contrast-background">Background color
+                  <span class="contrast-color-picker"><input id="contrast-background" type="color" value="#0B1120"><span id="contrast-background-value">#0B1120</span></span>
+                </label>
+              </div>
+              <div class="contrast-preview" id="contrast-preview" style="color:#F8FAFC;background-color:#0B1120">
+                <span class="contrast-preview-label">LIVE PREVIEW</span>
+                <strong>Readable design starts here.</strong>
+                <span>See how your text and background work together.</span>
+              </div>
+              <div class="contrast-readout" id="contrast-readout" role="status" aria-live="polite" aria-atomic="true">
+                <div class="contrast-ratio">RATIO / ROUNDED <strong id="contrast-ratio"></strong></div>
+                <p id="contrast-result"></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-panel" data-reveal aria-labelledby="preferences-title">
+            <div class="lab-kicker">PERSONALIZE / LOCAL SETTINGS</div>
+            <h3 id="preferences-title">Your experience.</h3>
+            <p>These settings stay on this device. Your system's reduced-motion preference is always respected.</p>
+            <div class="prompt-form">
+              <label for="motion-quality">Animation quality
+                <select id="motion-quality">
+                  <option value="auto">Automatic</option>
+                  <option value="light">Lightweight / reduced motion</option>
+                  <option value="high">High detail</option>
+                </select>
+              </label>
+              <label for="text-size">Text size
+                <select id="text-size"><option value="normal">Standard</option><option value="large">Larger text</option></select>
+              </label>
+              <label for="contrast-mode">Contrast
+                <select id="contrast-mode"><option value="normal">Standard</option><option value="high">Higher contrast</option></select>
+              </label>
+            </div>
+          </article>
+
+          <section class="lab-panel learning-journal" data-reveal aria-labelledby="learning-journal-title">
+            <div class="lab-kicker">BUILD LOG / PROJECT NOTES</div>
+            <h3 id="learning-journal-title">Learning journal.</h3>
+            <p>Explore notes drawn from the projects and experiments on this site.</p>
+            <div class="learning-grid">
+              <article class="learning-note">
+                <div class="lab-kicker">AI / REAL-WORLD CONTEXT</div>
+                <h4>Start with a useful problem.</h4>
+                <p>Kisaan Sathi connects AI-guided support with a farmer-focused web experience, including crop, irrigation, soil, and pest guidance.</p>
+                <details><summary>Read the project note</summary>The project brings several kinds of farming information into one web experience. Explore its case file for the live site and source.<br><button class="project-detail-trigger" type="button" data-case="kisaan">OPEN CASE FILE ↗</button></details>
+              </article>
+              <article class="learning-note">
+                <div class="lab-kicker">WEB / HUMAN-CENTERED TOOLS</div>
+                <h4>Make useful tools easy to reach.</h4>
+                <p>Mind Care brings reflection, focus tools, multilingual support, and optional AI chat together in one student-made web app.</p>
+                <details><summary>Read the project note</summary>Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.<br><button class="project-detail-trigger" type="button" data-case="mind-care">OPEN CASE FILE ↗</button></details>
+              </article>
+              <article class="learning-note">
+                <div class="lab-kicker">BUILD / TRANSPARENT DEMOS</div>
+                <h4>Say what a demo actually does.</h4>
+                <p>The prompt composer is explicit about its limits: it formats an idea locally and does not pretend to call a live AI model.</p>
+                <details><summary>Read the experiment note</summary>The prompt composer structures the goal and asks for practical steps, accessibility, and privacy considerations without sending the idea to an AI service.</details>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <audio id="background-music" preload="none" loop>
+    <source src="./BG%20music.mpeg" type="audio/mpeg">
+  </audio>
+
+  <footer>
+    <div class="shell footer-inner">
+      <nav class="footer-page-links" data-translation-preserve aria-label="Portfolio pages">
+        <a href="index.html">Home</a>
+        <a href="work.html">Work</a>
+        <a href="cli.html">CLI</a>
+        <a href="about.html">About</a>
+        <a href="labs.html" aria-current="page">Labs</a>
+        <a href="collaborate.html">Collaborate</a>
+        <a href="contact.html">Contact</a>
+        <a href="resume.html">Resume</a>
+      </nav>
+      <span>© 2026 DILSHAJ ASHRAFI</span>
+      <span>CSE + AI / WEB + APP DEVELOPMENT</span>
+      <span id="network-status" role="status" aria-live="polite"></span>
+      <a class="translation-credit" href="https://translate.google.com/" target="_blank" rel="noreferrer">TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS</a>
+      <button class="install-app" id="install-app" type="button" hidden>INSTALL APP</button>
+      <a class="back-top" href="#main-content">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <div class="ai-bot-dock" data-translation-preserve>
+    <div class="ai-bot-panel" id="ai-bot-panel" role="dialog" aria-label="Dilshaj Personal AI Bot" hidden>
+      <div class="ai-bot-head">
+        <div>
+          <span>PERSONAL AI BOT</span>
+          <strong>Ask Dilshaj's Guide</strong>
+        </div>
+        <div class="ai-bot-head-actions">
+          <button type="button" id="ai-bot-clear" aria-label="Clear conversation">CLEAR</button>
+          <button type="button" id="ai-bot-close" aria-label="Close AI bot">×</button>
+        </div>
+      </div>
+      <div class="ai-bot-messages" id="ai-bot-messages" role="log" aria-live="polite">
+        <div class="ai-bot-msg ai-bot-msg--bot">
+          <span class="ai-bot-msg-meta">PERSONAL AI BOT</span>
+          <p>Hi! Ask me about Dilshaj's CSE + AI focus, Kisaan Sathi, Mind Care, Autonomous AI Engine, resume, or how to get in touch.</p>
+        </div>
+      </div>
+      <div class="ai-bot-prompts" aria-label="Quick bot prompts">
+        <button type="button" data-bot-prompt="Tell me about Kisaan Sathi">Kisaan Sathi</button>
+        <button type="button" data-bot-prompt="What are Dilshaj's skills and study focus?">Skills</button>
+        <button type="button" data-bot-prompt="Where can I view or download the resume?">Resume</button>
+        <button type="button" data-bot-prompt="How can I contact Dilshaj?">Contact</button>
+      </div>
+      <form class="ai-bot-form" id="ai-bot-form">
+        <label class="sr-only" for="ai-bot-input">Ask Dilshaj's personal AI bot</label>
+        <input id="ai-bot-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask about projects, skills, CV…">
+        <button type="submit">ASK ↗</button>
+      </form>
+      <p class="ai-bot-status" id="ai-bot-status" role="status" aria-live="polite"></p>
+    </div>
+    <button class="ai-bot-toggle" id="ai-bot-toggle" type="button" aria-expanded="false" aria-controls="ai-bot-panel">
+      <span class="ai-bot-pulse" aria-hidden="true"></span>
+      <span>ASK AI BOT</span>
+    </button>
+  </div>
+
+  <script src="site.js" defer></script>
+</body>
+</html>

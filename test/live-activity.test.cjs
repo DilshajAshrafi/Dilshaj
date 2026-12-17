@@ -5,7 +5,7 @@ const { test } = require("node:test");
 const vm = require("node:vm");
 
 function createFeed(dataSaver = false) {
-  const html = readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+  const html = readFileSync(path.join(__dirname, "..", "site.js"), "utf8");
   const start = html.indexOf('    const githubActivity = document.querySelector("#github-activity");');
   const end = html.indexOf("    const assistantForm", start);
   assert.ok(start !== -1 && end !== -1, "GitHub activity script must be present");

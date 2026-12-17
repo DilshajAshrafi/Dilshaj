@@ -1,0 +1,9 @@
+Kisaan Sathi
+A farmer-support platform offering crop guidance, irrigation planning, soil and pest care, and scheme information.
+Highlights: Crop guidance, irrigation planning, soil and pest care, and scheme information.
+Repository languages: HTML · CSS · JavaScript
+Focus: AI-powered agricultural guidance through a farmer-focused web experience.
+Contribution: Co-creator of the smart farmer platform.
+Project status: Not specified.
+Live project: https://kissansathiindia.vercel.app/
+Source: https://github.com/DilshajAshrafi/kissan-sathi

@@ -30,8 +30,11 @@
       color-scheme: light;
       --background: #F8FAFC;
       --surface: #FFFFFF;
-      --border: #DCE7F1;
+      --border: #E2E8F0;
       --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      --accent-tint: #DBEAFE;
+      --button-text: #FFFFFF;
       --text: #0F172A;
       --muted: #475569;
     }
@@ -46,6 +49,8 @@
       color: var(--text);
       font-family: Manrope,Arial,sans-serif;
     }
+    .dev-banner { display:flex; align-items:center; justify-content:center; gap:9px; margin-bottom:24px; padding:10px 14px; border:1px solid var(--border); border-radius:10px; background:var(--accent-tint, rgba(56,189,248,.12)); color:var(--text); font:10px/1.5 "DM Mono",Consolas,monospace; letter-spacing:.08em; text-align:center; }
+    .dev-banner-dot { width:7px; height:7px; border-radius:50%; background:var(--accent); flex:0 0 auto; }
     .thanks-shell { width: min(100%,680px); }
     .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-decoration: none; }
     .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid var(--accent); color: var(--accent); transform: rotate(45deg); }
@@ -56,14 +61,15 @@
     h1 { margin: 0; font-size: clamp(38px,8vw,68px); letter-spacing: -.06em; line-height: 1; }
     .message { max-width: 470px; margin: 22px 0 0; color: var(--muted); font-size: clamp(15px,2.4vw,18px); line-height: 1.8; }
     .message strong { color: var(--text); font-weight: 600; }
-    .back-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 14px 18px; border-radius: 4px; background: var(--accent); color: #0B1120; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-decoration: none; transition: transform .2s ease,filter .2s ease; }
-    .back-link:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .back-link { display: inline-flex; align-items: center; gap: 10px; margin-top: 34px; padding: 14px 20px; border-radius: 8px; background: var(--accent); color: var(--button-text, #0B1120); font-size: 11px; font-weight: 800; letter-spacing: .08em; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+    .back-link:hover { background: var(--accent-hover, var(--accent)); transform: translateY(-2px); }
     .back-link:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; }
     @media (max-width: 520px) { body { padding: 20px; } .thanks-card { margin-top: 32px; } }
   </style>
 </head>
 <body>
   <main class="thanks-shell">
+    <div class="dev-banner" role="note" aria-label="Site status"><span class="dev-banner-dot" aria-hidden="true"></span><span>PORTFOLIO STILL UNDER DEVELOPMENT — PAGES &amp; FEATURES ARE ACTIVELY BEING REFINED</span></div>
     <a class="brand" href="./index.html" aria-label="Dilshaj Ashrafi — portfolio home">
       <span class="brand-mark" aria-hidden="true"><span>DA</span></span>
       <span>DILSHAJ ASHRAFI</span>
@@ -73,7 +79,7 @@
       <p class="eyebrow">MESSAGE RECEIVED</p>
       <h1 id="thanks-title">Thank you.</h1>
       <p class="message">Your message has been sent to <strong>Dilshaj Ashrafi's email</strong>.</p>
-      <a class="back-link" href="./index.html#contact">BACK TO CONTACT <span aria-hidden="true">↗</span></a>
+      <a class="back-link" href="./contact.html">BACK TO CONTACT <span aria-hidden="true">↗</span></a>
     </section>
   </main>
 </body>

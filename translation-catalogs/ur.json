@@ -12,7 +12,6 @@
     "Sound starts at your saved level. Adjust it anytime with the music controls.": "آواز آپ کی محفوظ کردہ سطح سے شروع ہوتی ہے۔ اسے کسی بھی وقت میوزک کنٹرولز کے ساتھ ایڈجسٹ کریں۔",
     "SKIP TO CONTENT": "مواد پر جائیں۔",
     "BACK TO TOP": "واپس اوپر",
-    "DA": "ڈی اے",
     "DILSHAJ ASHRAFI": "دلشاج اشرفی۔",
     "Home": "گھر",
     "Work": "کام",
@@ -27,7 +26,7 @@
     "EN": "UR",
     "WEB + APP DEVELOPMENT / AI": "ویب + ایپ ڈیولپمنٹ / اے آئی",
     "PORTFOLIO / COMMAND DECK": "پورٹ فولیو / کمانڈ ڈیک",
-    "Ã—": "Ã —",
+    "×": "Ã —",
     "Search pages and projects": "صفحات اور پروجیکٹس تلاش کریں۔",
     "Selected work": "منتخب کام",
     "Browse featured projects": "نمایاں پروجیکٹس کو براؤز کریں۔",
@@ -117,8 +116,6 @@
     "WEB DEVELOPMENT": "ویب ڈیولپمنٹ",
     "APPLICATION DEVELOPMENT": "درخواست کی ترقی",
     "ARTIFICIAL INTELLIGENCE": "مصنوعی ذہانت",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "اس کے اوزار عکاسی اور روزمرہ کی توجہ کی خصوصیات کو یکجا کرتے ہیں۔ ماخذ کو دیکھنے کے لیے کیس فائل کو دریافت کریں اور ایک چھوٹا ٹائمر ڈیمو آزمائیں۔",
     "BUILD / TRANSPARENT DEMOS": "تعمیر / شفاف ڈیمو",
     "Say what a demo actually does.": "کہو کہ ڈیمو اصل میں کیا کرتا ہے۔",
@@ -155,7 +152,16 @@
     "VIEW / PRINT CV": "CV دیکھیں / پرنٹ کریں۔",
     "© 2026 DILSHAJ ASHRAFI": "© 2026 دلشاج اشرفی۔",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "GOOGLE کے ذریعے ترجمے · پہلی بار استعمال کے بعد آف لائن",
-    "BACK TO TOP ↑": "اوپر جائیں ↑"
+    "BACK TO TOP ↑": "اوپر جائیں ↑",
+    "Selected projects": "منتخب کام",
+    "Profile": "دلشاج کے بارے میں",
+    "Technical focus": "توجہ، مہارت، اور سنگ میل",
+    "Application development": "ویب اور ایپ ڈویلپمنٹ",
+    "Flagship Deployments": "کیس",
+    "ALL FOCUS": "تمام منصوبے",
+    "WEB & APP": "ویب اور ایپ ڈویلپمنٹ",
+    "AI SYSTEMS": "مصنوعی ذہانت",
+    "Skills": "ویب ڈیولپمنٹ"
   },
   "attributes": {
     "aria-label": {

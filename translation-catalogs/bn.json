@@ -12,7 +12,6 @@
     "Sound starts at your saved level. Adjust it anytime with the music controls.": "আপনার সেভ করা লেভেল থেকে সাউন্ড শুরু হবে। মিউজিক কন্ট্রোল ব্যবহার করে যেকোনো সময় এটি অ্যাডজাস্ট করুন।",
     "SKIP TO CONTENT": "সরাসরি বিষয়বস্তুতে যান",
     "BACK TO TOP": "শীর্ষে ফিরে যান",
-    "DA": "ডিএ",
     "DILSHAJ ASHRAFI": "দিলশাজ আশরাফি",
     "Home": "হোম",
     "Work": "কাজ",
@@ -120,8 +119,6 @@
     "WEB DEVELOPMENT": "ওয়েব ডেভেলপমেন্ট",
     "APPLICATION DEVELOPMENT": "অ্যাপ্লিকেশন উন্নয়ন",
     "ARTIFICIAL INTELLIGENCE": "কৃত্রিম বুদ্ধিমত্তা",
-    "#F4F1EA": "#F8FAFC",
-    "#141B2D": "#0B1120",
     "Its tools combine reflection and everyday focus features. Explore the case file to see the source and try a small timer demo.": "এর টুলগুলোতে প্রতিফলন এবং দৈনন্দিন মনোযোগের বৈশিষ্ট্যগুলো একত্রিত করা হয়েছে। এর উৎস দেখতে কেস ফাইলটি দেখুন এবং একটি ছোট টাইমার ডেমো ব্যবহার করে দেখুন।",
     "BUILD / TRANSPARENT DEMOS": "বিল্ড / স্বচ্ছ ডেমো",
     "Say what a demo actually does.": "একটি ডেমো আসলে কী করে, তা বলুন।",
@@ -159,7 +156,16 @@
     "VIEW / PRINT CV": "সিভি দেখুন / প্রিন্ট করুন",
     "© 2026 DILSHAJ ASHRAFI": "© ২০২৬ দিলশাজ আশরাফি",
     "TRANSLATIONS BY GOOGLE · PRELOADED OFFLINE PACKS": "গুগল দ্বারা অনুবাদ · প্রথম ব্যবহারের পর অফলাইন",
-    "BACK TO TOP ↑": "উপরে ফিরে যান ↑"
+    "BACK TO TOP ↑": "উপরে ফিরে যান ↑",
+    "Selected projects": "নির্বাচিত কাজ",
+    "Profile": "দিলশাজ সম্পর্কে",
+    "Technical focus": "মনোযোগ, দক্ষতা এবং মাইলফলক",
+    "Application development": "ওয়েব ও অ্যাপ ডেভেলপমেন্ট",
+    "Flagship Deployments": "কেস স্টাডি",
+    "ALL FOCUS": "সমস্ত প্রকল্প",
+    "WEB & APP": "ওয়েব ও অ্যাপ ডেভেলপমেন্ট",
+    "AI SYSTEMS": "কৃত্রিম বুদ্ধিমত্তা",
+    "Skills": "ওয়েব ডেভেলপমেন্ট"
   },
   "attributes": {
     "aria-label": {
