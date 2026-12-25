@@ -695,7 +695,8 @@
         siteHeader.classList.toggle("scrolled", window.scrollY > 90);
         if (chapterHud) chapterHud.classList.toggle("is-visible", window.scrollY > 180 && chapterHud.dataset.chapter !== "contact");
         if (returnOrbit) {
-          returnOrbit.classList.toggle("is-visible", window.scrollY > 560);
+          const nearFooter = scrollableHeight > 180 && (scrollableHeight - window.scrollY) < 180;
+          returnOrbit.classList.toggle("is-visible", window.scrollY > 560 && !nearFooter);
           const orbitLabel = returnOrbit.querySelector("span:last-child");
           if (orbitLabel) orbitLabel.textContent = `BACK TO TOP · ${Math.round(boundedProgress * 100)}%`;
         }
@@ -939,7 +940,7 @@
         });
       });
 
-      const finePointer = typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const finePointer = typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 761px)").matches;
       if (finePointer && !prefersReducedMotion && !motionLimited) {
         const cursorDot = document.createElement("span");
         cursorDot.className = "mouse-reticle-dot";
@@ -959,6 +960,12 @@
         let ringY = -100;
         let reticleFrame = 0;
 
+        function hideReticle() {
+          document.body.classList.remove("has-mouse-reticle");
+          cursorDot.classList.remove("is-visible", "is-interactive", "is-pressed");
+          cursorRing.classList.remove("is-visible", "is-interactive", "is-pressed");
+        }
+
         function animateReticle() {
           reticleFrame = 0;
           const dx = targetX - ringX;
@@ -973,7 +980,10 @@
 
         const interactiveSelector = "a, button, summary, [role='tab'], [role='button'], .hero-card, .directory-card, .craft-card, .live-deck-card, .project-card, .pipeline-node, .skill";
         document.addEventListener("pointermove", (event) => {
-          if (event.pointerType && event.pointerType !== "mouse") return;
+          if (window.innerWidth <= 760 || (event.pointerType && event.pointerType !== "mouse")) {
+            hideReticle();
+            return;
+          }
           targetX = event.clientX;
           targetY = event.clientY;
           if (ringX < 0) {
@@ -990,20 +1000,27 @@
           if (!reticleFrame) reticleFrame = requestAnimationFrame(animateReticle);
         }, { passive: true });
 
-        document.addEventListener("pointerdown", () => {
+        document.addEventListener("pointerdown", (event) => {
+          if (window.innerWidth <= 760 || (event.pointerType && event.pointerType !== "mouse")) {
+            hideReticle();
+            return;
+          }
           cursorDot.classList.add("is-pressed");
           cursorRing.classList.add("is-pressed");
         }, { passive: true });
 
-        document.addEventListener("pointerup", () => {
+        document.addEventListener("pointerup", (event) => {
+          if (event.pointerType && event.pointerType !== "mouse") return;
           cursorDot.classList.remove("is-pressed");
           cursorRing.classList.remove("is-pressed");
         }, { passive: true });
 
-        document.addEventListener("pointerleave", () => {
-          cursorDot.classList.remove("is-visible");
-          cursorRing.classList.remove("is-visible");
-        });
+        document.addEventListener("touchstart", hideReticle, { passive: true });
+        window.addEventListener("resize", () => {
+          if (window.innerWidth <= 760) hideReticle();
+        }, { passive: true });
+
+        document.addEventListener("pointerleave", hideReticle);
       }
     }
 
