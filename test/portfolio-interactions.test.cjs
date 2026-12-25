@@ -17,7 +17,7 @@ const thankYouHtml = readFileSync(path.join(__dirname, "..", "thank-you.html"), 
 const resumeHtml = readFileSync(path.join(__dirname, "..", "resume.html"), "utf8");
 const manifest = JSON.parse(readFileSync(path.join(__dirname, "..", "manifest.webmanifest"), "utf8"));
 const faviconSvg = readFileSync(path.join(__dirname, "..", "assets", "favicon.svg"), "utf8");
-const assamesePack = readFileSync(path.join(__dirname, "..", "language-packs", "as.html"), "utf8");
+const hindiPack = readFileSync(path.join(__dirname, "..", "language-packs", "hi.html"), "utf8");
 const hindiCatalog = JSON.parse(readFileSync(path.join(__dirname, "..", "translation-catalogs", "hi.json"), "utf8"));
 
 function scriptBetween(startText, endText) {
@@ -202,25 +202,23 @@ test("phone navigation is a labeled five-tab bar with no expandable plus control
   assert.match(siteJs, /homeNavLink\.setAttribute\("aria-current", "location"\)/);
 });
 
-test("language selector lists the scheduled Indian and chosen international languages", () => {
+test("language selector lists English and Hindi only", () => {
   const selector = html.match(/<select id="site-language"[\s\S]*?<\/select>/);
   assert.ok(selector, "Site language selector must be present");
   const options = [...selector[0].matchAll(/<option value="([^"]+)"([^>]*)>([^<]*)<\/option>/g)];
-  const scheduledIndian = ["as", "bn", "brx", "doi", "gu", "hi", "kn", "ks", "gom", "mai", "ml", "mni-Mtei", "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur"];
-  const international = ["en", "es", "fr", "de", "pt-PT", "ar", "zh-CN", "ru", "ja", "ko", "it", "tr"];
 
-  assert.deepEqual(options.map(([, value]) => value), [...scheduledIndian, ...international]);
-  assert.equal(options.length, 34);
-  assert.match(selector[0], /value="brx"[^>]*disabled[^>]*>🇮🇳 Bodo/);
-  assert.match(selector[0], /value="ks"[^>]*disabled[^>]*>🇮🇳 Kashmiri/);
+  assert.deepEqual(options.map(([, value]) => value), ["en", "hi"]);
+  assert.equal(options.length, 2);
   const downloadableLanguages = options
     .filter(([, value, attributes]) => value !== "en" && !/\bdisabled\b/.test(attributes))
     .map(([, value]) => value);
-  assert.equal(downloadableLanguages.length, 31);
+  assert.deepEqual(downloadableLanguages, ["hi"]);
   for (const language of downloadableLanguages) {
     assert.ok(existsSync(path.join(__dirname, "..", "language-packs", `${language}.html`)), `${language} pack must exist`);
     assert.ok(existsSync(path.join(__dirname, "..", "translation-catalogs", `${language}.json`)), `${language} catalog must exist`);
   }
+  assert.ok(!existsSync(path.join(__dirname, "..", "language-packs", "as.html")), "removed language packs must not exist");
+  assert.ok(!existsSync(path.join(__dirname, "..", "translation-catalogs", "ar.json")), "removed translation catalogs must not exist");
   assert.match(siteJs, /function loadLanguagePack\(language, previousLanguage\)/);
   assert.match(siteJs, /fetch\(`\.\/language-packs\/\$\{encodeURIComponent\(language\)\}\.html`\)/);
   assert.match(siteJs, /fetch\(`\.\/translation-catalogs\/\$\{encodeURIComponent\(language\)\}\.json`\)/);
@@ -355,11 +353,11 @@ test("portfolio, resume, thank-you page, and PWA keep the established palette", 
   assert.match(faviconSvg, /fill="#F8FAFC"/);
 });
 
-test("Assamese language pack translates the hero headline", () => {
-  const headline = assamesePack.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] || "";
-  assert.match(headline, /আগন্তুকক/);
-  assert.match(headline, /গঢ়ি/);
-  assert.match(headline, /তোলা।/);
+test("Hindi language pack translates the hero headline", () => {
+  const headline = hindiPack.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] || "";
+  assert.match(headline, /आगे/);
+  assert.match(headline, /क्या होगा/);
+  assert.match(headline, /बना रहे हैं/);
   assert.doesNotMatch(headline, /BUILDING|WHAT'S|NEXT\./);
 });
 
@@ -681,7 +679,7 @@ test("separated pages link cleanly to shared assets and each other", () => {
   }
 });
 
-test("all 31 language packs and catalogs work cleanly across all separated pages", () => {
+test("Hindi and English language packs and catalogs work cleanly across all separated pages", () => {
   const getOptions = (docHtml) => {
     const sel = docHtml.match(/<select id="site-language"[\s\S]*?<\/select>/)[0];
     return [...sel.matchAll(/<option value="([^"]+)"([^>]*)>/g)].map(([, value, attrs]) => ({
@@ -690,9 +688,9 @@ test("all 31 language packs and catalogs work cleanly across all separated pages
     }));
   };
   const baseOptions = getOptions(html);
-  assert.equal(baseOptions.length, 34, "selector must include 31 downloadable + en + 2 disabled options");
+  assert.equal(baseOptions.length, 2, "selector must include English and Hindi only");
   const downloadable = baseOptions.filter((o) => o.value !== "en" && !o.disabled).map((o) => o.value);
-  assert.equal(downloadable.length, 31, "must list all 31 downloadable languages");
+  assert.deepEqual(downloadable, ["hi"], "must list Hindi as the downloadable language pack");
 
   for (const [pageName, pageContent] of [
     ["work.html", workHtml], ["cli.html", cliHtml], ["about.html", aboutHtml],
@@ -700,6 +698,10 @@ test("all 31 language packs and catalogs work cleanly across all separated pages
   ]) {
     assert.deepEqual(getOptions(pageContent), baseOptions, `${pageName} #site-language must match index.html`);
   }
+
+  const resumeSel = resumeHtml.match(/<select[^>]*id="resume-language"[\s\S]*?<\/select>/)[0];
+  const resumeValues = [...resumeSel.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(resumeValues, ["en", "hi"], "resume.html #resume-language must list English and Hindi only");
 
   for (const lang of downloadable) {
     const pack = readFileSync(path.join(__dirname, "..", "language-packs", `${lang}.html`), "utf8");
@@ -982,6 +984,10 @@ test("full site.js initializes cleanly across every separated page without hidin
       );
       const hiddenReveals = document.querySelectorAll("[data-reveal]").filter((el) => !el.classList.contains("visible"));
       assert.equal(hiddenReveals.length, 0, `${pageName} must reveal all [data-reveal] elements`);
+      const dockEl = document.querySelector(".ai-bot-dock");
+      assert.ok(dockEl && dockEl.querySelector("#mini-game-toggle"), `${pageName} must mount #mini-game-toggle inside .ai-bot-dock`);
+      assert.ok(document.body.querySelector("#mini-game-dialog"), `${pageName} must mount #mini-game-dialog`);
+      assert.ok(document.body.querySelector("#mini-game-canvas"), `${pageName} must mount #mini-game-canvas`);
     }
   }
 });
@@ -1090,4 +1096,60 @@ test("knowledge sandbox, comparison matrix, vCard tools, JSON-LD, and catalog al
   assert.ok(updatedHindi.text["Flagship Deployments"], "hi catalog should include Flagship Deployments alias");
   assert.ok(updatedHindi.text["Selected projects"], "hi catalog should include Selected projects alias");
   assert.ok(updatedHindi.text["Profile"], "hi catalog should include Profile alias");
+});
+
+test("non-invasive Cyber Arcade 4-game hub & Live System Deck work without 3D overlay layer", () => {
+  assert.match(stylesCss, /\.ai-bot-dock-actions \{/);
+  assert.match(stylesCss, /\.mini-game-toggle \{/);
+  assert.match(stylesCss, /\.mini-game-tabs \{/);
+  assert.match(stylesCss, /\.mini-game-badges \{/);
+  assert.match(stylesCss, /\.mini-game-dialog \{/);
+  assert.match(stylesCss, /\.mini-game-dpad \{/);
+  assert.match(stylesCss, /\.live-synth-pads \{/);
+  assert.match(stylesCss, /\.live-command-bar \{/);
+  assert.doesNotMatch(stylesCss, /#dayfield \{|#ambient-scene \{|\.ui-pulse-ring \{|hero-card-float/);
+  assert.doesNotMatch(siteJs, /dayHeroSection|octEdges|ambient-scene|ui-pulse-ring/);
+  assert.match(siteJs, /Neon Node Snake/);
+  assert.match(siteJs, /Void Breaker/);
+  assert.match(siteJs, /Cyber Reflex/);
+  assert.match(siteJs, /Neural Memory Matrix/);
+  assert.match(siteJs, /dilshaj-portfolio-snake-best/);
+  assert.match(siteJs, /dilshaj-portfolio-breaker-best/);
+  assert.match(siteJs, /dilshaj-portfolio-reflex-best/);
+  assert.match(siteJs, /dilshaj-portfolio-memory-best/);
+  assert.match(siteJs, /\["game", "arcade", "snake", "breaker", "reflex", "memory", "hack", "play"\]\.includes\(command\)/);
+  assert.match(siteJs, /data-translation-preserve/);
+  assert.match(html, /id="live-deck"/);
+  assert.match(html, /id="live-wave-canvas"/);
+  assert.match(html, /id="energy-mode-btn"/);
+  assert.match(html, /id="instant-ai-output"/);
+  assert.match(html, /id="speak-brief-btn"/);
+  assert.match(html, /id="live-command-strip"/);
+  assert.match(html, /class="day-breeze-motes"/);
+  assert.match(html, /class="day-bird day-bird-1"/);
+  assert.match(stylesCss, /\.day-breeze-motes i \{/);
+  assert.match(stylesCss, /@keyframes accent-shimmer-flow \{/);
+  assert.match(stylesCss, /\[data-theme="light"\] \.hero-grid \{/);
+  assert.match(stylesCss, /\.live-deck-grid \{/);
+  assert.match(html, /id="craft-matrix"/);
+  assert.match(html, /id="play-synth-chord"/);
+  assert.match(html, /id="toggle-vivid-glow"/);
+  assert.match(html, /id="craft-synergy-readout"/);
+  assert.match(stylesCss, /\.craft-grid \{/);
+  assert.match(stylesCss, /\.day-sunbeams \{/);
+  assert.match(siteJs, /spawnArcadeSparks/);
+  assert.match(html, /id="flagship-showcase"/);
+  assert.match(html, /id="toggle-synth-loop"/);
+  assert.match(html, /id="toggle-blueprint-grid"/);
+  assert.match(stylesCss, /\.pipeline-flow-line \{/);
+  assert.match(stylesCss, /\.hero-watermark \{/);
+  assert.match(stylesCss, /\.footer-page-links a \{/);
+  assert.match(stylesCss, /\.section-heading \.eyebrow \{/);
+  assert.match(stylesCss, /\.about-layout > div:first-child \{/);
+  assert.match(stylesCss, /\.build-log-meta \{/);
+  assert.match(stylesCss, /\.mouse-reticle-ring \{/);
+  assert.match(stylesCss, /\.mouse-reticle-dot \{/);
+  assert.match(siteJs, /mouse-reticle-ring/);
+  assert.doesNotMatch(html, /class="shell scroll-cue"/);
+  assert.match(siteJs, /renderShowcaseBlueprint/);
 });

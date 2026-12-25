@@ -694,7 +694,11 @@
         scrollProgressBar.parentElement.classList.toggle("has-progress", boundedProgress > 0.005);
         siteHeader.classList.toggle("scrolled", window.scrollY > 90);
         if (chapterHud) chapterHud.classList.toggle("is-visible", window.scrollY > 180 && chapterHud.dataset.chapter !== "contact");
-        if (returnOrbit) returnOrbit.classList.toggle("is-visible", window.scrollY > 560);
+        if (returnOrbit) {
+          returnOrbit.classList.toggle("is-visible", window.scrollY > 560);
+          const orbitLabel = returnOrbit.querySelector("span:last-child");
+          if (orbitLabel) orbitLabel.textContent = `BACK TO TOP · ${Math.round(boundedProgress * 100)}%`;
+        }
         scrollFrame = 0;
       });
     }
@@ -909,7 +913,7 @@
       });
       }
 
-      document.querySelectorAll(".project-card, .directory-card, .hero-card, .stat, .journey-item, .learning-note, .lab-panel, .collaboration-card, .terminal-shell").forEach((card) => {
+      document.querySelectorAll(".project-card, .directory-card, .hero-card, .stat, .journey-item, .learning-note, .lab-panel, .collaboration-card, .terminal-shell, .about-layout > div:first-child, .build-log-item, .craft-card, .live-deck-card, .showcase-shell").forEach((card) => {
         card.addEventListener("pointermove", (event) => {
           if (performanceLite || motionLimited) return;
           const bounds = card.getBoundingClientRect();
@@ -934,6 +938,73 @@
           card.classList.remove("is-pointer-active");
         });
       });
+
+      const finePointer = typeof window.matchMedia === "function" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      if (finePointer && !prefersReducedMotion && !motionLimited) {
+        const cursorDot = document.createElement("span");
+        cursorDot.className = "mouse-reticle-dot";
+        cursorDot.id = "mouse-reticle-dot";
+        cursorDot.setAttribute("aria-hidden", "true");
+        cursorDot.setAttribute("data-translation-preserve", "");
+        const cursorRing = document.createElement("span");
+        cursorRing.className = "mouse-reticle-ring";
+        cursorRing.id = "mouse-reticle-ring";
+        cursorRing.setAttribute("aria-hidden", "true");
+        cursorRing.setAttribute("data-translation-preserve", "");
+        document.body.append(cursorRing, cursorDot);
+
+        let targetX = -100;
+        let targetY = -100;
+        let ringX = -100;
+        let ringY = -100;
+        let reticleFrame = 0;
+
+        function animateReticle() {
+          reticleFrame = 0;
+          const dx = targetX - ringX;
+          const dy = targetY - ringY;
+          ringX += dx * 0.22;
+          ringY += dy * 0.22;
+          cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0)`;
+          if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+            reticleFrame = requestAnimationFrame(animateReticle);
+          }
+        }
+
+        const interactiveSelector = "a, button, summary, [role='tab'], [role='button'], .hero-card, .directory-card, .craft-card, .live-deck-card, .project-card, .pipeline-node, .skill";
+        document.addEventListener("pointermove", (event) => {
+          if (event.pointerType && event.pointerType !== "mouse") return;
+          targetX = event.clientX;
+          targetY = event.clientY;
+          if (ringX < 0) {
+            ringX = targetX;
+            ringY = targetY;
+          }
+          document.body.classList.add("has-mouse-reticle");
+          cursorDot.classList.add("is-visible");
+          cursorRing.classList.add("is-visible");
+          cursorDot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+          const hit = event.target?.closest?.(interactiveSelector);
+          cursorDot.classList.toggle("is-interactive", Boolean(hit));
+          cursorRing.classList.toggle("is-interactive", Boolean(hit));
+          if (!reticleFrame) reticleFrame = requestAnimationFrame(animateReticle);
+        }, { passive: true });
+
+        document.addEventListener("pointerdown", () => {
+          cursorDot.classList.add("is-pressed");
+          cursorRing.classList.add("is-pressed");
+        }, { passive: true });
+
+        document.addEventListener("pointerup", () => {
+          cursorDot.classList.remove("is-pressed");
+          cursorRing.classList.remove("is-pressed");
+        }, { passive: true });
+
+        document.addEventListener("pointerleave", () => {
+          cursorDot.classList.remove("is-visible");
+          cursorRing.classList.remove("is-visible");
+        });
+      }
     }
 
     document.querySelectorAll("[data-project-flip]").forEach((button) => {
@@ -1578,11 +1649,12 @@
       stats: "This portfolio preview is static; no live analytics endpoint is connected.",
       db: "This portfolio preview is a static web experience; it does not connect to a project database.",
       contact: "Email Dilshaj at dilshajashrafi@gmail.com, call +91 82929 92959, or use https://wa.me/918292992959",
-      help: "Commands: about, skills, projects, kisaan, kisaan demo, resume, contact, theme dark|light, lang <code>, open <page>, bot <question>, clear (Tab to autocomplete)"
+      help: "Commands: about, skills, projects, kisaan, kisaan demo, resume, contact, arcade, game, breaker, reflex, memory, hack, theme dark|light, lang <code>, open <page>, bot <question>, clear (Tab to autocomplete)"
     };
+    let openMiniGame = null;
     const autocompleteCommandPool = [
       ...Object.keys(terminalCommands),
-      "kisaan demo", "theme dark", "theme light", "lang hi", "lang en", "lang ar",
+      "kisaan demo", "arcade", "game", "breaker", "reflex", "memory", "hack", "theme dark", "theme light", "lang hi", "lang en",
       ...Object.keys(cliPageRoutes).map((p) => `open ${p}`),
       "bot ", "ask "
     ];
@@ -1624,19 +1696,29 @@
       if (command === "lang" || command.startsWith("lang ")) {
         const requested = raw.slice(4).trim();
         if (!requested) {
-          appendTerminalLine("Usage: lang <code> (for example: lang hi, lang en, lang ar, lang fr, lang es, lang ja).", "terminal-response");
+          appendTerminalLine("Usage: lang <code> (for example: lang hi or lang en).", "terminal-response");
           return;
         }
         const matchOpt = siteLanguageSelect && [...siteLanguageSelect.options].find(
           (opt) => !opt.disabled && opt.value.toLowerCase() === requested.toLowerCase()
         );
         if (!matchOpt) {
-          appendTerminalLine(`Language code "${requested}" is unavailable. Try: en, hi, as, bn, ta, te, ur, ar, es, fr, de, ja.`, "terminal-response");
+          appendTerminalLine(`Language code "${requested}" is unavailable. Try: en or hi.`, "terminal-response");
           return;
         }
         siteLanguageSelect.value = matchOpt.value;
         siteLanguageSelect.dispatchEvent(new Event("change"));
         appendTerminalLine(`Switching language to ${matchOpt.dataset.name || matchOpt.value}…`, "terminal-response");
+        return;
+      }
+      if (["game", "arcade", "snake", "breaker", "reflex", "memory", "hack", "play"].includes(command)) {
+        if (typeof openMiniGame === "function") {
+          const targetMode = command === "breaker" ? "breaker" : command === "reflex" ? "reflex" : (command === "memory" || command === "hack") ? "memory" : "snake";
+          openMiniGame(targetMode);
+          appendTerminalLine(`Launched Cyber Arcade (${targetMode.toUpperCase()}).`, "terminal-response");
+        } else {
+          appendTerminalLine("Cyber Arcade dialog is unavailable in this environment.", "terminal-response");
+        }
         return;
       }
       if (command === "open" || command.startsWith("open ")) {
@@ -1715,13 +1797,13 @@
       if (/\b(contact|email|phone|whatsapp|reach|instagram|github)\b/.test(q)) {
         return "You can email dilshajashrafi@gmail.com, call or WhatsApp +91 82929 92959, or visit contact.html for the direct contact form.";
       }
-      if (/\b(lang|translat|hindi|arabic|language)\b/.test(q)) {
-        return "The portfolio includes preloaded offline language packs and catalogs for 31 languages (Indian scheduled and international languages, including RTL support). Use the language picker in the navigation sidebar.";
+      if (/\b(lang|translat|hindi|english|language)\b/.test(q)) {
+        return "The portfolio supports English and Hindi offline using a preloaded Hindi language pack and JSON catalog. Use the language picker in the navigation sidebar.";
       }
       if (/\b(project|work|portfolio|built|make)\b/.test(q)) {
         return "Featured portfolio projects are Kisaan Sathi (farmer AI platform), Autonomous AI Assistant & Knowledge Engine, and Mind Care (collaborative wellbeing web app). Visit work.html to filter and inspect each case file.";
       }
-      return "I'm Dilshaj's portfolio AI bot. Ask me about Dilshaj's focus (CSE + AI, web/app dev), featured projects (Kisaan Sathi, Autonomous AI Engine, Mind Care), resume, offline 31-language support, or contact details.";
+      return "I'm Dilshaj's portfolio AI bot. Ask me about Dilshaj's focus (CSE + AI, web/app dev), featured projects (Kisaan Sathi, Autonomous AI Engine, Mind Care), resume, Hindi & English support, or contact details.";
     }
 
     async function askDilshajBot(message) {
@@ -1845,6 +1927,1296 @@
       });
     }
 
+    const liveWaveCanvas = document.querySelector("#live-wave-canvas");
+    const energyModeBtn = document.querySelector("#energy-mode-btn");
+    const pulseBurstBtn = document.querySelector("#pulse-burst-btn");
+    const quickThemeBtn = document.querySelector("#quick-theme-btn");
+    const liveUptimeEl = document.querySelector("#live-session-uptime");
+    const instantAiOutput = document.querySelector("#instant-ai-output");
+    const deckArcadeRankEl = document.querySelector("#deck-arcade-rank");
+
+    if (liveUptimeEl) {
+      let uptimeSecs = 0;
+      const uptimeTimer = window.setInterval(() => {
+        if (document.hidden) return;
+        uptimeSecs += 1;
+        const mm = String(Math.floor(uptimeSecs / 60)).padStart(2, "0");
+        const ss = String(uptimeSecs % 60).padStart(2, "0");
+        liveUptimeEl.textContent = `UPTIME ${mm}:${ss}`;
+      }, 1000);
+      if (uptimeTimer && typeof uptimeTimer.unref === "function") uptimeTimer.unref();
+    }
+
+    let waveSurge = 1;
+    let matrixStreamActive = false;
+    let wavePointerNormX = 0.5;
+    function playSynthTone(freq = 523.25) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (typeof AudioCtx !== "function") return;
+      try {
+        if (!uiAudioContext) uiAudioContext = new AudioCtx();
+        if (uiAudioContext.state === "suspended" && typeof uiAudioContext.resume === "function") {
+          uiAudioContext.resume().catch(() => {});
+        }
+        const now = uiAudioContext.currentTime;
+        const osc = uiAudioContext.createOscillator();
+        const gain = uiAudioContext.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.02, now + 0.14);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        osc.connect(gain);
+        gain.connect(uiAudioContext.destination);
+        osc.start(now);
+        osc.stop(now + 0.24);
+      } catch {}
+    }
+
+    if (liveWaveCanvas) {
+      const waveCtx = liveWaveCanvas.getContext?.("2d");
+      let wavePhase = 0;
+      let waveFrame = 0;
+      const matrixCols = Array.from({ length: 24 }, (_, idx) => ({
+        x: idx * 13.5 + 4,
+        y: Math.random() * 78,
+        speed: 1.1 + Math.random() * 1.5
+      }));
+
+      liveWaveCanvas.addEventListener("pointermove", (event) => {
+        const rect = liveWaveCanvas.getBoundingClientRect();
+        if (rect.width) wavePointerNormX = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      });
+      liveWaveCanvas.addEventListener("pointerdown", () => {
+        waveSurge = 2.15;
+        playSynthTone(440 + wavePointerNormX * 440);
+      });
+
+      function drawWaveSynth() {
+        waveFrame = 0;
+        if (!waveCtx || document.hidden || motionLimited) return;
+        const w = liveWaveCanvas.width || 320;
+        const h = liveWaveCanvas.height || 78;
+        const boost = (window.__heroEnergyBoost || 1) * waveSurge;
+        wavePhase += 0.055 * boost;
+        waveSurge = Math.max(1, waveSurge * 0.96);
+        waveCtx.clearRect(0, 0, w, h);
+
+        if (matrixStreamActive) {
+          waveCtx.fillStyle = `rgba(${themeAccentRgb}, 0.52)`;
+          waveCtx.font = "9px monospace";
+          const glyphs = "01AI<>/+*";
+          for (const col of matrixCols) {
+            col.y = (col.y + col.speed * boost) % (h + 12);
+            const ch = glyphs[Math.floor((col.y + col.x) % glyphs.length)];
+            waveCtx.fillText?.(ch, col.x, col.y);
+          }
+        }
+
+        const barCount = 22;
+        const barStep = w / barCount;
+        for (let b = 0; b < barCount; b += 1) {
+          const norm = b / barCount;
+          const focusDist = Math.abs(norm - wavePointerNormX);
+          const pointerLift = Math.max(0, 1 - focusDist * 3.5) * 14;
+          const barH = Math.max(6, ((Math.sin(wavePhase * 1.4 + b * 0.55) + 1) * 11 * Math.min(1.8, boost)) + pointerLift);
+          waveCtx.fillStyle = `rgba(${themeAccentRgb}, ${(0.22 + (barH / h) * 0.45).toFixed(2)})`;
+          waveCtx.fillRect(b * barStep + 2, h - barH, barStep - 4, barH);
+        }
+
+        waveCtx.strokeStyle = `rgba(${themeAccentRgb}, 0.95)`;
+        waveCtx.lineWidth = 2;
+        waveCtx.beginPath();
+        for (let x = 0; x <= w; x += 6) {
+          const y = h / 2 + Math.sin(x * 0.04 + wavePhase) * (14 * Math.min(2, boost)) + Math.cos(x * 0.02 - wavePhase * 0.7) * 6;
+          if (x === 0) waveCtx.moveTo(x, y);
+          else waveCtx.lineTo(x, y);
+        }
+        waveCtx.stroke();
+        waveCtx.strokeStyle = `rgba(${themePrimaryTextRgb}, 0.34)`;
+        waveCtx.lineWidth = 1.2;
+        waveCtx.beginPath();
+        for (let x = 0; x <= w; x += 8) {
+          const y = h / 2 + Math.cos(x * 0.035 - wavePhase * 0.9) * 10;
+          if (x === 0) waveCtx.moveTo(x, y);
+          else waveCtx.lineTo(x, y);
+        }
+        waveCtx.stroke();
+        waveFrame = requestAnimationFrame(drawWaveSynth);
+      }
+      if (!motionLimited) waveFrame = requestAnimationFrame(drawWaveSynth);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden && !motionLimited && !waveFrame) waveFrame = requestAnimationFrame(drawWaveSynth); });
+    }
+
+    document.querySelectorAll("[data-synth-freq]").forEach((pad) => {
+      pad.addEventListener("click", () => {
+        const freq = Number.parseFloat(pad.getAttribute("data-synth-freq") || "523.25");
+        waveSurge = 2.25;
+        playSynthTone(freq);
+      });
+    });
+
+    const chordBtn = document.querySelector("#play-synth-chord");
+    if (chordBtn) {
+      chordBtn.addEventListener("click", () => {
+        const notes = [523.25, 659.25, 783.99, 987.77];
+        notes.forEach((freq, idx) => {
+          const timer = window.setTimeout(() => {
+            waveSurge = 2.4;
+            playSynthTone(freq);
+          }, idx * 95);
+          if (timer && typeof timer.unref === "function") timer.unref();
+        });
+      });
+    }
+
+    const auroraGlowBtn = document.querySelector("#toggle-vivid-glow");
+    if (auroraGlowBtn) {
+      auroraGlowBtn.addEventListener("click", () => {
+        const vivid = auroraGlowBtn.getAttribute("aria-pressed") !== "true";
+        auroraGlowBtn.setAttribute("aria-pressed", String(vivid));
+        auroraGlowBtn.textContent = vivid ? "> AURORA: VIVID" : "> AURORA: SOFT";
+        if (vivid) document.documentElement.setAttribute("data-aurora", "vivid");
+        else document.documentElement.removeAttribute("data-aurora");
+        playSynthTone(vivid ? 880 : 587.33);
+      });
+    }
+
+    const blueprintGridBtn = document.querySelector("#toggle-blueprint-grid");
+    if (blueprintGridBtn) {
+      blueprintGridBtn.addEventListener("click", () => {
+        const isBlueprint = blueprintGridBtn.getAttribute("aria-pressed") !== "true";
+        blueprintGridBtn.setAttribute("aria-pressed", String(isBlueprint));
+        blueprintGridBtn.textContent = isBlueprint ? "> BLUEPRINT GRID: ON" : "> BLUEPRINT GRID";
+        document.body.classList.toggle("blueprint-surface", isBlueprint);
+        playSynthTone(isBlueprint ? 783.99 : 523.25);
+      });
+    }
+
+    const synthLoopBtn = document.querySelector("#toggle-synth-loop");
+    if (synthLoopBtn) {
+      const synthPadButtons = [...document.querySelectorAll("[data-synth-freq]")];
+      const loopFreqs = [523.25, 659.25, 783.99, 987.77];
+      let loopTimer = null;
+      let loopStep = 0;
+      synthLoopBtn.addEventListener("click", () => {
+        const isPlaying = synthLoopBtn.getAttribute("aria-pressed") !== "true";
+        synthLoopBtn.setAttribute("aria-pressed", String(isPlaying));
+        synthLoopBtn.textContent = isPlaying ? "■ STOP LOOP" : "▶ BEAT LOOP";
+        if (loopTimer) {
+          window.clearInterval(loopTimer);
+          loopTimer = null;
+        }
+        synthPadButtons.forEach((b) => b.classList.remove("is-step-active"));
+        if (!isPlaying) return;
+        const triggerStep = () => {
+          if (document.hidden) return;
+          synthPadButtons.forEach((b, idx) => b.classList.toggle("is-step-active", idx === loopStep));
+          waveSurge = 2.05;
+          playSynthTone(loopFreqs[loopStep % loopFreqs.length]);
+          loopStep = (loopStep + 1) % loopFreqs.length;
+        };
+        triggerStep();
+        loopTimer = window.setInterval(triggerStep, 300);
+        if (loopTimer && typeof loopTimer.unref === "function") loopTimer.unref();
+      });
+    }
+
+    const showcaseTitleEl = document.querySelector("#showcase-title");
+    const showcaseKickerEl = document.querySelector("#showcase-kicker");
+    const showcaseSummaryEl = document.querySelector("#showcase-summary");
+    const showcaseLinkEl = document.querySelector("#showcase-primary-link");
+    const showcaseNodeDetailEl = document.querySelector("#showcase-node-detail");
+    const breatheToggleBtn = document.querySelector("#toggle-breathe-guide");
+    const breatheBoxEl = document.querySelector("#showcase-breathe-box");
+
+    if (showcaseTitleEl && showcaseNodeDetailEl) {
+      const showcaseCatalog = {
+        kisaan: {
+          kicker: "AGRI-TECH / LIVE PRODUCTION",
+          title: "Kisaan Sathi AI Platform",
+          summary: "Real-time farmer support connecting seasonal crop cycles, irrigation pacing, soil diagnostics, and verified scheme lookups into one intuitive multilingual experience.",
+          href: "work.html#case-kisaan",
+          linkLabel: "INSPECT CASE FILE ↗",
+          steps: [
+            { label: "Field Input", detail: "NODE 01 · Captures crop type, region, soil condition, and farmer questions cleanly on mobile or desktop." },
+            { label: "Soil & Season Context", detail: "NODE 02 · Matches regional season timing, moisture needs, and local agricultural advisories." },
+            { label: "AI Crop Synthesis", detail: "NODE 03 · Generates practical step-by-step guidance for irrigation, pest defense, and yield care." },
+            { label: "Actionable Guidance", detail: "NODE 04 · Delivers clear bilingual next steps plus government scheme discovery live at kissansathiindia.vercel.app." }
+          ]
+        },
+        assistant: {
+          kicker: "AI ARCHITECTURE / KNOWLEDGE ENGINE",
+          title: "Autonomous AI & Knowledge Engine",
+          summary: "Structured reasoning pipeline linking user queries to indexed project chunks, grounded context trees, and deterministic fallbacks with zero hallucinated claims.",
+          href: "work.html#case-assistant",
+          linkLabel: "OPEN ARCHITECTURE ↗",
+          steps: [
+            { label: "Query Parser", detail: "NODE 01 · Tokenizes natural-language questions cleanly across CLI, bot dock, and Labs search." },
+            { label: "Knowledge Index", detail: "NODE 02 · Scores weighted project chunks across architecture docs, resume milestones, and live code." },
+            { label: "Model / Fallback Core", detail: "NODE 03 · Routes seamlessly between server-side Gemini inference and verified local portfolio grounding." },
+            { label: "Verified Reply", detail: "NODE 04 · Streams concise, accurate guidance with source badges and keyboard-friendly controls." }
+          ]
+        },
+        "mind-care": {
+          kicker: "WELLBEING WEB APP / HUMAN-CENTERED UX",
+          title: "Mind Care Student Companion",
+          summary: "Reflective focus timers, guided breathing cadences, bilingual accessibility, and optional supportive AI chat built for calm student daily habits.",
+          href: "work.html#case-mind-care",
+          linkLabel: "EXPLORE MIND CARE ↗",
+          steps: [
+            { label: "Calm Check-In", detail: "NODE 01 · Welcomes students with low-clutter, eye-friendly Midnight & Crisp Cobalt typography." },
+            { label: "Focus Pacing", detail: "NODE 02 · Coordinates distraction-free sprint timers and steady 6-second breathing visual rhythm." },
+            { label: "Multilingual Support", detail: "NODE 03 · Ensures key flows remain understandable in English and Hindi without extra bloat." },
+            { label: "Private Reflection", detail: "NODE 04 · Keeps personal reflections lightweight on the client with optional conversational prompts." }
+          ]
+        }
+      };
+
+      let activeShowcaseKey = "kisaan";
+      let activeStepIdx = 0;
+
+      function renderShowcaseBlueprint(projectKey = activeShowcaseKey, stepIdx = 0) {
+        const data = showcaseCatalog[projectKey] || showcaseCatalog.kisaan;
+        activeShowcaseKey = projectKey;
+        activeStepIdx = stepIdx;
+        if (showcaseKickerEl) showcaseKickerEl.textContent = data.kicker;
+        showcaseTitleEl.textContent = data.title;
+        if (showcaseSummaryEl) showcaseSummaryEl.textContent = data.summary;
+        if (showcaseLinkEl) {
+          showcaseLinkEl.setAttribute("href", data.href);
+          showcaseLinkEl.textContent = data.linkLabel;
+        }
+        data.steps.forEach((st, idx) => {
+          const lbl = document.querySelector(`#pipe-label-${idx}`);
+          if (lbl) lbl.textContent = st.label;
+        });
+        document.querySelectorAll("[data-showcase-project]").forEach((tab) => {
+          tab.setAttribute("aria-selected", String(tab.getAttribute("data-showcase-project") === projectKey));
+        });
+        document.querySelectorAll("[data-pipeline-step]").forEach((nodeBtn) => {
+          nodeBtn.setAttribute("aria-pressed", String(Number(nodeBtn.getAttribute("data-pipeline-step")) === stepIdx));
+        });
+        showcaseNodeDetailEl.textContent = data.steps[stepIdx]?.detail || "";
+      }
+
+      document.querySelectorAll("[data-showcase-project]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          renderShowcaseBlueprint(tab.getAttribute("data-showcase-project") || "kisaan", 0);
+          playUiChime("open");
+        });
+      });
+
+      document.querySelectorAll("[data-pipeline-step]").forEach((nodeBtn) => {
+        nodeBtn.addEventListener("click", () => {
+          const idx = Number(nodeBtn.getAttribute("data-pipeline-step")) || 0;
+          renderShowcaseBlueprint(activeShowcaseKey, idx);
+          playUiChime("tap");
+        });
+      });
+
+      if (breatheToggleBtn && breatheBoxEl) {
+        breatheToggleBtn.addEventListener("click", () => {
+          const isOpen = breatheToggleBtn.getAttribute("aria-pressed") !== "true";
+          breatheToggleBtn.setAttribute("aria-pressed", String(isOpen));
+          breatheToggleBtn.textContent = isOpen ? "HIDE CADENCE ◉" : "FOCUS CADENCE ◌";
+          breatheBoxEl.hidden = !isOpen;
+          playSynthTone(isOpen ? 523.25 : 440);
+        });
+      }
+    }
+
+    document.querySelectorAll("[data-craft-filter]").forEach((filterBtn) => {
+      filterBtn.addEventListener("click", () => {
+        const target = filterBtn.getAttribute("data-craft-filter") || "all";
+        document.querySelectorAll("[data-craft-filter]").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b === filterBtn));
+        });
+        document.querySelectorAll("[data-craft-group]").forEach((card) => {
+          const grp = card.getAttribute("data-craft-group");
+          card.hidden = target !== "all" && grp !== target;
+        });
+        playUiChime("tap");
+      });
+    });
+
+    const synergyReadout = document.querySelector("#craft-synergy-readout");
+    if (synergyReadout) {
+      const synergyCopy = {
+        gemini: "Gemini AI powers the live assistant endpoint (/api/assistant) and backs the offline-aware Personal AI Bot across all portfolio pages.",
+        sw: "Service Worker (dilshaj-portfolio-shell-v41) preloads core pages, styles, scripts, and Hindi offline packs for instant repeat visits.",
+        canvas: "Hardware-accelerated HTML5 Canvas 2D powers the Wave Synth Studio visualizer and all 4 Cyber Arcade mini-games.",
+        wcag: "Live WCAG AA/AAA luminance ratio checking in labs.html guarantees crisp contrast in both Midnight Cyan and Crisp Cobalt modes.",
+        i18n: "Preloaded Hindi HTML snapshots and JSON attribute catalogs translate navigation and dynamic replies cleanly with zero external tracker scripts."
+      };
+      document.querySelectorAll("[data-synergy-tech]").forEach((techBtn) => {
+        techBtn.addEventListener("click", () => {
+          const key = techBtn.getAttribute("data-synergy-tech");
+          document.querySelectorAll("[data-synergy-tech]").forEach((b) => b.setAttribute("aria-pressed", String(b === techBtn)));
+          synergyReadout.textContent = synergyCopy[key] || synergyCopy.gemini;
+          playUiChime("open");
+        });
+      });
+    }
+
+    if (energyModeBtn) {
+      window.__heroEnergyBoost = 1;
+      energyModeBtn.addEventListener("click", () => {
+        const isHyper = energyModeBtn.getAttribute("aria-pressed") !== "true";
+        energyModeBtn.setAttribute("aria-pressed", String(isHyper));
+        energyModeBtn.textContent = isHyper ? "ENERGY: HYPER 2.4x" : "ENERGY: BALANCED";
+        window.__heroEnergyBoost = isHyper ? 2.4 : 1;
+        playUiChime("open");
+      });
+    }
+
+    if (pulseBurstBtn) {
+      pulseBurstBtn.addEventListener("click", () => {
+        waveSurge = 2.4;
+        playSynthTone(880);
+      });
+    }
+
+    if (quickThemeBtn && themeToggle) {
+      quickThemeBtn.addEventListener("click", () => themeToggle.click());
+    }
+
+    const speakBriefBtn = document.querySelector("#speak-brief-btn");
+    if (instantAiOutput) {
+      const instantTopics = {
+        kisaan: "Kisaan Sathi is a live AI-powered farmer-support web app featuring crop planning, irrigation scheduling, soil health care, and government scheme discovery (kissansathiindia.vercel.app).",
+        stack: "Core Stack: Modern HTML5 / CSS3 / JavaScript, React & Next.js workflows, REST & serverless APIs, Gemini / LLM integration, offline-first PWAs, and accessible UI architecture.",
+        ai: "AI Projects: Built Kisaan Sathi farmer AI advisor, an Autonomous AI Knowledge Engine for connected task graphs, and Mind Care multilingual AI reflection support.",
+        roadmap: "Active Roadmap: Expanding interactive tools, tightening English & Hindi offline performance, and shipping clean multi-page developer & AI showcases.",
+        hire: "Dilshaj blends strong CSE + AI fundamentals with real shipped products (Kisaan Sathi, Autonomous AI Engine, Mind Care), rapid prototyping, and bilingual English/Hindi UX polish."
+      };
+      let typeTimer = null;
+      document.querySelectorAll("[data-instant-topic]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-instant-topic");
+          const fullText = instantTopics[key] || instantTopics.kisaan;
+          if (typeTimer) window.clearInterval(typeTimer);
+          playUiChime("open");
+          if (motionLimited) {
+            instantAiOutput.textContent = fullText;
+            return;
+          }
+          let cursor = 0;
+          instantAiOutput.textContent = "";
+          typeTimer = window.setInterval(() => {
+            cursor += 3;
+            instantAiOutput.textContent = fullText.slice(0, cursor);
+            if (cursor >= fullText.length) {
+              window.clearInterval(typeTimer);
+              typeTimer = null;
+            }
+          }, 18);
+          if (typeTimer && typeof typeTimer.unref === "function") typeTimer.unref();
+        });
+      });
+      if (speakBriefBtn) {
+        speakBriefBtn.addEventListener("click", () => {
+          const text = instantAiOutput.textContent?.trim();
+          if (!text || typeof window.speechSynthesis === "undefined" || typeof window.SpeechSynthesisUtterance !== "function") return;
+          try {
+            window.speechSynthesis.cancel();
+            const utter = new window.SpeechSynthesisUtterance(text);
+            utter.rate = 1.04;
+            window.speechSynthesis.speak(utter);
+          } catch {}
+        });
+      }
+    }
+
+    const sysCheckBtn = document.querySelector("#run-system-check");
+    const matrixBtn = document.querySelector("#toggle-matrix-rain");
+    const copyLinkBtn = document.querySelector("#copy-site-link");
+    const cmdStatusEl = document.querySelector("#live-command-status");
+
+    if (sysCheckBtn && cmdStatusEl) {
+      sysCheckBtn.addEventListener("click", () => {
+        playSynthTone(659.25);
+        cmdStatusEl.textContent = "SCANNING: PAGES [8/8] · I18N [EN/HI] · ARCADE [4 GAMES]…";
+        const t = window.setTimeout(() => {
+          playSynthTone(987.77);
+          cmdStatusEl.textContent = "ALL SYSTEMS OPTIMAL · PWA + AI BOT + 4-GAME ARCADE READY";
+        }, 420);
+        if (t && typeof t.unref === "function") t.unref();
+      });
+    }
+    if (matrixBtn && cmdStatusEl) {
+      matrixBtn.addEventListener("click", () => {
+        matrixStreamActive = !matrixStreamActive;
+        matrixBtn.setAttribute("aria-pressed", String(matrixStreamActive));
+        matrixBtn.textContent = matrixStreamActive ? "> MATRIX STREAM: ON" : "> MATRIX STREAM";
+        cmdStatusEl.textContent = matrixStreamActive ? "MATRIX DATA STREAM ACTIVE IN SYNTH DISPLAY" : "MATRIX STREAM PAUSED";
+        playSynthTone(matrixStreamActive ? 783.99 : 523.25);
+      });
+    }
+    if (copyLinkBtn && cmdStatusEl) {
+      copyLinkBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard?.writeText?.(window.location.href);
+          cmdStatusEl.textContent = "COPIED PORTFOLIO LINK TO CLIPBOARD";
+          playSynthTone(880);
+        } catch {
+          cmdStatusEl.textContent = `SHARE URL: ${window.location.href}`;
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-launch-arcade]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-launch-arcade") || "snake";
+        if (typeof openMiniGame === "function") openMiniGame(mode);
+      });
+    });
+
+    const aiBotDock = document.querySelector(".ai-bot-dock");
+    if (aiBotDock && aiBotToggle) {
+      function createGameEl(tag, attrs = {}, text = "") {
+        const node = document.createElement(tag);
+        Object.entries(attrs).forEach(([key, val]) => {
+          if (val !== undefined && val !== null) node.setAttribute(key, String(val));
+        });
+        if (text) node.textContent = text;
+        return node;
+      }
+
+      const dockActions = createGameEl("div", { class: "ai-bot-dock-actions" });
+      const miniGameToggle = createGameEl("button", {
+        class: "mini-game-toggle",
+        id: "mini-game-toggle",
+        type: "button",
+        "aria-haspopup": "dialog",
+        "aria-controls": "mini-game-dialog",
+        "aria-label": "Play Cyber Arcade mini-games"
+      });
+      miniGameToggle.append(
+        createGameEl("span", { class: "mini-game-glyph", "aria-hidden": "true" }, "◈"),
+        createGameEl("span", { class: "mini-game-toggle-label-extra" }, "PLAY"),
+        createGameEl("span", {}, "ARCADE")
+      );
+      dockActions.append(miniGameToggle, aiBotToggle);
+      aiBotDock.append(dockActions);
+
+      const gameDialog = createGameEl("dialog", {
+        class: "mini-game-dialog",
+        id: "mini-game-dialog",
+        "data-translation-preserve": "",
+        "aria-labelledby": "mini-game-title"
+      });
+      const gameShell = createGameEl("div", { class: "mini-game-shell" });
+      const gameHead = createGameEl("div", { class: "mini-game-head" });
+      const gameTitleWrap = createGameEl("div");
+      const xpPill = createGameEl("div", { class: "mini-game-xp-pill", id: "mini-game-xp" }, "TOTAL XP: 0 · RANK: INITIATE");
+      const badgeStrip = createGameEl("div", { class: "mini-game-badges", id: "mini-game-badges" });
+      const badgeFirst = createGameEl("span", { class: "mini-game-badge" }, "FIRST SCORE");
+      const badgeExplorer = createGameEl("span", { class: "mini-game-badge" }, "MULTI-GAME");
+      const badgeLegend = createGameEl("span", { class: "mini-game-badge" }, "PRO 300+ XP");
+      badgeStrip.append(badgeFirst, badgeExplorer, badgeLegend);
+      gameTitleWrap.append(
+        createGameEl("span", { class: "mini-game-kicker" }, "CYBER ARCADE / 4 PLAYABLE GAMES"),
+        createGameEl("strong", { id: "mini-game-title" }, "Neon Node Snake"),
+        xpPill,
+        badgeStrip
+      );
+      const gameCloseBtn = createGameEl("button", {
+        class: "mini-game-close",
+        id: "mini-game-close",
+        type: "button",
+        "aria-label": "Close Cyber Arcade"
+      }, "×");
+      gameHead.append(gameTitleWrap, gameCloseBtn);
+
+      const tabsBar = createGameEl("div", { class: "mini-game-tabs", role: "tablist", "aria-label": "Choose mini-game" });
+      const tabSnake = createGameEl("button", { class: "mini-game-tab", type: "button", role: "tab", "data-game-mode": "snake", "aria-selected": "true" }, "01 · SNAKE");
+      const tabBreaker = createGameEl("button", { class: "mini-game-tab", type: "button", role: "tab", "data-game-mode": "breaker", "aria-selected": "false" }, "02 · BREAKER");
+      const tabReflex = createGameEl("button", { class: "mini-game-tab", type: "button", role: "tab", "data-game-mode": "reflex", "aria-selected": "false" }, "03 · REFLEX");
+      const tabMemory = createGameEl("button", { class: "mini-game-tab", type: "button", role: "tab", "data-game-mode": "memory", "aria-selected": "false" }, "04 · MEMORY");
+      tabsBar.append(tabSnake, tabBreaker, tabReflex, tabMemory);
+
+      const statOneLabel = createGameEl("span", {}, "SCORE");
+      const scoreValueEl = createGameEl("strong", { id: "mini-game-score" }, "0");
+      const statTwoLabel = createGameEl("span", {}, "BEST");
+      const bestValueEl = createGameEl("strong", { id: "mini-game-best" }, "0");
+      const statThreeLabel = createGameEl("span", {}, "SPEED");
+      const thirdValueEl = createGameEl("strong", { id: "mini-game-speed" }, "1.0x");
+      const statsRow = createGameEl("div", { class: "mini-game-stats" });
+      const scoreCard = createGameEl("div", { class: "mini-game-stat" });
+      scoreCard.append(statOneLabel, scoreValueEl);
+      const bestCard = createGameEl("div", { class: "mini-game-stat" });
+      bestCard.append(statTwoLabel, bestValueEl);
+      const speedCard = createGameEl("div", { class: "mini-game-stat" });
+      speedCard.append(statThreeLabel, thirdValueEl);
+      statsRow.append(scoreCard, bestCard, speedCard);
+
+      const stage = createGameEl("div", { class: "mini-game-stage" });
+      const gameCanvas = createGameEl("canvas", {
+        id: "mini-game-canvas",
+        width: "324",
+        height: "324",
+        "aria-label": "Cyber Arcade game board"
+      });
+      const overlay = createGameEl("div", { class: "mini-game-overlay", id: "mini-game-overlay" });
+      const overlayTitle = createGameEl("strong", { id: "mini-game-status-title" }, "NEON NODE SNAKE");
+      const overlayDesc = createGameEl("p", { id: "mini-game-status-copy" }, "Collect glowing nodes to grow. Bonus orbs award +25 pts.");
+      const overlayActionBtn = createGameEl("button", { class: "mini-game-primary", id: "mini-game-start", type: "button" }, "START GAME");
+      overlay.append(overlayTitle, overlayDesc, overlayActionBtn);
+      stage.append(gameCanvas, overlay);
+
+      const toolbar = createGameEl("div", { class: "mini-game-toolbar" });
+      const pauseBtn = createGameEl("button", { class: "mini-game-btn", id: "mini-game-pause", type: "button" }, "PAUSE");
+      const restartBtn = createGameEl("button", { class: "mini-game-btn", id: "mini-game-restart", type: "button" }, "RESTART");
+      const turboBtn = createGameEl("button", { class: "mini-game-btn", id: "mini-game-turbo", type: "button", "aria-pressed": "false" }, "TURBO: OFF");
+      const wallsBtn = createGameEl("button", { class: "mini-game-btn", id: "mini-game-walls", type: "button", "aria-pressed": "false" }, "WALLS: SOLID");
+      toolbar.append(pauseBtn, restartBtn, turboBtn, wallsBtn);
+
+      const dpad = createGameEl("div", { class: "mini-game-dpad", role: "group", "aria-label": "Game direction controls" });
+      const btnUp = createGameEl("button", { type: "button", "data-dir": "up", "aria-label": "Move up" }, "▲");
+      const btnLeft = createGameEl("button", { type: "button", "data-dir": "left", "aria-label": "Move left" }, "◀");
+      const btnDown = createGameEl("button", { type: "button", "data-dir": "down", "aria-label": "Move down" }, "▼");
+      const btnRight = createGameEl("button", { type: "button", "data-dir": "right", "aria-label": "Move right" }, "▶");
+      dpad.append(btnUp, btnLeft, btnDown, btnRight);
+
+      const hint = createGameEl("p", { class: "mini-game-hint" }, "Laptop: Arrow keys / WASD / Mouse · Phone: Swipe, slide, or tap targets");
+      gameShell.append(gameHead, tabsBar, statsRow, stage, toolbar, dpad, hint);
+      gameDialog.append(gameShell);
+      document.body.append(gameDialog);
+
+      const BOARD_PX = 324;
+      const GRID_SIZE = 18;
+      const CELL = 18;
+      const BEST_KEYS = {
+        snake: "dilshaj-portfolio-snake-best",
+        breaker: "dilshaj-portfolio-breaker-best",
+        reflex: "dilshaj-portfolio-reflex-best",
+        memory: "dilshaj-portfolio-memory-best"
+      };
+      const bestScores = { snake: 0, breaker: 0, reflex: 0, memory: 0 };
+      Object.entries(BEST_KEYS).forEach(([mode, key]) => {
+        try {
+          bestScores[mode] = Math.max(0, Number.parseInt(window.localStorage.getItem(key) || "0", 10) || 0);
+        } catch {}
+      });
+
+      function saveBestScore(mode, val) {
+        if (val > bestScores[mode]) {
+          bestScores[mode] = val;
+          try { window.localStorage.setItem(BEST_KEYS[mode], String(val)); } catch {}
+        }
+        const totalXp = bestScores.snake + bestScores.breaker + bestScores.reflex + bestScores.memory;
+        const playedCount = Object.values(bestScores).filter((v) => v > 0).length;
+        const rank = totalXp >= 600 ? "APEX" : totalXp >= 300 ? "ARCHITECT" : totalXp >= 100 ? "RUNNER" : "INITIATE";
+        xpPill.textContent = `TOTAL XP: ${totalXp} · RANK: ${rank}`;
+        if (deckArcadeRankEl) deckArcadeRankEl.textContent = `RANK: ${rank} (${totalXp} XP)`;
+        badgeFirst.classList.toggle("is-unlocked", totalXp > 0);
+        badgeExplorer.classList.toggle("is-unlocked", playedCount >= 2);
+        badgeLegend.classList.toggle("is-unlocked", totalXp >= 300);
+      }
+
+      let activeMode = "snake";
+      let gameState = "ready";
+      let score = 0;
+      let turboMode = false;
+      let tickTimer = null;
+      let frameId = 0;
+
+      // Snake state
+      let snake = [];
+      let direction = { x: 1, y: 0 };
+      let turnQueue = [];
+      let food = { x: 12, y: 9, bonus: false };
+      let eatenCount = 0;
+      let wrapWalls = false;
+
+      // Void Breaker state
+      let paddle = { x: 122, w: 80, h: 10, vx: 0 };
+      let ball = { x: 162, y: 268, vx: 3.1, vy: -3.2, r: 6.5 };
+      let bricks = [];
+      let breakerLives = 3;
+      let breakerCombo = 1;
+
+      // Cyber Reflex state
+      let reflexTarget = null;
+      let reflexTimeLeftMs = 25000;
+      let reflexStreak = 0;
+      let reflexLastMs = 0;
+      let reflexLastTick = 0;
+
+      // Neural Memory Matrix state
+      let memorySequence = [];
+      let memoryPlayerStep = 0;
+      let memoryRound = 1;
+      let memoryAccepting = false;
+      let memoryActivePad = -1;
+      const memoryPadFreqs = [523.25, 659.25, 783.99, 987.77];
+
+      // Cyber Arcade particle sparks (pure 2D inside game canvas)
+      let arcadeSparks = [];
+      function spawnArcadeSparks(x, y, count = 10) {
+        for (let i = 0; i < count; i += 1) {
+          const a = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+          const sp = 1.4 + Math.random() * 2.2;
+          arcadeSparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1 });
+        }
+      }
+      function renderArcadeSparks(ctx, pal) {
+        if (!arcadeSparks.length) return;
+        arcadeSparks = arcadeSparks.filter((s) => s.life > 0.06);
+        for (const s of arcadeSparks) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.life *= 0.88;
+          ctx.fillStyle = pal.accent;
+          ctx.globalAlpha = s.life;
+          ctx.fillRect(s.x - 1.5, s.y - 1.5, 3, 3);
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function getGamePalette() {
+        const isLight = document.documentElement.dataset.theme === "light";
+        const computed = typeof window.getComputedStyle === "function" ? window.getComputedStyle(document.documentElement) : null;
+        const readToken = (name, fallback) => computed?.getPropertyValue?.(name)?.trim() || fallback;
+        return {
+          bg: readToken("--background", isLight ? "#F8FAFC" : "#0B1120"),
+          surface: readToken("--surface", isLight ? "#FFFFFF" : "#1E293B"),
+          border: readToken("--border", isLight ? "#E2E8F0" : "#334155"),
+          accent: readToken("--accent", isLight ? "#2563EB" : "#38BDF8"),
+          primary: readToken("--primary-text", isLight ? "#0F172A" : "#F8FAFC"),
+          muted: readToken("--muted-text", isLight ? "#475569" : "#94A3B8")
+        };
+      }
+
+      function currentSnakeStepMs() {
+        const levelBoost = Math.min(85, Math.floor(eatenCount / 2) * 7);
+        const baseMs = Math.max(75, 160 - levelBoost);
+        return turboMode ? Math.max(52, Math.round(baseMs * 0.65)) : baseMs;
+      }
+
+      function stopAllLoops() {
+        if (tickTimer !== null) {
+          window.clearTimeout(tickTimer);
+          tickTimer = null;
+        }
+        if (frameId) {
+          cancelAnimationFrame(frameId);
+          frameId = 0;
+        }
+      }
+
+      function showOverlay(title, copy, actionLabel) {
+        overlayTitle.textContent = title;
+        overlayDesc.textContent = copy;
+        overlayActionBtn.textContent = actionLabel;
+        overlay.hidden = false;
+      }
+
+      function syncHud() {
+        saveBestScore(activeMode, score);
+        scoreValueEl.textContent = String(score);
+        bestValueEl.textContent = String(bestScores[activeMode]);
+        pauseBtn.textContent = gameState === "playing" ? "PAUSE" : "RESUME";
+        if (activeMode === "snake") {
+          statThreeLabel.textContent = "SPEED";
+          thirdValueEl.textContent = `${(160 / currentSnakeStepMs()).toFixed(1)}x`;
+          wallsBtn.hidden = false;
+          dpad.hidden = false;
+          btnUp.hidden = false;
+          btnDown.hidden = false;
+          hint.textContent = "Laptop: Arrow keys / WASD · Space = Pause · Phone: Swipe or tap D-pad";
+        } else if (activeMode === "breaker") {
+          statThreeLabel.textContent = "LIVES";
+          thirdValueEl.textContent = "●".repeat(Math.max(0, breakerLives)) || "0";
+          wallsBtn.hidden = true;
+          dpad.hidden = false;
+          btnUp.hidden = true;
+          btnDown.hidden = true;
+          hint.textContent = "Move mouse / drag finger across board, use ◀ ▶ arrows, or tap D-pad";
+        } else if (activeMode === "reflex") {
+          statThreeLabel.textContent = "TIME";
+          thirdValueEl.textContent = `${Math.max(0, reflexTimeLeftMs / 1000).toFixed(1)}s`;
+          wallsBtn.hidden = true;
+          dpad.hidden = true;
+          hint.textContent = reflexLastMs ? `Last reaction: ${reflexLastMs}ms · Tap glowing orbs before rings fade!` : "Tap or click glowing target orbs quickly for streak multipliers!";
+        } else {
+          statThreeLabel.textContent = "ROUND";
+          thirdValueEl.textContent = String(memoryRound);
+          wallsBtn.hidden = true;
+          dpad.hidden = true;
+          hint.textContent = "Watch the lit pad sequence, then tap pads or press keys 1 2 3 4!";
+        }
+      }
+
+      function drawGridBackdrop(ctx, pal) {
+        ctx.fillStyle = pal.bg;
+        ctx.fillRect(0, 0, BOARD_PX, BOARD_PX);
+        ctx.strokeStyle = pal.border;
+        ctx.lineWidth = 0.5;
+        ctx.globalAlpha = 0.3;
+        for (let i = 1; i < GRID_SIZE; i += 1) {
+          ctx.beginPath();
+          ctx.moveTo(i * CELL, 0);
+          ctx.lineTo(i * CELL, BOARD_PX);
+          ctx.moveTo(0, i * CELL);
+          ctx.lineTo(BOARD_PX, i * CELL);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function placeSnakeFood() {
+        const occupied = new Set(snake.map((seg) => `${seg.x},${seg.y}`));
+        const free = [];
+        for (let y = 0; y < GRID_SIZE; y += 1) {
+          for (let x = 0; x < GRID_SIZE; x += 1) {
+            if (!occupied.has(`${x},${y}`)) free.push({ x, y });
+          }
+        }
+        if (!free.length) return;
+        const pick = free[Math.floor(Math.random() * free.length)];
+        food = { x: pick.x, y: pick.y, bonus: (eatenCount + 1) % 5 === 0 };
+      }
+
+      function buildBreakerBricks() {
+        bricks = [];
+        const rows = 4;
+        const cols = 7;
+        const gap = 6;
+        const bw = (BOARD_PX - 24 - gap * (cols - 1)) / cols;
+        const bh = 16;
+        for (let r = 0; r < rows; r += 1) {
+          for (let c = 0; c < cols; c += 1) {
+            bricks.push({ x: 12 + c * (bw + gap), y: 28 + r * (bh + gap), w: bw, h: bh, alive: true, tier: r });
+          }
+        }
+      }
+
+      function spawnReflexTarget() {
+        const radius = Math.max(15, 25 - Math.min(10, reflexStreak));
+        reflexTarget = {
+          x: 34 + Math.random() * (BOARD_PX - 68),
+          y: 34 + Math.random() * (BOARD_PX - 68),
+          r: radius,
+          born: Date.now(),
+          ttl: Math.max(950, 2100 - reflexStreak * 65)
+        };
+      }
+
+      function drawBoard() {
+        const ctx = gameCanvas.getContext?.("2d");
+        if (!ctx) return;
+        const pal = getGamePalette();
+        drawGridBackdrop(ctx, pal);
+
+        if (activeMode === "snake") {
+          const fx = food.x * CELL + CELL / 2;
+          const fy = food.y * CELL + CELL / 2;
+          ctx.fillStyle = food.bonus ? pal.primary : pal.accent;
+          ctx.beginPath();
+          ctx.arc(fx, fy, food.bonus ? CELL * 0.38 : CELL * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(fx, fy, CELL * 0.44, 0, Math.PI * 2);
+          ctx.stroke();
+          snake.forEach((seg, idx) => {
+            const pad = idx === 0 ? 1.5 : 2.5;
+            ctx.fillStyle = idx === 0 ? pal.accent : pal.primary;
+            ctx.globalAlpha = idx === 0 ? 1 : Math.max(0.45, 0.92 - idx * 0.025);
+            ctx.fillRect(seg.x * CELL + pad, seg.y * CELL + pad, CELL - pad * 2, CELL - pad * 2);
+          });
+          ctx.globalAlpha = 1;
+        } else if (activeMode === "breaker") {
+          bricks.forEach((b) => {
+            if (!b.alive) return;
+            ctx.fillStyle = b.tier === 0 ? pal.accent : b.tier === 1 ? pal.primary : pal.surface;
+            ctx.globalAlpha = b.tier >= 2 ? 0.9 : 1;
+            ctx.fillRect(b.x, b.y, b.w, b.h);
+            ctx.strokeStyle = pal.accent;
+            ctx.lineWidth = 1;
+            ctx.strokeRect?.(b.x, b.y, b.w, b.h);
+          });
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = pal.accent;
+          ctx.fillRect(paddle.x, BOARD_PX - 24, paddle.w, paddle.h);
+          ctx.fillStyle = pal.primary;
+          ctx.beginPath();
+          ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        } else if (activeMode === "reflex" && reflexTarget) {
+          const lifeRatio = Math.max(0, 1 - (Date.now() - reflexTarget.born) / reflexTarget.ttl);
+          ctx.strokeStyle = pal.accent;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(reflexTarget.x, reflexTarget.y, reflexTarget.r + lifeRatio * 14, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = pal.accent;
+          ctx.globalAlpha = 0.25 + lifeRatio * 0.65;
+          ctx.beginPath();
+          ctx.arc(reflexTarget.x, reflexTarget.y, reflexTarget.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = pal.primary;
+          ctx.beginPath();
+          ctx.arc(reflexTarget.x, reflexTarget.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (activeMode === "memory") {
+          const padSize = (BOARD_PX - 36) / 2;
+          const offsets = [[12, 12], [24 + padSize, 12], [12, 24 + padSize], [24 + padSize, 24 + padSize]];
+          offsets.forEach(([px, py], idx) => {
+            const isLit = memoryActivePad === idx;
+            ctx.fillStyle = isLit ? pal.accent : pal.surface;
+            ctx.globalAlpha = isLit ? 0.95 : 0.72;
+            ctx.fillRect(px, py, padSize, padSize);
+            ctx.globalAlpha = 1;
+            ctx.strokeStyle = isLit ? pal.primary : pal.accent;
+            ctx.lineWidth = isLit ? 3 : 1.5;
+            ctx.strokeRect?.(px, py, padSize, padSize);
+            ctx.fillStyle = isLit ? pal.bg : pal.accent;
+            ctx.font = "bold 18px monospace";
+            ctx.fillText?.(String(idx + 1), px + padSize / 2 - 5, py + padSize / 2 + 6);
+          });
+        }
+        renderArcadeSparks(ctx, pal);
+      }
+
+      function resetModeState(mode = activeMode) {
+        stopAllLoops();
+        activeMode = mode;
+        score = 0;
+        gameState = "ready";
+
+        [tabSnake, tabBreaker, tabReflex, tabMemory].forEach((tab) => {
+          const match = tab.getAttribute("data-game-mode") === mode;
+          tab.setAttribute("aria-selected", String(match));
+        });
+
+        const titleEl = document.querySelector("#mini-game-title");
+        if (mode === "snake") {
+          if (titleEl) titleEl.textContent = "Neon Node Snake";
+          snake = [{ x: 6, y: 9 }, { x: 5, y: 9 }, { x: 4, y: 9 }];
+          direction = { x: 1, y: 0 };
+          turnQueue = [];
+          eatenCount = 0;
+          placeSnakeFood();
+          showOverlay("NEON NODE SNAKE", "Collect glowing nodes to grow. Bonus orbs award +25 pts.", "START SNAKE");
+        } else if (mode === "breaker") {
+          if (titleEl) titleEl.textContent = "Void Breaker";
+          paddle = { x: 122, w: 80, h: 10, vx: 0 };
+          ball = { x: 162, y: 266, vx: 3.1, vy: -3.2, r: 6.5 };
+          breakerLives = 3;
+          breakerCombo = 1;
+          buildBreakerBricks();
+          showOverlay("VOID BREAKER", "Deflect the plasma orb to shatter firewall bricks.", "LAUNCH BALL");
+        } else if (mode === "reflex") {
+          if (titleEl) titleEl.textContent = "Cyber Reflex";
+          reflexTimeLeftMs = 25000;
+          reflexStreak = 0;
+          reflexLastMs = 0;
+          spawnReflexTarget();
+          showOverlay("CYBER REFLEX", "25s target sprint. Hit glowing nodes before rings collapse.", "START SPRINT");
+        } else {
+          if (titleEl) titleEl.textContent = "Neural Memory Matrix";
+          memorySequence = [];
+          memoryPlayerStep = 0;
+          memoryRound = 1;
+          memoryAccepting = false;
+          memoryActivePad = -1;
+          showOverlay("MEMORY MATRIX", "Watch the glowing sequence and repeat it by tapping 1-4.", "START MATRIX");
+        }
+        syncHud();
+        drawBoard();
+      }
+
+      function stepSnake() {
+        if (gameState !== "playing" || activeMode !== "snake") return;
+        if (turnQueue.length) direction = turnQueue.shift();
+        let nx = snake[0].x + direction.x;
+        let ny = snake[0].y + direction.y;
+        if (wrapWalls) {
+          nx = (nx + GRID_SIZE) % GRID_SIZE;
+          ny = (ny + GRID_SIZE) % GRID_SIZE;
+        } else if (nx < 0 || nx >= GRID_SIZE || ny < 0 || ny >= GRID_SIZE) {
+          gameState = "over";
+          syncHud();
+          showOverlay("GAME OVER", `Final Score: ${score} · Best: ${bestScores.snake}`, "PLAY AGAIN");
+          return;
+        }
+        const willEat = nx === food.x && ny === food.y;
+        const body = willEat ? snake : snake.slice(0, -1);
+        if (body.some((seg) => seg.x === nx && seg.y === ny)) {
+          gameState = "over";
+          syncHud();
+          showOverlay("GAME OVER", `Final Score: ${score} · Best: ${bestScores.snake}`, "PLAY AGAIN");
+          return;
+        }
+        snake.unshift({ x: nx, y: ny });
+        if (willEat) {
+          score += food.bonus ? 25 : 10;
+          eatenCount += 1;
+          spawnArcadeSparks(nx * CELL + CELL / 2, ny * CELL + CELL / 2, food.bonus ? 14 : 8);
+          playUiChime("send");
+          placeSnakeFood();
+        } else {
+          snake.pop();
+        }
+        syncHud();
+        drawBoard();
+        tickTimer = window.setTimeout(stepSnake, currentSnakeStepMs());
+      }
+
+      function stepBreakerFrame() {
+        if (gameState !== "playing" || activeMode !== "breaker") return;
+        const speedMul = turboMode ? 1.38 : 1;
+        paddle.x = Math.max(6, Math.min(BOARD_PX - paddle.w - 6, paddle.x + paddle.vx * speedMul));
+        ball.x += ball.vx * speedMul;
+        ball.y += ball.vy * speedMul;
+
+        if (ball.x - ball.r <= 0 || ball.x + ball.r >= BOARD_PX) {
+          ball.vx *= -1;
+          ball.x = Math.max(ball.r, Math.min(BOARD_PX - ball.r, ball.x));
+        }
+        if (ball.y - ball.r <= 0) {
+          ball.vy = Math.abs(ball.vy);
+          ball.y = ball.r;
+        }
+
+        const paddleTop = BOARD_PX - 24;
+        if (ball.vy > 0 && ball.y + ball.r >= paddleTop && ball.y - ball.r <= paddleTop + paddle.h
+            && ball.x >= paddle.x - 4 && ball.x <= paddle.x + paddle.w + 4) {
+          const hitNorm = ((ball.x - (paddle.x + paddle.w / 2)) / (paddle.w / 2));
+          ball.vx = Math.max(-4.8, Math.min(4.8, hitNorm * 4.2));
+          ball.vy = -Math.min(5.2, Math.abs(ball.vy) * 1.02);
+          breakerCombo = 1;
+          playUiChime("open");
+        }
+
+        for (const b of bricks) {
+          if (!b.alive) continue;
+          if (ball.x + ball.r >= b.x && ball.x - ball.r <= b.x + b.w
+              && ball.y + ball.r >= b.y && ball.y - ball.r <= b.y + b.h) {
+            b.alive = false;
+            ball.vy *= -1;
+            score += 10 * breakerCombo;
+            breakerCombo = Math.min(4, breakerCombo + 1);
+            spawnArcadeSparks(b.x + b.w / 2, b.y + b.h / 2, 10);
+            playUiChime("send");
+            break;
+          }
+        }
+
+        if (bricks.every((b) => !b.alive)) {
+          score += 50;
+          buildBreakerBricks();
+          ball = { x: paddle.x + paddle.w / 2, y: paddleTop - 10, vx: 3.3, vy: -3.5, r: 6.5 };
+        }
+
+        if (ball.y - ball.r > BOARD_PX) {
+          breakerLives -= 1;
+          if (breakerLives <= 0) {
+            gameState = "over";
+            syncHud();
+            showOverlay("GAME OVER", `Final Score: ${score} · Best: ${bestScores.breaker}`, "PLAY AGAIN");
+            return;
+          }
+          ball = { x: paddle.x + paddle.w / 2, y: paddleTop - 10, vx: 3.0, vy: -3.2, r: 6.5 };
+        }
+
+        syncHud();
+        drawBoard();
+        frameId = requestAnimationFrame(stepBreakerFrame);
+      }
+
+      function stepReflexFrame() {
+        if (gameState !== "playing" || activeMode !== "reflex") return;
+        const now = Date.now();
+        const dt = reflexLastTick ? Math.min(80, now - reflexLastTick) : 16;
+        reflexLastTick = now;
+        reflexTimeLeftMs -= dt;
+        if (reflexTimeLeftMs <= 0) {
+          reflexTimeLeftMs = 0;
+          gameState = "over";
+          syncHud();
+          drawBoard();
+          showOverlay("TIME UP", `Final Score: ${score} · Best: ${bestScores.reflex}`, "PLAY AGAIN");
+          return;
+        }
+        if (reflexTarget && now - reflexTarget.born > reflexTarget.ttl) {
+          reflexStreak = 0;
+          spawnReflexTarget();
+        }
+        syncHud();
+        drawBoard();
+        frameId = requestAnimationFrame(stepReflexFrame);
+      }
+
+      function playNextMemoryRound() {
+        memoryAccepting = false;
+        memoryPlayerStep = 0;
+        memorySequence.push(Math.floor(Math.random() * 4));
+        let idx = 0;
+        function flashStep() {
+          if (gameState !== "playing" || activeMode !== "memory") return;
+          if (idx >= memorySequence.length) {
+            memoryActivePad = -1;
+            drawBoard();
+            memoryAccepting = true;
+            return;
+          }
+          const pad = memorySequence[idx];
+          memoryActivePad = pad;
+          playSynthTone(memoryPadFreqs[pad]);
+          drawBoard();
+          tickTimer = window.setTimeout(() => {
+            memoryActivePad = -1;
+            drawBoard();
+            idx += 1;
+            tickTimer = window.setTimeout(flashStep, 180);
+          }, 420);
+        }
+        tickTimer = window.setTimeout(flashStep, 320);
+      }
+
+      function handleMemoryInput(padIdx) {
+        if (gameState !== "playing" || activeMode !== "memory" || !memoryAccepting) return;
+        memoryActivePad = padIdx;
+        playSynthTone(memoryPadFreqs[padIdx]);
+        drawBoard();
+        const clearT = window.setTimeout(() => {
+          memoryActivePad = -1;
+          drawBoard();
+        }, 180);
+        if (clearT && typeof clearT.unref === "function") clearT.unref();
+
+        if (memorySequence[memoryPlayerStep] !== padIdx) {
+          gameState = "over";
+          memoryAccepting = false;
+          syncHud();
+          showOverlay("SEQUENCE BROKEN", `Score: ${score} · Best: ${bestScores.memory}`, "TRY AGAIN");
+          return;
+        }
+        memoryPlayerStep += 1;
+        score += 15;
+        syncHud();
+        if (memoryPlayerStep >= memorySequence.length) {
+          score += memoryRound * 20;
+          memoryRound += 1;
+          syncHud();
+          playNextMemoryRound();
+        }
+      }
+
+      function startActiveGame() {
+        if (gameState === "over") resetModeState(activeMode);
+        overlay.hidden = true;
+        gameState = "playing";
+        syncHud();
+        drawBoard();
+        if (activeMode === "snake") {
+          stopAllLoops();
+          tickTimer = window.setTimeout(stepSnake, currentSnakeStepMs());
+        } else if (activeMode === "breaker") {
+          stopAllLoops();
+          frameId = requestAnimationFrame(stepBreakerFrame);
+        } else if (activeMode === "reflex") {
+          stopAllLoops();
+          reflexLastTick = Date.now();
+          if (reflexTarget) reflexTarget.born = reflexLastTick;
+          frameId = requestAnimationFrame(stepReflexFrame);
+        } else {
+          stopAllLoops();
+          if (!memorySequence.length) playNextMemoryRound();
+          else memoryAccepting = true;
+        }
+      }
+
+      function pauseActiveGame() {
+        if (gameState !== "playing") return;
+        gameState = "paused";
+        stopAllLoops();
+        syncHud();
+        showOverlay("PAUSED", `Current Score: ${score}`, "RESUME");
+      }
+
+      function queueSnakeDir(dx, dy) {
+        if (activeMode !== "snake") return;
+        const last = turnQueue.length ? turnQueue[turnQueue.length - 1] : direction;
+        if ((dx === -last.x && dy === -last.y) || (dx === last.x && dy === last.y)) return;
+        if (turnQueue.length < 2) turnQueue.push({ x: dx, y: dy });
+        if (gameState === "ready") startActiveGame();
+      }
+
+      openMiniGame = (mode = activeMode) => {
+        if (aiBotPanel && !aiBotPanel.hidden) setBotOpen(false);
+        if (mode && mode !== activeMode) resetModeState(mode);
+        playUiChime("open");
+        if (typeof gameDialog.showModal === "function" && !gameDialog.open) {
+          gameDialog.showModal();
+        } else {
+          gameDialog.open = true;
+        }
+        drawBoard();
+      };
+
+      miniGameToggle.addEventListener("click", () => openMiniGame(activeMode));
+      [tabSnake, tabBreaker, tabReflex, tabMemory].forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const nextMode = tab.getAttribute("data-game-mode");
+          if (nextMode) resetModeState(nextMode);
+        });
+      });
+
+      gameCloseBtn.addEventListener("click", () => {
+        pauseActiveGame();
+        if (typeof gameDialog.close === "function") gameDialog.close();
+        else gameDialog.open = false;
+      });
+      gameDialog.addEventListener("click", (event) => {
+        if (event.target === gameDialog) {
+          pauseActiveGame();
+          if (typeof gameDialog.close === "function") gameDialog.close();
+        }
+      });
+      gameDialog.addEventListener("close", pauseActiveGame);
+
+      overlayActionBtn.addEventListener("click", startActiveGame);
+      pauseBtn.addEventListener("click", () => {
+        if (gameState === "playing") pauseActiveGame();
+        else startActiveGame();
+      });
+      restartBtn.addEventListener("click", () => {
+        resetModeState(activeMode);
+        startActiveGame();
+      });
+      turboBtn.addEventListener("click", () => {
+        turboMode = !turboMode;
+        turboBtn.textContent = turboMode ? "TURBO: ON" : "TURBO: OFF";
+        turboBtn.setAttribute("aria-pressed", String(turboMode));
+        playUiChime("open");
+        syncHud();
+      });
+      wallsBtn.addEventListener("click", () => {
+        wrapWalls = !wrapWalls;
+        wallsBtn.textContent = wrapWalls ? "WALLS: WRAP" : "WALLS: SOLID";
+        wallsBtn.setAttribute("aria-pressed", String(wrapWalls));
+      });
+
+      const dirMap = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+      [btnUp, btnLeft, btnDown, btnRight].forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const d = btn.getAttribute("data-dir");
+          if (activeMode === "snake" && dirMap[d]) {
+            queueSnakeDir(dirMap[d][0], dirMap[d][1]);
+          } else if (activeMode === "breaker") {
+            paddle.x = Math.max(6, Math.min(BOARD_PX - paddle.w - 6, paddle.x + (d === "left" ? -28 : 28)));
+            drawBoard();
+          }
+        });
+      });
+
+      function canvasCoordsFromEvent(event) {
+        const rect = gameCanvas.getBoundingClientRect();
+        const clientX = event.touches?.[0]?.clientX ?? event.clientX;
+        const clientY = event.touches?.[0]?.clientY ?? event.clientY;
+        if (typeof clientX !== "number" || !rect.width) return null;
+        return {
+          x: ((clientX - rect.left) / rect.width) * BOARD_PX,
+          y: ((clientY - rect.top) / rect.height) * BOARD_PX
+        };
+      }
+
+      gameCanvas.addEventListener("pointermove", (event) => {
+        if (activeMode !== "breaker" || gameState !== "playing") return;
+        const pt = canvasCoordsFromEvent(event);
+        if (pt) paddle.x = Math.max(6, Math.min(BOARD_PX - paddle.w - 6, pt.x - paddle.w / 2));
+      });
+
+      gameCanvas.addEventListener("pointerdown", (event) => {
+        const pt = canvasCoordsFromEvent(event);
+        if (!pt) return;
+        if (activeMode === "breaker" && gameState === "playing") {
+          paddle.x = Math.max(6, Math.min(BOARD_PX - paddle.w - 6, pt.x - paddle.w / 2));
+          return;
+        }
+        if (activeMode === "reflex" && gameState === "playing" && reflexTarget) {
+          const dist = Math.hypot(pt.x - reflexTarget.x, pt.y - reflexTarget.y);
+          if (dist <= reflexTarget.r + 14) {
+            reflexLastMs = Date.now() - reflexTarget.born;
+            reflexStreak += 1;
+            const bonus = reflexLastMs < 450 ? 2 : 1;
+            score += 10 * bonus * Math.min(4, Math.max(1, Math.floor(reflexStreak / 3) + 1));
+            playUiChime("send");
+            spawnReflexTarget();
+            syncHud();
+            drawBoard();
+          } else {
+            reflexStreak = 0;
+          }
+        }
+        if (activeMode === "memory" && gameState === "playing") {
+          const col = pt.x >= BOARD_PX / 2 ? 1 : 0;
+          const row = pt.y >= BOARD_PX / 2 ? 1 : 0;
+          handleMemoryInput(row * 2 + col);
+        }
+      });
+
+      let touchStartPoint = null;
+      stage.addEventListener("touchstart", (event) => {
+        const touch = event.touches?.[0];
+        if (touch) touchStartPoint = { x: touch.clientX, y: touch.clientY };
+      }, { passive: true });
+      stage.addEventListener("touchend", (event) => {
+        if (!touchStartPoint || activeMode !== "snake") return;
+        const touch = event.changedTouches?.[0];
+        if (!touch) return;
+        const dx = touch.clientX - touchStartPoint.x;
+        const dy = touch.clientY - touchStartPoint.y;
+        touchStartPoint = null;
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
+        if (Math.abs(dx) > Math.abs(dy)) queueSnakeDir(dx > 0 ? 1 : -1, 0);
+        else queueSnakeDir(0, dy > 0 ? 1 : -1);
+      }, { passive: true });
+
+      document.addEventListener("keydown", (event) => {
+        if (!gameDialog.open) return;
+        const key = event.key;
+        if (activeMode === "snake") {
+          if (key === "ArrowUp" || key === "w" || key === "W") { event.preventDefault(); queueSnakeDir(0, -1); }
+          else if (key === "ArrowDown" || key === "s" || key === "S") { event.preventDefault(); queueSnakeDir(0, 1); }
+          else if (key === "ArrowLeft" || key === "a" || key === "A") { event.preventDefault(); queueSnakeDir(-1, 0); }
+          else if (key === "ArrowRight" || key === "d" || key === "D") { event.preventDefault(); queueSnakeDir(1, 0); }
+        } else if (activeMode === "breaker") {
+          if (key === "ArrowLeft" || key === "a" || key === "A") { event.preventDefault(); paddle.vx = -6.5; }
+          else if (key === "ArrowRight" || key === "d" || key === "D") { event.preventDefault(); paddle.vx = 6.5; }
+        } else if (activeMode === "memory" && ["1", "2", "3", "4"].includes(key)) {
+          event.preventDefault();
+          handleMemoryInput(Number(key) - 1);
+        }
+        if (key === " ") {
+          event.preventDefault();
+          if (gameState === "playing") pauseActiveGame();
+          else startActiveGame();
+        }
+      });
+      document.addEventListener("keyup", (event) => {
+        if (activeMode === "breaker" && ["ArrowLeft", "ArrowRight", "a", "A", "d", "D"].includes(event.key)) {
+          paddle.vx = 0;
+        }
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && gameState === "playing") pauseActiveGame();
+      });
+
+      resetModeState("snake");
+    }
+
     const assistantDemo = document.querySelector("#assistant-demo");
     const assistantDemoForm = document.querySelector("#assistant-demo-form");
     const assistantDemoInput = document.querySelector("#assistant-demo-query");
@@ -1853,7 +3225,7 @@
     const knowledgeIndexChunks = [
       { id: "Kisaan Crop Engine", keywords: "kisaan crop irrigation soil pest schemes farming agriculture guidance", summary: "Organizes seasonal crop planning, soil care, irrigation timing, and scheme lookup into step-by-step web guidance.", route: "work.html#case-kisaan" },
       { id: "Autonomous Task Graph", keywords: "autonomous ai reasoning workflow connected memory knowledge synthesis", summary: "Connects related task notes and dependency steps so multi-step guidance stays coherent and grounded.", route: "work.html#case-assistant" },
-      { id: "Multilingual Offline Packs", keywords: "multilingual offline 31 languages rtl arabic urdu hindi assamese translation", summary: "Reconciles preloaded offline translation snapshots and JSON catalogs across 31 Indian and international languages.", route: "index.html" },
+      { id: "Hindi & English Offline Packs", keywords: "multilingual offline bilingual hindi english translation", summary: "Reconciles preloaded offline Hindi translation snapshots and JSON catalogs alongside English.", route: "index.html" },
       { id: "WCAG Contrast & Focus UI", keywords: "contrast accessibility wcag focus mind care wellbeing timer readable ui", summary: "Combines focus reflection tools with local WCAG AA/AAA readability checks using zero server tracking.", route: "labs.html" }
     ];
     let runKnowledgeQuery = null;

@@ -18,11 +18,7 @@ const APP_SHELL = [
   "./assets/app-icon-512.png",
   "./assets/dilshaj-face-cropped.jpg"
 ];
-const LANGUAGE_PACKS = [
-  "as", "bn", "doi", "gu", "hi", "kn", "gom", "mai", "ml", "mni-Mtei",
-  "mr", "ne", "or", "pa", "sa", "sat", "sd", "ta", "te", "ur", "es",
-  "fr", "de", "pt-PT", "ar", "zh-CN", "ru", "ja", "ko", "it", "tr"
-].map((language) => `./language-packs/${language}.html`);
+const LANGUAGE_PACKS = ["hi"].map((language) => `./language-packs/${language}.html`);
 const LANGUAGE_CATALOGS = LANGUAGE_PACKS.map((packUrl) => packUrl
   .replace("./language-packs/", "./translation-catalogs/")
   .replace(/\.html$/, ".json"));

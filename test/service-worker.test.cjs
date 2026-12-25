@@ -76,11 +76,9 @@ test("install preloads every language pack and text catalog", async () => {
     assert.ok(worker.appShellRequests.includes(page), `App shell must cache ${page}`);
   }
   const catalogs = worker.appShellRequests.filter((request) => String(request).includes("/translation-catalogs/"));
-  assert.equal(catalogs.length, 31);
+  assert.equal(catalogs.length, 1);
   assert.ok(catalogs.some((request) => String(request).endsWith("/translation-catalogs/hi.json")));
-  assert.ok(catalogs.some((request) => String(request).endsWith("/translation-catalogs/zh-CN.json")));
   const packs = worker.cachedRequests.filter((request) => String(request).includes("/language-packs/"));
-  assert.equal(packs.length, 31);
+  assert.equal(packs.length, 1);
   assert.ok(packs.some((request) => String(request).endsWith("/language-packs/hi.html")));
-  assert.ok(packs.some((request) => String(request).endsWith("/language-packs/zh-CN.html")));
 });

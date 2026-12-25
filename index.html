@@ -106,44 +106,8 @@
           <span class="language-name" id="language-name">English</span>
           <span class="language-code" id="language-code">EN</span>
           <select id="site-language" aria-label="Translate the website">
-            <optgroup label="INDIAN SCHEDULED LANGUAGES">
-              <option value="as" data-name="Assamese" data-code="AS">🇮🇳 Assamese · অসমীয়া</option>
-              <option value="bn" data-name="Bengali" data-code="BN">🇮🇳 Bengali · বাংলা</option>
-              <option value="brx" data-name="Bodo" data-code="BRX" disabled>🇮🇳 Bodo · not supported by Google</option>
-              <option value="doi" data-name="Dogri" data-code="DOI">🇮🇳 Dogri · डोगरी</option>
-              <option value="gu" data-name="Gujarati" data-code="GU">🇮🇳 Gujarati · ગુજરાતી</option>
-              <option value="hi" data-name="Hindi" data-code="HI">🇮🇳 Hindi · हिन्दी</option>
-              <option value="kn" data-name="Kannada" data-code="KN">🇮🇳 Kannada · ಕನ್ನಡ</option>
-              <option value="ks" data-name="Kashmiri" data-code="KS" disabled>🇮🇳 Kashmiri · not supported by Google</option>
-              <option value="gom" data-name="Konkani" data-code="GOM">🇮🇳 Konkani · कोंकणी</option>
-              <option value="mai" data-name="Maithili" data-code="MAI">🇮🇳 Maithili · मैथिली</option>
-              <option value="ml" data-name="Malayalam" data-code="ML">🇮🇳 Malayalam · മലയാളം</option>
-              <option value="mni-Mtei" data-name="Manipuri (Meiteilon)" data-code="MNI">🇮🇳 Manipuri · মৈতৈলোন</option>
-              <option value="mr" data-name="Marathi" data-code="MR">🇮🇳 Marathi · मराठी</option>
-              <option value="ne" data-name="Nepali" data-code="NE">🇮🇳 Nepali · नेपाली</option>
-              <option value="or" data-name="Odia" data-code="OR">🇮🇳 Odia · ଓଡ଼ିଆ</option>
-              <option value="pa" data-name="Punjabi" data-code="PA">🇮🇳 Punjabi · ਪੰਜਾਬੀ</option>
-              <option value="sa" data-name="Sanskrit" data-code="SA">🇮🇳 Sanskrit · संस्कृतम्</option>
-              <option value="sat" data-name="Santali" data-code="SAT">🇮🇳 Santali · ᱥᱟᱱᱛᱟᱲᱤ</option>
-              <option value="sd" data-name="Sindhi" data-code="SD">🇮🇳 Sindhi · سنڌي</option>
-              <option value="ta" data-name="Tamil" data-code="TA">🇮🇳 Tamil · தமிழ்</option>
-              <option value="te" data-name="Telugu" data-code="TE">🇮🇳 Telugu · తెలుగు</option>
-              <option value="ur" data-name="Urdu" data-code="UR">🇮🇳 Urdu · اردو</option>
-            </optgroup>
-            <optgroup label="INTERNATIONAL LANGUAGES">
-              <option value="en" data-name="English" data-code="EN" selected>🇬🇧 English</option>
-              <option value="es" data-name="Spanish" data-code="ES">🇪🇸 Spanish · Español</option>
-              <option value="fr" data-name="French" data-code="FR">🇫🇷 French · Français</option>
-              <option value="de" data-name="German" data-code="DE">🇩🇪 German · Deutsch</option>
-              <option value="pt-PT" data-name="Portuguese" data-code="PT">🇵🇹 Portuguese · Português</option>
-              <option value="ar" data-name="Arabic" data-code="AR">🇸🇦 Arabic · العربية</option>
-              <option value="zh-CN" data-name="Chinese (Simplified)" data-code="ZH">🇨🇳 Chinese (Simplified) · 简体中文</option>
-              <option value="ru" data-name="Russian" data-code="RU">🇷🇺 Russian · Русский</option>
-              <option value="ja" data-name="Japanese" data-code="JA">🇯🇵 Japanese · 日本語</option>
-              <option value="ko" data-name="Korean" data-code="KO">🇰🇷 Korean · 한국어</option>
-              <option value="it" data-name="Italian" data-code="IT">🇮🇹 Italian · Italiano</option>
-              <option value="tr" data-name="Turkish" data-code="TR">🇹🇷 Turkish · Türkçe</option>
-            </optgroup>
+            <option value="en" data-name="English" data-code="EN" selected>🇬🇧 English</option>
+            <option value="hi" data-name="Hindi" data-code="HI">🇮🇳 Hindi · हिन्दी</option>
           </select>
         </label>
       </div>
@@ -212,7 +176,10 @@
     <section class="hero" id="top">
       <canvas id="starfield" aria-hidden="true"></canvas>
       <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-ribbon-aura" aria-hidden="true"></div>
       <div class="day-sky" aria-hidden="true">
+        <div class="day-sunbeams" aria-hidden="true"></div>
+        <div class="day-breeze-motes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <svg class="day-landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice">
           <defs>
             <linearGradient id="day-cloud-fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAF5FC"/></linearGradient>
@@ -225,8 +192,16 @@
           <g class="day-cloud day-cloud-high" fill="url(#day-cloud-fill)" opacity=".8">
             <path d="M824 218c0-20 16-36 36-36 17 0 31 12 35 28 6-5 14-8 22-8 19 0 34 15 34 34h-127z"/>
           </g>
+          <g class="day-cloud day-cloud-mid" fill="url(#day-cloud-fill)" opacity=".72">
+            <path d="M180 264c0-24 19-43 43-43 20 0 37 14 42 33 7-6 17-9 26-9 23 0 41 18 41 41H180z"/>
+          </g>
           <g class="day-cloud day-cloud-low" fill="url(#day-cloud-fill)" opacity=".76">
             <path d="M1058 312c0-15 12-27 27-27 13 0 23 9 26 21 5-4 10-6 16-6 14 0 25 11 25 25h-94z"/>
+          </g>
+          <g class="day-birds" fill="none" stroke="#1D4ED8" stroke-linecap="round" stroke-width="2.8" opacity=".82">
+            <path class="day-bird day-bird-1" d="M320 198q12-12 24 0q12-12 24 0"/>
+            <path class="day-bird day-bird-2" d="M385 174q9-9 18 0q9-9 18 0"/>
+            <path class="day-bird day-bird-3" d="M640 232q10-10 20 0q10-10 20 0"/>
           </g>
           <path class="day-mountain-far" d="M480 900V840C590 810 670 742 770 727C862 713 923 756 994 746C1080 734 1144 676 1210 672C1292 667 1344 716 1394 727C1412 731 1426 722 1440 710V900z" fill="url(#day-range-far)"/>
           <path class="day-mountain-near" d="M580 900v-82c78-48 141-90 224-84 61 4 97 36 151 22 70-18 105-78 170-86 78-10 129 44 204 54 37 5 71 0 111-14v190z" fill="url(#day-range-near)"/>
@@ -299,7 +274,7 @@
                 </div>
                 <div class="hero-stats" data-translation-preserve>
                   <div><strong>03+</strong><span>Flagships</span></div>
-                  <div><strong>31</strong><span>Languages</span></div>
+                  <div><strong>EN · HI</strong><span>Languages</span></div>
                   <div><strong>CSE + AI</strong><span>Core Focus</span></div>
                   <div><strong>LIVE</strong><span>Kisaan Sathi</span></div>
                 </div>
@@ -329,7 +304,6 @@
           </div>
         </div>
       </div>
-      <div class="shell scroll-cue">SCROLL TO EXPLORE</div>
       <div class="shell hero-coordinate">
         <div>INDIA &nbsp; / &nbsp; BUILDING WORLDWIDE</div>
         <div class="local-signal">YOUR LOCAL TIME / <time id="local-time"></time></div>
@@ -359,6 +333,246 @@
         <div class="marquee-group"><strong>WEB DEVELOPMENT</strong><span class="marquee-separator">✳</span><strong>APP DEVELOPMENT</strong><span class="marquee-separator">✳</span><span>CSE + AI</span><span class="marquee-separator">✳</span><strong>ARTIFICIAL INTELLIGENCE</strong><span class="marquee-separator">✳</span><span>IDEAS INTO APPLICATIONS</span><span class="marquee-separator">✳</span></div>
       </div>
     </div>
+
+    <section class="live-deck section" id="live-deck" aria-labelledby="live-deck-title" data-translation-preserve>
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div>
+            <div class="eyebrow">00A / INTERACTIVE TELEMETRY</div>
+            <h2 id="live-deck-title">Live system deck<span style="color:var(--accent)">.</span></h2>
+          </div>
+          <p class="section-note">Adjust the wave visualizer, fire an instant AI brief, or launch any Cyber Arcade game directly.</p>
+        </div>
+        <div class="live-deck-grid">
+          <article class="live-deck-card" data-reveal>
+            <div class="live-deck-card-head">
+              <span class="eyebrow">01 / WAVE SYNTH STUDIO</span>
+              <span class="live-badge" id="live-session-uptime">UPTIME 00:00</span>
+            </div>
+            <h3>Wave Synth &amp; Theme</h3>
+            <canvas class="live-wave-canvas" id="live-wave-canvas" width="320" height="78" aria-label="Live reactive spectrum and wave visualizer"></canvas>
+            <div class="live-synth-pads" role="group" aria-label="Playable synth notes">
+              <button class="live-chip-btn" type="button" data-synth-freq="523.25">♪ C5</button>
+              <button class="live-chip-btn" type="button" data-synth-freq="659.25">♪ E5</button>
+              <button class="live-chip-btn" type="button" data-synth-freq="783.99">♪ G5</button>
+              <button class="live-chip-btn" type="button" data-synth-freq="987.77">♪ B5</button>
+              <button class="live-chip-btn live-chip-btn--accent" id="play-synth-chord" type="button">♪ CHORD</button>
+            </div>
+            <div class="live-deck-actions">
+              <button class="live-chip-btn" id="toggle-synth-loop" type="button" aria-pressed="false">▶ BEAT LOOP</button>
+              <button class="live-chip-btn" id="energy-mode-btn" type="button" aria-pressed="false">ENERGY: BALANCED</button>
+              <button class="live-chip-btn" id="pulse-burst-btn" type="button">PULSE BURST ✦</button>
+              <button class="live-chip-btn" id="quick-theme-btn" type="button">DAY / NIGHT ◐</button>
+            </div>
+          </article>
+
+          <article class="live-deck-card" data-reveal>
+            <div class="live-deck-card-head">
+              <span class="eyebrow">02 / INSTANT AI BRIEF</span>
+              <button class="live-chip-btn" id="speak-brief-btn" type="button" aria-label="Speak portfolio brief aloud">SPEAK 🔊</button>
+            </div>
+            <h3>Ask Without Waiting</h3>
+            <div class="live-prompt-row" role="group" aria-label="Instant AI questions">
+              <button class="live-chip-btn" type="button" data-instant-topic="kisaan">Kisaan Sathi</button>
+              <button class="live-chip-btn" type="button" data-instant-topic="stack">Core Stack</button>
+              <button class="live-chip-btn" type="button" data-instant-topic="ai">AI Projects</button>
+              <button class="live-chip-btn" type="button" data-instant-topic="roadmap">Roadmap</button>
+              <button class="live-chip-btn" type="button" data-instant-topic="hire">Why Hire?</button>
+            </div>
+            <p class="live-type-output" id="instant-ai-output" aria-live="polite">Click any topic above to stream an instant portfolio brief right here.</p>
+          </article>
+
+          <article class="live-deck-card" data-reveal>
+            <div class="live-deck-card-head">
+              <span class="eyebrow">03 / CYBER ARCADE</span>
+              <span class="live-badge" id="deck-arcade-rank">RANK: INITIATE</span>
+            </div>
+            <h3>Play Inside the Browser</h3>
+            <p class="live-deck-copy">4 built-in arcade games with achievements &amp; high scores for laptop and phone.</p>
+            <div class="live-deck-actions">
+              <button class="live-chip-btn live-chip-btn--accent" type="button" data-launch-arcade="snake">▶ SNAKE</button>
+              <button class="live-chip-btn live-chip-btn--accent" type="button" data-launch-arcade="breaker">▶ BREAKER</button>
+              <button class="live-chip-btn live-chip-btn--accent" type="button" data-launch-arcade="reflex">▶ REFLEX</button>
+              <button class="live-chip-btn live-chip-btn--accent" type="button" data-launch-arcade="memory">▶ MEMORY</button>
+            </div>
+          </article>
+        </div>
+        <div class="live-command-bar" id="live-command-strip" data-reveal>
+          <span class="eyebrow">&gt;_ QUICK CONSOLE</span>
+          <div class="live-deck-actions">
+            <button class="live-chip-btn" id="run-system-check" type="button">&gt; RUN SYSTEM CHECK</button>
+            <button class="live-chip-btn" id="toggle-matrix-rain" type="button" aria-pressed="false">&gt; MATRIX STREAM</button>
+            <button class="live-chip-btn" id="toggle-vivid-glow" type="button" aria-pressed="false">&gt; AURORA: SOFT</button>
+            <button class="live-chip-btn" id="toggle-blueprint-grid" type="button" aria-pressed="false">&gt; BLUEPRINT GRID</button>
+            <button class="live-chip-btn" id="copy-site-link" type="button">&gt; COPY PORTFOLIO LINK</button>
+            <a class="live-chip-btn" href="cli.html">&gt; OPEN FULL CLI ↗</a>
+          </div>
+          <span class="live-command-status" id="live-command-status" role="status" aria-live="polite">READY · ALL MODULES ONLINE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft-matrix section" id="craft-matrix" aria-labelledby="craft-matrix-title" data-translation-preserve>
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div>
+            <div class="eyebrow">00B / CAPABILITIES &amp; ARCHITECTURE</div>
+            <h2 id="craft-matrix-title">Engineering craft<span style="color:var(--accent)">.</span></h2>
+          </div>
+          <div class="craft-filters" role="group" aria-label="Filter core capabilities">
+            <button class="live-chip-btn" type="button" data-craft-filter="all" aria-pressed="true">ALL FOCUS</button>
+            <button class="live-chip-btn" type="button" data-craft-filter="ai" aria-pressed="false">AI SYSTEMS</button>
+            <button class="live-chip-btn" type="button" data-craft-filter="web" aria-pressed="false">WEB + APPS</button>
+            <button class="live-chip-btn" type="button" data-craft-filter="ui" aria-pressed="false">UI &amp; ACCESSIBILITY</button>
+          </div>
+        </div>
+        <div class="craft-grid">
+          <article class="craft-card" data-craft-group="ai" data-reveal>
+            <div class="craft-card-top">
+              <div class="craft-ring-wrap" style="--ring-progress: 92">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <circle class="craft-ring-bg" cx="22" cy="22" r="18"/>
+                  <circle class="craft-ring-fill" cx="22" cy="22" r="18"/>
+                </svg>
+                <span>92%</span>
+              </div>
+              <div>
+                <span class="eyebrow">AI &amp; AGENTS</span>
+                <h3>Applied AI Workflows</h3>
+              </div>
+            </div>
+            <p>Connecting Gemini APIs, fallback knowledge graphs, and practical farming &amp; productivity guidance.</p>
+          </article>
+
+          <article class="craft-card" data-craft-group="web" data-reveal>
+            <div class="craft-card-top">
+              <div class="craft-ring-wrap" style="--ring-progress: 94">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <circle class="craft-ring-bg" cx="22" cy="22" r="18"/>
+                  <circle class="craft-ring-fill" cx="22" cy="22" r="18"/>
+                </svg>
+                <span>94%</span>
+              </div>
+              <div>
+                <span class="eyebrow">FULL-STACK &amp; PWA</span>
+                <h3>Fast Offline-Ready Apps</h3>
+              </div>
+            </div>
+            <p>Multi-page responsive web architecture, Service Worker caching, and real-time Canvas 2D arcade loops.</p>
+          </article>
+
+          <article class="craft-card" data-craft-group="ui" data-reveal>
+            <div class="craft-card-top">
+              <div class="craft-ring-wrap" style="--ring-progress: 90">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <circle class="craft-ring-bg" cx="22" cy="22" r="18"/>
+                  <circle class="craft-ring-fill" cx="22" cy="22" r="18"/>
+                </svg>
+                <span>90%</span>
+              </div>
+              <div>
+                <span class="eyebrow">DESIGN SYSTEMS</span>
+                <h3>Dual-Theme Motion Craft</h3>
+              </div>
+            </div>
+            <p>Midnight Navy &amp; Crisp Cobalt theming with GPU-friendly transitions and prefers-reduced-motion care.</p>
+          </article>
+
+          <article class="craft-card" data-craft-group="ui" data-reveal>
+            <div class="craft-card-top">
+              <div class="craft-ring-wrap" style="--ring-progress: 96">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                  <circle class="craft-ring-bg" cx="22" cy="22" r="18"/>
+                  <circle class="craft-ring-fill" cx="22" cy="22" r="18"/>
+                </svg>
+                <span>96%</span>
+              </div>
+              <div>
+                <span class="eyebrow">INCLUSIVITY</span>
+                <h3>Bilingual &amp; WCAG Checked</h3>
+              </div>
+            </div>
+            <p>Instant English &amp; Hindi offline pack switching alongside contrast auditing and mobile ergonomics.</p>
+          </article>
+        </div>
+        <div class="craft-synergy-bar">
+          <span class="eyebrow">STACK SYNERGY</span>
+          <div class="live-deck-actions" role="group" aria-label="Inspect stack integration">
+            <button class="live-chip-btn" type="button" data-synergy-tech="gemini">Gemini AI</button>
+            <button class="live-chip-btn" type="button" data-synergy-tech="sw">Service Worker</button>
+            <button class="live-chip-btn" type="button" data-synergy-tech="canvas">Canvas 2D</button>
+            <button class="live-chip-btn" type="button" data-synergy-tech="wcag">WCAG AAA</button>
+            <button class="live-chip-btn" type="button" data-synergy-tech="i18n">EN · HI Packs</button>
+          </div>
+          <p class="craft-synergy-output" id="craft-synergy-readout" aria-live="polite">Select any technology pill to see how it powers a live feature on this site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flagship-showcase section" id="flagship-showcase" aria-labelledby="flagship-showcase-title" data-translation-preserve>
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div>
+            <div class="eyebrow">00C / INTERACTIVE SYSTEM PIPELINE</div>
+            <h2 id="flagship-showcase-title">Flagship blueprints<span style="color:var(--accent)">.</span></h2>
+          </div>
+          <div class="showcase-tabs" role="tablist" aria-label="Select flagship blueprint">
+            <button class="live-chip-btn" type="button" role="tab" data-showcase-project="kisaan" aria-selected="true">01 · KISAAN SATHI</button>
+            <button class="live-chip-btn" type="button" role="tab" data-showcase-project="assistant" aria-selected="false">02 · AUTONOMOUS AI</button>
+            <button class="live-chip-btn" type="button" role="tab" data-showcase-project="mind-care" aria-selected="false">03 · MIND CARE</button>
+          </div>
+        </div>
+        <div class="showcase-shell" data-reveal>
+          <div class="showcase-meta">
+            <div class="showcase-copy">
+              <span class="live-badge" id="showcase-kicker">AGRI-TECH / LIVE PRODUCTION</span>
+              <h3 id="showcase-title">Kisaan Sathi AI Platform</h3>
+              <p id="showcase-summary">Real-time farmer support connecting seasonal crop cycles, irrigation pacing, soil diagnostics, and verified scheme lookups into one intuitive multilingual experience.</p>
+              <div class="live-deck-actions">
+                <a class="live-chip-btn live-chip-btn--accent" id="showcase-primary-link" href="work.html#case-kisaan">INSPECT CASE FILE ↗</a>
+                <button class="live-chip-btn" id="toggle-breathe-guide" type="button" aria-pressed="false">FOCUS CADENCE ◌</button>
+              </div>
+            </div>
+            <div class="showcase-breathe" id="showcase-breathe-box" hidden>
+              <span class="breathe-orb" aria-hidden="true"></span>
+              <div>
+                <strong id="breathe-phase-label">CALM FOCUS RHYTHM</strong>
+                <small>Mind Care-inspired steady visual pacing</small>
+              </div>
+            </div>
+          </div>
+          <div class="pipeline-stage" aria-label="Interactive architecture dataflow">
+            <svg class="pipeline-svg" viewBox="0 0 760 88" preserveAspectRatio="none" aria-hidden="true">
+              <path class="pipeline-track" d="M 95 44 L 665 44"/>
+              <path class="pipeline-flow-line" d="M 95 44 L 665 44"/>
+            </svg>
+            <div class="pipeline-nodes" id="showcase-pipeline-nodes">
+              <button class="pipeline-node" type="button" data-pipeline-step="0" aria-pressed="true">
+                <span class="pipeline-dot" aria-hidden="true"></span>
+                <small>STEP 01</small>
+                <strong id="pipe-label-0">Field Input</strong>
+              </button>
+              <button class="pipeline-node" type="button" data-pipeline-step="1" aria-pressed="false">
+                <span class="pipeline-dot" aria-hidden="true"></span>
+                <small>STEP 02</small>
+                <strong id="pipe-label-1">Soil &amp; Season Context</strong>
+              </button>
+              <button class="pipeline-node" type="button" data-pipeline-step="2" aria-pressed="false">
+                <span class="pipeline-dot" aria-hidden="true"></span>
+                <small>STEP 03</small>
+                <strong id="pipe-label-2">AI Crop Synthesis</strong>
+              </button>
+              <button class="pipeline-node" type="button" data-pipeline-step="3" aria-pressed="false">
+                <span class="pipeline-dot" aria-hidden="true"></span>
+                <small>STEP 04</small>
+                <strong id="pipe-label-3">Actionable Guidance</strong>
+              </button>
+            </div>
+          </div>
+          <p class="craft-synergy-output" id="showcase-node-detail" aria-live="polite">NODE 01 · Captures crop type, region, soil condition, and farmer questions cleanly on mobile or desktop.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="home-directory" aria-labelledby="directory-title" data-translation-preserve>
       <div class="shell">
