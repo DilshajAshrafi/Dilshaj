@@ -2770,6 +2770,16 @@ html[data-site-direction="rtl"] .ai-bot-dock-actions {
 @media (max-width: 760px) {
   .mini-game-toggle { padding: 0 12px; gap: 6px; }
   .mini-game-toggle-label-extra { display: none; }
+  .hero-celestial {
+    --celestial-west-x: -44px;
+    --celestial-east-x: 38px;
+    --celestial-horizon-y: 56px;
+    top: 29%;
+    right: 6px;
+    width: 112px;
+  }
+  [data-theme="dark"] .hero-celestial { opacity: .42; }
+  [data-theme="light"] .hero-celestial { opacity: .52; }
 }
 
 /* Pure Visual Craft Pass: Glass Refraction, Rim Highlights, Vignettes & Editorial Hierarchy */
